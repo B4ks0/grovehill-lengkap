@@ -1,0 +1,183 @@
+{% extends "panel/base.html" %}
+{% block content %}
+<div class="mb-2"><a href="{% url 'panel:library_board' %}" class="text-decoration-none">&larr; Perpustakaan</a></div>
+<h1 class="h4 mb-3">{% if mode == 'add' %}<span class="panel-icon icon-plus" aria-hidden="true"></span> Tambah Konten{% else %}<span class="panel-icon icon-edit" aria-hidden="true"></span> Edit Konten{% endif %}</h1>
+
+<form method="post" action="{% if mode == 'add' %}{% url 'panel:library_add' %}{% else %}{% url 'panel:library_edit' item.id %}{% endif %}">
+  {% csrf_token %}
+  <div class="row g-4" style="max-width:1000px">
+    <div class="col-12 col-lg-8">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <div class="row g-3">
+            <div class="col-12">
+              <label class="form-label small fw-semibold mb-1">Judul *</label>
+              <input name="title" class="form-control" required maxlength="300" value="{{ item.title|default:'' }}">
+            </div>
+            <div class="col-12">
+              <label class="form-label small fw-semibold mb-1">Ringkasan (tampil di kartu)</label>
+              <input name="summary" class="form-control form-control-sm" maxlength="500" value="{{ item.summary|default:'' }}" placeholder="Kalimat singkat penggoda, mis. 'Pelajari 10 kata kerja paling sering dipakai.'">
+            </div>
+
+            <!-- ARTIKEL: JSON blok OFFICIAL (sama format dgn materi) -->
+            <div class="col-12" data-kind-only="artikel">
+              <label class="form-label small fw-semibold mb-1">Isi artikel — <span class="text-success">JSON blok (format resmi)</span></label>
+              <textarea id="content_text" name="content_text" class="form-control form-control-sm" rows="14" style="font-family:monospace" spellcheck="false" placeholder='[&#10;  {"type":"paragraph","text":"Paragraf pembuka."},&#10;  {"type":"subheading","text":"Subjudul"},&#10;  {"type":"image","url":"(pakai tombol upload di bawah)","size":"medium"},&#10;  {"type":"list","items":["poin satu","poin dua"]},&#10;  {"type":"quote","text":"Kalimat kutipan","source":"Sumber"},&#10;  {"type":"question","text":"Pertanyaan refleksi"}&#10;]'>{{ form_body|default:'' }}</textarea>
+              <div class="form-text">
+                Wajib <strong>JSON blok resmi</strong> (sama seperti materi/tugas). Tipe blok: <code>heading</code>, <code>subheading</code>, <code>paragraph</code>, <code>list</code> (pakai <code>items</code>), <code>quote</code> (opsional <code>source</code>), <code>question</code>, <code>image</code> (pakai <code>url</code>; boleh banyak &amp; urut bebas; ukuran via <code>"size"</code> small/medium/large/full — default medium, atau <code>"width"</code> mis. <code>"320px"</code>, plus <code>"align"</code> left/center/right).
+                Dilarang format markdown (<code>##</code>, <code>-</code>, <code>**</code>). Kalau ditulis teks polos, tiap paragraf (dipisah baris kosong) otomatis jadi 1 blok paragraph.
+              </div>
+              {% include 'panel/_materi_image_widget.html' with widget_target='content_text' %}
+            </div>
+
+            <!-- VERSI INGGRIS: opsional, tapi kalau diisi wajib sebangun -->
+            <div class="col-12" data-kind-only="artikel">
+              <hr class="my-1">
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <span class="badge bg-dark">EN</span>
+                <strong class="small">Versi Inggris</strong>
+                {% if item.body_en %}<span class="badge bg-success-subtle text-success-emphasis">sudah ada</span>
+                {% else %}<span class="badge bg-secondary-subtle text-secondary-emphasis">belum ada</span>{% endif %}
+                <button type="button" class="btn btn-link btn-sm p-0 ms-auto" id="tgl-en">tampilkan / sembunyikan</button>
+              </div>
+              <div id="kotak-en" {% if not item.body_en %}style="display:none"{% endif %}>
+                <div class="alert alert-light border small py-2">
+                  Boleh dikosongkan — halaman Inggris otomatis jatuh kembali ke teks Indonesia dengan lencana
+                  &ldquo;belum tersedia&rdquo;, jadi tidak ada halaman yang rusak.
+                  Kalau diisi, <strong>strukturnya wajib sebangun</strong>: jumlah blok, urutan jenisnya, dan jumlah
+                  butir tiap <code>list</code> harus sama persis dengan versi Indonesia{% if jml_blok %} (sekarang <strong>{{ jml_blok }}</strong> blok){% endif %}.
+                  Penjelasan diterjemahkan; <strong>contoh kalimat Inggris dibiarkan utuh</strong> — itu materinya.
+                  Nomor pada <code>[[pustaka|N|…]]</code> jangan diubah, teks tampilnya saja yang diterjemahkan.
+                </div>
+                <label class="form-label small fw-semibold mb-1">Judul (EN)</label>
+                <input name="title_en" class="form-control form-control-sm mb-2" maxlength="300" value="{{ item.title_en|default:'' }}" placeholder="Getting to Know the Simple Present Tense">
+                <label class="form-label small fw-semibold mb-1">Ringkasan (EN)</label>
+                <input name="summary_en" class="form-control form-control-sm mb-2" maxlength="500" value="{{ item.summary_en|default:'' }}" placeholder="Get to know the tense for daily habits and facts.">
+                <label class="form-label small fw-semibold mb-1">Isi artikel (EN) — JSON blok</label>
+                <textarea id="content_text_en" name="content_text_en" class="form-control form-control-sm" rows="14" style="font-family:monospace" spellcheck="false">{{ form_body_en|default:'' }}</textarea>
+                <div class="form-text">Kalau strukturnya tidak sama, penyimpanan <strong>ditolak</strong> dan galatnya disebutkan per blok — tidak ada data yang tertulis separuh.</div>
+              </div>
+            </div>
+
+            <!-- VIDEO / AUDIO / PDF: URL + deskripsi -->
+            <div class="col-12" data-kind-only="video audio pdf" style="display:none">
+              <label class="form-label small fw-semibold mb-1">Tautan media (URL) *</label>
+              <input name="media_url" class="form-control form-control-sm" maxlength="500" value="{{ item.media_url|default:'' }}" placeholder="https://youtube.com/... · https://.../audio.mp3 · https://.../file.pdf">
+              <div class="form-text">Video: tautan YouTube/embed. Audio: URL .mp3. PDF: URL dokumen.</div>
+              <label class="form-label small fw-semibold mb-1 mt-3">Deskripsi</label>
+              <textarea name="content_text_media" class="form-control form-control-sm" rows="4" placeholder="Deskripsi singkat konten media.">{% if item.kind != 'artikel' %}{{ form_body|default:'' }}{% endif %}</textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-lg-4">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <div class="mb-3">
+            <label class="form-label small fw-semibold mb-1">Tipe konten *</label>
+            <select name="kind" id="lib-kind" class="form-select form-select-sm">
+              {% for k in kinds %}<option value="{{ k }}" {% if item.kind == k or mode == 'add' and k == 'artikel' and not item %}selected{% endif %}>{{ k }}</option>{% endfor %}
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label small fw-semibold mb-1">Kategori</label>
+            <input name="category" id="lib-cat" class="form-control form-control-sm" list="lib-cats" value="{{ item.category|default:'Umum' }}">
+            <datalist id="lib-cats">{% for c in categories %}<option value="{{ c }}">{% endfor %}</datalist>
+          </div>
+          <div class="mb-3">
+            <label class="form-label small fw-semibold mb-1">Sub-kategori <span class="fw-normal text-secondary">(opsional)</span></label>
+            <input name="subcategory" id="lib-subcat" class="form-control form-control-sm" list="lib-subcats"
+                   maxlength="80" value="{{ item.subcategory|default:'' }}" placeholder="mis. Tenses">
+            <datalist id="lib-subcats"></datalist>
+            <div class="form-text small">Tingkat kedua di Perpustakaan murid — <em>Grammar &gt; Tenses</em>.
+              Boleh dikosongkan. Rak baru menampilkan submenu kalau isinya sudah terbagi ke 2 topik atau lebih.</div>
+          </div>
+          {{ subcategories|json_script:"lib-submap" }}
+          <script>
+            // Saran sub-kategori mengikuti kategori yang sedang dipilih.
+            (function () {
+                var peta = JSON.parse(document.getElementById('lib-submap').textContent),
+                    kat = document.getElementById('lib-cat'),
+                    daftar = document.getElementById('lib-subcats');
+                if (!kat || !daftar) return;
+                function isi() {
+                    var opsi = peta[kat.value.trim()] || [];
+                    daftar.innerHTML = '';
+                    opsi.forEach(function (t) {
+                        var o = document.createElement('option');
+                        o.value = t;
+                        daftar.appendChild(o);
+                    });
+                }
+                kat.addEventListener('input', isi);
+                kat.addEventListener('change', isi);
+                isi();
+            })();
+          </script>
+          <div class="row g-2 mb-3">
+            <div class="col-6">
+              <label class="form-label small fw-semibold mb-1">Ikon konten</label>
+              <div class="form-control form-control-sm bg-body-tertiary" id="library-icon-preview">{% include 'panel/_nav_icon.html' with icon=item.kind|default:'book' %} Otomatis</div><input type="hidden" name="cover_emoji" value="{{ item.cover_emoji|default:'' }}">
+            </div>
+            <div class="col-6">
+              <label class="form-label small fw-semibold mb-1">Level</label>
+              <input name="level" list="level-opsi" class="form-control form-control-sm" maxlength="12" value="{{ item.level|default:'' }}" placeholder="Pemula / Menengah / Lanjutan">
+              <datalist id="level-opsi"><option value="Pemula"><option value="Menengah"><option value="Lanjutan"><option value="A1"><option value="A2"><option value="B1"><option value="B2"></datalist>
+            </div>
+          </div>
+          <div class="row g-2 mb-3">
+            <div class="col-6">
+              <label class="form-label small fw-semibold mb-1">Menit baca</label>
+              <input type="number" name="reading_minutes" class="form-control form-control-sm" min="1" value="{{ item.reading_minutes|default:5 }}">
+            </div>
+            <div class="col-6">
+              <label class="form-label small fw-semibold mb-1">Urutan</label>
+              <input type="number" name="sort_order" class="form-control form-control-sm" value="{{ item.sort_order|default:0 }}">
+            </div>
+          </div>
+          <div class="form-check mb-2">
+            <input type="checkbox" name="is_featured" id="feat" class="form-check-input" value="1" {% if item.is_featured %}checked{% endif %}>
+            <label for="feat" class="form-check-label small"><span class="panel-icon icon-star" aria-hidden="true"></span> Tampilkan sebagai unggulan <span class="text-secondary">(muncul di bagian atas Pustaka LMS)</span></label>
+          </div>
+          <div class="form-check mb-3">
+            <input type="checkbox" name="status" id="pub" class="form-check-input" value="published" {% if item.status == 'published' %}checked{% endif %}>
+            <label for="pub" class="form-check-label small">Publikasikan (tampil ke murid). Tidak dicentang = draft.</label>
+          </div>
+          <button class="btn btn-primary w-100"><span class="panel-icon icon-save" aria-hidden="true"></span> Simpan</button>
+          <a href="{% url 'panel:library_board' %}" class="btn btn-outline-secondary w-100 mt-2">Batal</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</form>
+
+<script>
+  (function () {
+    var sel = document.getElementById('lib-kind');
+    function sync() {
+      var k = sel.value;
+      document.querySelectorAll('[data-kind-only]').forEach(function (el) {
+        var kinds = el.getAttribute('data-kind-only').split(' ');
+        el.style.display = kinds.indexOf(k) >= 0 ? '' : 'none';
+      });
+      // Gabungkan textarea media ke content_text saat submit non-artikel
+    }
+    sel.addEventListener('change', sync); sync();
+    var tgl = document.getElementById('tgl-en'), kotak = document.getElementById('kotak-en');
+    if (tgl && kotak) tgl.addEventListener('click', function () {
+      kotak.style.display = (kotak.style.display === 'none') ? '' : 'none';
+    });
+    // Saat submit: kalau non-artikel, salin deskripsi media ke field content_text
+    sel.form.addEventListener('submit', function () {
+      if (sel.value !== 'artikel') {
+        var media = sel.form.querySelector('[name=content_text_media]');
+        var main = sel.form.querySelector('[name=content_text]');
+        if (media && main) main.value = media.value;
+      }
+    });
+  })();
+</script>
+<script>(()=>{const kind=document.querySelector('[name=kind]'),preview=document.getElementById('library-icon-preview');if(kind&&preview){const sync=()=>PanelIcons.label(preview,kind.value,'Otomatis');kind.addEventListener('change',sync);sync();}})();</script>
+{% endblock %}

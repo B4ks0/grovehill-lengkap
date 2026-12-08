@@ -1,0 +1,41 @@
+{% extends "panel/base.html" %}
+{% load dash %}
+{% block content %}
+<div class="mb-2"><a href="{% url 'panel:keuangan_murid' %}" class="text-decoration-none">&larr; Keuangan per murid</a></div>
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+  <div>
+    <h1 class="h4 mb-1">{{ s.nama_lengkap }}</h1>
+    <div class="text-secondary small">{% if s.program == 'classroom' %}Classroom · {{ g.name|default:"belum masuk kelompok" }}{% if g and g.billing_mode == 'lembaga' %} · dibayar mitra ({{ g.institution_name|default:g.name }}){% endif %}{% else %}Privat{% if s.kelas %} · paket {{ s.kelas }}{% endif %}{% endif %}</div>
+  </div>
+  <div class="d-flex gap-2">
+    <a href="{% url 'panel:detail' 'students' s.id %}" class="btn btn-sm btn-light border">Data murid</a>
+    <a href="{% url 'panel:add' 'payments' %}?i_student={{ s.id }}" class="btn btn-sm btn-success">➕ Tambah tagihan / pembayaran</a>
+  </div>
+</div>
+<div class="row g-2 mb-3">
+  <div class="col-6 col-md-3"><div class="card card-body py-2"><div class="small text-secondary">Ditagih</div><div class="fw-bold">{{ total.ditagih|rp }}</div></div></div>
+  <div class="col-6 col-md-3"><div class="card card-body py-2"><div class="small text-secondary">Diterima</div><div class="fw-bold text-primary">{{ total.diterima|rp }}</div></div></div>
+  <div class="col-6 col-md-3"><div class="card card-body py-2"><div class="small text-secondary">Belum dibayar</div><div class="fw-bold {% if total.sisa %}text-danger{% endif %}">{{ total.sisa|rp }}</div></div></div>
+  <div class="col-6 col-md-3"><div class="card card-body py-2"><div class="small text-secondary">Bulan lunas</div><div class="fw-bold">{{ total.lunas }}/{{ total.n }}</div></div></div>
+</div>
+{% if g and g.billing_mode == 'lembaga' %}<div class="alert alert-info small">Murid ini ada di kelas mode mitra. Pembayarannya tercatat di <a href="{% url 'panel:classgroup_detail' g.id %}#pembayaran">kartu pembayaran kelas {{ g.name }}</a>, bukan per anak.</div>{% endif %}
+<div class="card"><div class="table-responsive">
+<table class="table table-sm align-middle mb-0" style="font-size:13px">
+  <thead><tr><th>Bulan</th><th class="text-end">Ditagih</th><th class="text-end">Dibayar</th><th>Status</th><th>Cara bayar</th><th>Tgl bayar</th><th>Struk</th><th></th></tr></thead>
+  <tbody>
+  {% for r in rows %}
+    <tr>
+      <td class="fw-semibold">{{ r.periode }}</td>
+      <td class="text-end">{{ r.jumlah|rp }}</td>
+      <td class="text-end">{{ r.dibayar|rp }}</td>
+      <td>{% if r.gratis %}<span class="badge text-bg-info">Gratis</span>{% elif r.status == 'lunas' %}<span class="badge text-bg-success">Lunas</span>{% else %}<span class="badge text-bg-warning">Belum · sisa {{ r.sisa|rp }}</span>{% endif %}</td>
+      <td class="small">{{ r.via_label }}</td>
+      <td class="small">{{ r.tanggal_bayar|date:"d/m/Y"|default:"—" }}</td>
+      <td class="small">{% if r.bukti %}<a href="{{ r.bukti }}" target="_blank" rel="noopener">lihat</a>{% else %}—{% endif %}</td>
+      <td class="text-end"><a class="btn btn-sm btn-outline-secondary py-0" href="{% url 'panel:edit' 'payments' r.id %}">Edit</a></td>
+    </tr>
+  {% empty %}<tr><td colspan="8" class="text-secondary">Belum ada tagihan untuk murid ini.</td></tr>{% endfor %}
+  </tbody>
+</table>
+</div></div>
+{% endblock %}

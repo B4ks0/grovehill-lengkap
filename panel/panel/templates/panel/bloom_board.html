@@ -1,0 +1,47 @@
+{% extends "panel/base.html" %}
+{% block content %}
+<a href="/bloom/monthly/?student={{ student.id }}" class="btn btn-sm btn-outline-success mb-3">Monthly lesson skills</a>
+<style>
+.bloom-levels{display:flex;gap:.5rem;overflow-x:auto;padding:.2rem 0 1rem}.bloom-levels a{min-width:85px;text-align:center;text-decoration:none;border:1px solid #dbe2ed;border-radius:14px;padding:.7rem;background:#fff;color:#182740;font-weight:700}.bloom-levels a.active{background:#173157;color:#fff;border-color:#173157}.bloom-levels small{display:block;font-size:.7rem;opacity:.8}.bloom-titles{border:1px solid #dbe2ed;border-radius:16px;background:#fff;overflow:hidden}.bloom-titles a{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.9rem 1rem;border-bottom:1px solid #e1e7f0;text-decoration:none;color:#173157;font-weight:700}.bloom-titles a:last-child{border-bottom:0}.bloom-titles a:hover{background:#edf1f7}.bloom-topics{display:flex;gap:.3rem;flex-wrap:wrap;margin-top:.35rem}.bloom-topics small{border-radius:99px;background:#e8f2ff;color:#24577c;padding:.2rem .45rem;font-size:.68rem;font-weight:700}.bloom-pages{display:flex;gap:.4rem;align-items:center;flex-wrap:wrap;margin-top:1rem}.bloom-pages a,.bloom-pages span{min-width:38px;padding:.45rem .7rem;border:1px solid #dbe2ed;border-radius:.6rem;text-align:center;text-decoration:none;background:#fff}.bloom-pages span.active{background:#173157;color:#fff;border-color:#173157}
+</style>
+<div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3"><div><div class="text-success fw-bold small">STUDENT ASSESSMENT · CEFR × BLOOM</div><h1 class="h3 mb-0">Skills Map</h1></div><div class="d-flex gap-2 flex-wrap"><a href="{% url 'panel:bloom_deck' %}?cefr={{ cefr }}{% if student %}&student={{ student.id }}{% endif %}" class="btn btn-warning fw-bold"><span class="panel-icon icon-star" aria-hidden="true"></span> Start rating</a><a href="{% url 'panel:bloom_indicator_add' %}?cefr={{ cefr }}" class="btn btn-success">+ New indicator</a></div></div>
+<p class="text-secondary">Open a skill to see its criteria and a concrete example, or tap <span class="panel-icon icon-star" aria-hidden="true"></span> Start rating to rate card by card.</p>
+<nav class="bloom-levels" aria-label="CEFR level">{% for name,count in levels %}<a class="{% if name == cefr %}active{% endif %}" href="{% url 'panel:bloom_board' %}?cefr={{ name }}{% if student %}&student={{ student.id }}{% endif %}">{{ name }}<small>{{ count }} active</small></a>{% endfor %}</nav>
+<form method="get" class="card card-body mb-3"><input type="hidden" name="cefr" value="{{ cefr }}"><label class="fw-bold mb-2" for="bloom-student">Student</label><div class="d-flex gap-2"><select class="form-select" id="bloom-student" name="student">{% for item in students %}<option value="{{ item.id }}" {% if student.id == item.id %}selected{% endif %}>{{ item.nickname|default:item.name }} · {{ item.email }}</option>{% endfor %}</select><button class="btn btn-outline-success">Select</button></div></form>
+<div class="row g-3 mb-3"><div class="col-sm-4"><div class="card card-body"><strong class="fs-3">{{ total }}</strong><span class="text-secondary small">indicators at {{ cefr }}</span></div></div><div class="col-sm-4"><div class="card card-body"><strong class="fs-3">{{ assessed }}</strong><span class="text-secondary small">rated</span></div></div><div class="col-sm-4"><div class="card card-body"><strong class="fs-3">{{ achieved }}</strong><span class="text-secondary small">achieved or mastered</span></div></div></div>
+<form data-preserve-filter-scroll method="get" class="row g-2 mb-3"><input type="hidden" name="cefr" value="{{ cefr }}">{% if student %}<input type="hidden" name="student" value="{{ student.id }}">{% endif %}<div class="col-md-3"><label for="bloom-search" class="form-label small fw-bold">Search</label><input id="bloom-search" name="q" value="{{ q }}" maxlength="80" class="form-control" placeholder="Search skills…"></div><div class="col-md-2"><label for="bloom-process" class="form-label small fw-bold">Bloom process</label><select id="bloom-process" name="bloom" class="form-select"><option value="">All processes</option>{% for key,label in bloom.items %}<option value="{{ key }}" {% if selected_bloom == key %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></div><div class="col-md-2"><label for="bloom-area" class="form-label small fw-bold">Language area</label><select id="bloom-area" name="area" class="form-select"><option value="">All areas</option>{% for key,label in areas.items %}<option value="{{ key }}" {% if selected_area == key %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></div><div class="col-md-3"><label for="bloom-topic" class="form-label small fw-bold">Topic</label><select id="bloom-topic" name="topic" class="form-select"><option value="">All topics</option>{% for tag in available_topics %}<option value="{{ tag }}" {% if selected_topic == tag %}selected{% endif %}>{{ tag }}</option>{% endfor %}</select></div><div class="col-md-2 d-flex align-items-end justify-content-end"><button class="btn btn-success btn-sm rounded-pill px-3">Apply</button></div></form>
+<p class="small text-secondary fw-bold">{{ page_obj.paginator.count }} skills · page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</p>
+<div class="bloom-titles" aria-label="Skills list">{% for item in page_obj %}<a href="{% url 'panel:bloom_indicator_detail' item.id %}?{{ page_query }}&page={{ page_obj.number }}"><span><span>{{ item.title_en|default:item.title }}</span>{% if item.topics_en or item.topics %}<span class="bloom-topics">{% for tag in item.topics_en|default:item.topics %}<small>{{ tag }}</small>{% endfor %}</span>{% endif %}</span><span aria-hidden="true">›</span></a>{% empty %}<p class="text-secondary p-4 mb-0">No matching skills.</p>{% endfor %}</div>
+{% if page_obj.paginator.num_pages > 1 %}<nav class="bloom-pages" aria-label="Pages">{% if page_obj.has_previous %}<a href="?{{ page_query }}&page={{ page_obj.previous_page_number }}" aria-label="Previous">‹</a>{% endif %}{% for number in page_obj.paginator.page_range %}{% if number >= page_obj.number|add:-2 and number <= page_obj.number|add:2 %}{% if number == page_obj.number %}<span class="active" aria-current="page">{{ number }}</span>{% else %}<a href="?{{ page_query }}&page={{ number }}">{{ number }}</a>{% endif %}{% endif %}{% endfor %}{% if page_obj.has_next %}<a href="?{{ page_query }}&page={{ page_obj.next_page_number }}" aria-label="Next">›</a>{% endif %}</nav>{% endif %}
+
+<script>
+(() => {
+    const form = document.querySelector('form[data-preserve-filter-scroll]');
+    if (!form) return;
+    const storageKey = 'gh_bloom_filter_scroll:' + location.pathname;
+    const canonical = url => { const value = new URL(url, location.href); value.searchParams.sort(); return value.pathname + value.search; };
+    form.addEventListener('submit', () => {
+        try {
+            const destination = new URL(form.action || location.href, location.href);
+            destination.search = new URLSearchParams(new FormData(form)).toString();
+            const main = document.querySelector('main');
+            sessionStorage.setItem(storageKey, JSON.stringify({
+                destination: canonical(destination), time: Date.now(),
+                x: window.scrollX, y: window.scrollY, mainY: main ? main.scrollTop : 0
+            }));
+        } catch (_) {}
+    });
+    let saved;
+    try { saved = JSON.parse(sessionStorage.getItem(storageKey)); sessionStorage.removeItem(storageKey); } catch (_) { return; }
+    if (!saved || saved.destination !== canonical(location.href) || Date.now() - saved.time > 60000) return;
+    const restore = () => {
+        window.scrollTo({left: saved.x, top: saved.y, behavior: 'instant'});
+        const main = document.querySelector('main');
+        if (main) main.scrollTo({top: saved.mainY, behavior: 'instant'});
+    };
+    requestAnimationFrame(restore);
+    window.addEventListener('pageshow', restore, {once: true});
+    if (document.fonts) document.fonts.ready.then(restore);
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,83 @@
+{% comment %}
+Widget upload gambar materi ke storage Hostinger, lalu menyisipkan blok JSON
+bertipe image ke textarea tujuan. Include dengan parameter widget_target = id
+textarea JSON (mis. content_text). Multi-line comment pakai comment/endcomment.
+{% endcomment %}
+<div class="border rounded p-2 mt-2 bg-light" id="imgw_{{ widget_target }}">
+  <div class="small fw-semibold mb-1"><span class="panel-icon icon-image" aria-hidden="true"></span> Upload gambar → sisip blok JSON (file ke storage Hostinger)</div>
+  <div class="d-flex flex-wrap gap-2 align-items-center">
+    <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" class="form-control form-control-sm w-file" style="max-width:220px">
+    <select class="form-select form-select-sm w-size" style="max-width:150px" title="Ukuran gambar">
+      <option value="small">Kecil (280px)</option>
+      <option value="medium" selected>Sedang (480px)</option>
+      <option value="large">Besar (760px)</option>
+      <option value="full">Penuh (100%)</option>
+    </select>
+    <button type="button" class="btn btn-sm btn-primary w-up"><span class="panel-icon icon-upload" aria-hidden="true"></span> Upload &amp; sisip di kursor</button>
+    <span class="w-msg small text-secondary"></span>
+  </div>
+  <input type="text" class="form-control form-control-sm w-caption mt-2" maxlength="300" placeholder="Keterangan gambar (caption) — tampil tepat di bawah gambar. Boleh kosong.">
+  <div class="form-text mt-1">Bisa banyak gambar &amp; urut bebas. Caption tampil di bawah gambar (JSON key <code>"caption"</code>). Ukuran lewat <code>"size"</code> (small/medium/large/full) — atau <code>"width"</code> (mis. <code>"320px"</code>/<code>"60%"</code>), dan <code>"align"</code> (left/center/right).</div>
+  <div class="w-result mt-2" style="display:none">
+    <div class="input-group input-group-sm">
+      <span class="input-group-text">blok JSON</span>
+      <input type="text" class="form-control w-url" readonly>
+      <button type="button" class="btn btn-outline-secondary w-copy">Salin</button>
+    </div>
+    <div class="form-text">Kalau tak tersisip otomatis, tempel blok ini ke dalam array JSON di posisi yang kamu mau.</div>
+  </div>
+</div>
+<script>
+(function () {
+  var W = document.getElementById('imgw_{{ widget_target }}');
+  var TA = document.getElementById('{{ widget_target }}');
+  var UP = "{% url 'panel:materi_image_upload' %}";
+  var CSRF = "{{ csrf_token }}";
+  var file = W.querySelector('.w-file'), btn = W.querySelector('.w-up'), msg = W.querySelector('.w-msg');
+  var res = W.querySelector('.w-result'), urlbox = W.querySelector('.w-url'), copy = W.querySelector('.w-copy');
+  var sizeSel = W.querySelector('.w-size');
+  var capInput = W.querySelector('.w-caption');
+  function snippet(url) {
+    var sz = sizeSel ? sizeSel.value : 'medium';
+    var cap = capInput ? capInput.value : '';
+    // JSON.stringify → caption yang berisi tanda kutip/karakter khusus tetap JSON valid
+    return JSON.stringify({ type: 'image', url: url, caption: cap, size: sz });
+  }
+  function smartInsert(v, pos, url) {
+    var s = snippet(url);
+    var i = pos - 1; while (i >= 0 && /\s/.test(v[i])) i--; var prev = i >= 0 ? v[i] : '';
+    var j = pos; while (j < v.length && /\s/.test(v[j])) j++; var next = j < v.length ? v[j] : '';
+    if (prev === '[') return v.slice(0, i + 1) + '\n  ' + s + (next === ']' ? '\n' : ',\n') + v.slice(i + 1);
+    if (next === '{') return v.slice(0, j) + s + ',\n  ' + v.slice(j);
+    if (next === ']' || next === '') return v.slice(0, i + 1) + (prev === ',' ? '\n  ' + s : ',\n  ' + s) + v.slice(i + 1);
+    return v.slice(0, pos) + s + ',' + v.slice(pos);
+  }
+  btn.addEventListener('click', function () {
+    if (!file.files.length) { msg.className = 'w-msg small text-secondary'; msg.textContent = 'Pilih file dulu.'; return; }
+    var fd = new FormData(); fd.append('gambar', file.files[0]);
+    msg.className = 'w-msg small text-secondary'; msg.textContent = 'Mengunggah…'; btn.disabled = true;
+    fetch(UP, { method: 'POST', headers: { 'X-CSRFToken': CSRF }, body: fd })
+      .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+      .then(function (x) {
+        btn.disabled = false;
+        if (!x.ok || !x.j.url) { msg.className = 'w-msg small text-danger'; msg.textContent = ' ' + (x.j.error || 'gagal'); return; }
+        var url = x.j.url; urlbox.value = snippet(url); res.style.display = '';
+        var inserted = false;
+        if (TA) {
+          var pos = (TA.selectionStart != null) ? TA.selectionStart : TA.value.length;
+          var nv = smartInsert(TA.value, pos, url);
+          try { JSON.parse(nv); TA.value = nv; inserted = true; } catch (e) { inserted = false; }
+        }
+        msg.className = 'w-msg small ' + (inserted ? 'text-success' : 'text-warning');
+        msg.textContent = inserted ? ' Blok gambar tersisip di posisi kursor.' : ' Terunggah. Salin blok & tempel manual di posisi yang kamu mau.';
+        file.value = ''; if (inserted && capInput) capInput.value = '';
+      })
+      .catch(function (e) { btn.disabled = false; msg.className = 'w-msg small text-danger'; msg.textContent = ' ' + e; });
+  });
+  copy.addEventListener('click', function () {
+    urlbox.select();
+    if (navigator.clipboard) navigator.clipboard.writeText(urlbox.value);
+    copy.textContent = 'Tersalin '; setTimeout(function () { copy.textContent = 'Salin'; }, 1500);
+  });
+})();
+</script>

@@ -1,0 +1,6 @@
+{% extends 'panel/base.html' %}{% block content %}
+<a href="{% url 'panel:gallery_board' %}">Kembali ke galeri</a><h1 class="h3 mt-3">{{ title }}</h1>
+<p class="text-secondary">Media disimpan di Hostinger. Judul dan keterangan yang disimpan akan tampil sesuai status publikasinya.</p>
+{% if photo.pk %}<img src="{{ photo.image_url }}" alt="{{ photo.alt_text }}" style="display:block;max-width:100%;max-height:300px;object-fit:contain;margin-bottom:20px;border-radius:8px">{% endif %}
+<form method="post" enctype="multipart/form-data">{% csrf_token %}{{ form.non_field_errors }}<div class="card p-3 p-md-4 mb-3">{% for field in form %}<div class="mb-3">{% if field.name == 'is_visible' %}<div class="form-check">{{ field }}<label class="form-check-label" for="{{ field.id_for_label }}">{{ field.label }}</label></div>{% else %}<label class="form-label fw-semibold" for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% endif %}{% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}<div class="text-danger small">{{ field.errors }}</div></div>{% endfor %}</div><button type="submit" class="btn btn-primary px-4">Simpan foto</button></form>
+{% endblock %}

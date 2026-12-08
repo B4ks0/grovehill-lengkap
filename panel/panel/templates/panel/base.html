@@ -1,0 +1,172 @@
+{% load static %}
+<!doctype html>
+<html lang="id" data-bs-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{ title|default:"Dashboard" }} · Grovehill Panel</title>
+<link href="{% static 'panel/vendor/bootstrap-5.3.3.min.css' %}" rel="stylesheet">
+<style>
+  body { height: 100vh; height: var(--panel-viewport-height, 100dvh); overflow: hidden; }
+  .layout { height: 100vh; height: var(--panel-viewport-height, 100dvh); min-height: 0; }
+  .sidebar { box-sizing: border-box; width: 240px; height: 100%; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+  .sidebar .nav-link { color: #d1dced; padding: .35rem 1rem; font-size: .9rem; }
+  .sidebar .nav-link.active, .sidebar .nav-link:hover { color: #fff; background: rgba(255,255,255,.08); border-radius: .4rem; }
+  .sidebar-heading { font-size: .72rem; letter-spacing: .08em; color: #97abc8; }
+  .layout > main { box-sizing: border-box; min-width: 0; min-height: 0; height: 100%; overflow-y: auto; scroll-padding-bottom: 3rem; }
+  .layout > main::after { content: ''; display: block; clear: both; height: calc(2rem + env(safe-area-inset-bottom, 0px)); }
+  .table-wrap { overflow-x: auto; }
+  td, th { white-space: nowrap; max-width: 260px; overflow: hidden; text-overflow: ellipsis; }
+  @media (max-width: 768px) {
+    body { height: auto; overflow: auto; }
+    .layout { flex-direction: column; height: auto; }
+    .sidebar { width: 100%; height: auto; max-height: 45vh; }
+    .layout > main { height: auto; overflow: visible; }
+    .layout > main::after { height: calc(2rem + env(safe-area-inset-bottom, 0px) + var(--panel-obscured-bottom, 0px)); }
+  }
+  .sidebar{width:256px;padding:18px 12px;background:#111f37;color:#e0e7f1;scrollbar-width:thin;scrollbar-color:#415a7c transparent}
+  .panel-brand-row{display:flex;align-items:center;justify-content:space-between;padding:0 8px 14px;border-bottom:1px solid #ffffff12}
+  .panel-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-size:19px;font-weight:700}
+  .panel-brand>.panel-nav-icon{width:26px;height:26px;color:#b8cee9}
+  .panel-brand small{display:block;font-size:10px;color:#a9b9d0;font-weight:400;letter-spacing:.5px;margin-top:2px}
+  .panel-nav-section{margin:18px 0 0}
+  .sidebar-heading{font:600 10px/1.5 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.8px;color:#97abc8;margin:0 0 6px;padding:0 10px}
+  .sidebar .nav-link{display:flex;align-items:center;gap:10px;min-height:40px;padding:9px 10px;font-size:12px;line-height:1.45;color:#d1dced;border-radius:8px;text-decoration:none}
+  .sidebar .nav-link>span:not(.panel-nav-badge):not(.panel-icon){flex:1;min-width:0}
+  .sidebar .nav-link>.panel-icon{flex:0 0 18px}
+  .sidebar .nav-link.active{background:#243d60;color:#fff;font-weight:600}
+  .sidebar .nav-link:hover{background:#ffffff0c;color:#fff}
+  .sidebar .nav-link:focus-visible,.panel-mobile-menu:focus-visible{outline:2px solid #b8cee9;outline-offset:2px}
+  .panel-nav-icon{width:18px;height:18px;flex-shrink:0}
+  .panel-nav-badge{flex-shrink:0;background:#314f78;color:#fff;border-radius:12px;padding:2px 6px;font-size:10px}
+  .panel-nav-section>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:32px}
+  .panel-nav-section>summary::-webkit-details-marker{display:none}
+  .panel-nav-section[open]>summary>span{transform:rotate(180deg)}
+  .panel-nav-footer{border-top:1px solid #ffffff12;margin-top:18px;padding-top:10px}
+  .panel-logout{width:100%;border:0;background:none;text-align:left}
+  .panel-mobile-menu{display:none;align-items:center;gap:6px;padding:8px;border:1px solid #ffffff24;border-radius:8px;background:none;color:#fff;font-size:12px}
+  @media(max-width:768px){.sidebar{width:100%;height:auto;max-height:none;padding:12px}.panel-brand-row{padding-bottom:0;border:0}.panel-mobile-menu{display:flex}#panel-sidebar-content{display:none;margin-top:12px;padding-bottom:8px;max-height:65dvh;overflow-y:auto}.sidebar.is-menu-open #panel-sidebar-content{display:block}.panel-nav-section{margin-top:14px}.sidebar .nav-link{min-height:44px}}
+
+  :root{--bs-primary:#173157;--bs-primary-rgb:23,49,87;--bs-link-color:#173157;--bs-link-color-rgb:23,49,87;--bs-link-hover-color:#0d213f;--bs-body-color:#182740;--bs-body-bg:#f3f5f9;--bs-tertiary-bg:#f3f5f9;--bs-border-color:#dbe2ed}
+  main{color:#182740}
+  main .card{--bs-card-border-color:#dbe2ed;--bs-card-cap-bg:#edf1f7}
+  main h1,main h2,main h3{color:#173157}
+  .btn-primary,.btn-success,.btn-info,.btn-warning{--bs-btn-color:#fff;--bs-btn-hover-color:#fff;--bs-btn-active-color:#fff;--bs-btn-focus-shadow-rgb:23,49,87;--bs-btn-bg:#173157;--bs-btn-border-color:#173157;--bs-btn-hover-bg:#102746;--bs-btn-hover-border-color:#102746;--bs-btn-active-bg:#0d213f;--bs-btn-active-border-color:#0d213f;--bs-btn-disabled-bg:#173157;--bs-btn-disabled-border-color:#173157}
+  .btn-outline-primary,.btn-outline-success,.btn-outline-warning{--bs-btn-focus-shadow-rgb:23,49,87;--bs-btn-color:#173157;--bs-btn-border-color:#173157;--bs-btn-hover-color:#fff;--bs-btn-hover-bg:#173157;--bs-btn-hover-border-color:#173157;--bs-btn-active-color:#fff;--bs-btn-active-bg:#102746;--bs-btn-active-border-color:#102746;--bs-btn-disabled-color:#173157;--bs-btn-disabled-border-color:#173157}
+  .form-control:focus,.form-select:focus{border-color:#728fb4;box-shadow:0 0 0 .15rem #1731571a}
+  .form-check-input:checked{background-color:#173157;border-color:#173157}
+
+  /* Sidebar buka-tutup (meluncur) — laptop: sembunyi/tampil; HP: laci dari kiri */
+  .panel-sb-close,.panel-sb-open{display:none;align-items:center;justify-content:center;width:38px;height:38px;padding:0;border:1px solid #ffffff24;border-radius:8px;background:none;color:#fff;cursor:pointer}
+  .panel-sb-close:focus-visible,.panel-sb-open:focus-visible{outline:2px solid #b8cee9;outline-offset:2px}
+  .panel-sb-backdrop{display:none}
+  @media(min-width:769px){
+    .panel-sb-close{display:inline-flex}
+    .sb-anim .layout>.sidebar{transition:margin-left .25s ease,visibility .25s}
+    .sb-collapsed .layout>.sidebar{margin-left:-256px;visibility:hidden}
+    .panel-sb-open{position:fixed;top:14px;left:14px;z-index:1030;background:#111f37;border-color:#111f37;box-shadow:0 4px 14px #0003;opacity:0;pointer-events:none;transition:opacity .2s}
+    .sb-collapsed .panel-sb-open{display:inline-flex;opacity:1;pointer-events:auto}
+    .sb-collapsed .layout>main{padding-left:4.25rem!important}
+  }
+  @media(max-width:768px){
+    .layout>.sidebar{position:sticky;top:0;z-index:1030}
+    .layout>.sidebar.is-menu-open{z-index:1045}
+    #panel-sidebar-content{display:block!important;position:fixed;top:0;left:0;bottom:0;width:min(300px,84vw);max-height:none!important;margin:0!important;padding:16px 12px calc(24px + env(safe-area-inset-bottom,0px))!important;background:#111f37;overflow-y:auto;overscroll-behavior:contain;z-index:1050;transform:translateX(-100%);visibility:hidden;box-shadow:8px 0 30px #0006}
+    .sb-anim #panel-sidebar-content{transition:transform .25s ease,visibility .25s}
+    .sidebar.is-menu-open #panel-sidebar-content{transform:none;visibility:visible}
+    html[data-bs-theme="dark"] #panel-sidebar-content{background:#101d31}
+    .panel-sb-backdrop{display:block;position:fixed;inset:0;z-index:1040;background:#0008;opacity:0;pointer-events:none;transition:opacity .25s}
+    .sidebar.is-menu-open~.panel-sb-backdrop,.sb-drawer-open .panel-sb-backdrop{opacity:1;pointer-events:auto}
+    .panel-drawer-head{display:flex;align-items:center;justify-content:space-between;padding:0 8px 12px;margin-bottom:4px;border-bottom:1px solid #ffffff12;color:#fff;font-weight:700}
+    .panel-drawer-head .panel-sb-close{display:inline-flex}
+    .sb-drawer-open,.sb-drawer-open body{overflow:hidden}
+  }
+  @media(min-width:769px){.panel-drawer-head{display:none}}
+  @media(prefers-reduced-motion:reduce){.sb-anim .layout>.sidebar,.sb-anim #panel-sidebar-content,.panel-sb-backdrop{transition:none}}
+</style>
+<link rel="stylesheet" href="{% static 'panel/icons-v1.css' %}">
+<script src="{% static 'panel/icons-v1.js' %}"></script>
+<script src="{% static 'panel/viewport-v1.js' %}" defer></script>
+{% include 'panel/_pwa_head.html' %}
+
+<style>
+.panel-theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:8px 10px;border:1px solid #7288a6;border-radius:8px;background:transparent;color:#e5edf8;font:600 12px system-ui;cursor:pointer}.panel-theme-toggle svg{width:17px;height:17px}.panel-brand-row{flex-wrap:wrap;gap:12px}.panel-brand-actions{display:flex;align-items:center;gap:8px}.panel-theme-toggle:focus-visible{outline:2px solid #a9d5ff;outline-offset:3px}
+html[data-bs-theme="dark"]{color-scheme:dark;--bs-body-color:#e0e8f3;--bs-body-bg:#0b1424;--bs-tertiary-bg:#101d31;--bs-secondary-bg:#1b2c44;--bs-secondary-color:#aebdd1;--bs-tertiary-color:#9aaec9;--bs-border-color:#34465f;--bs-link-color:#aacfff;--bs-link-color-rgb:170,207,255;--bs-link-hover-color:#d6e8ff;--bs-emphasis-color:#f1f5fb;--bs-emphasis-color-rgb:241,245,251}
+html[data-bs-theme="dark"] main{color:#e0e8f3;background:#0b1424}
+html[data-bs-theme="dark"] main :is(h1,h2,h3,h4,h5,h6){color:#e7effc}
+html[data-bs-theme="dark"] main .card{--bs-card-bg:#142238;--bs-card-color:#e0e8f3;--bs-card-border-color:#34465f;--bs-card-cap-bg:#1b2c44}
+html[data-bs-theme="dark"] :is(.modal-content,.offcanvas,.dropdown-menu){background-color:#142238;color:#e0e8f3;border-color:#34465f}
+html[data-bs-theme="dark"] main :is(.bg-white,.bg-light){background-color:#142238!important;color:#e0e8f3!important}
+html[data-bs-theme="dark"] main :is(.text-dark,.text-body){color:#e0e8f3!important}
+html[data-bs-theme="dark"] main .text-muted{color:#aebdd1!important}
+html[data-bs-theme="dark"] .table{--bs-table-bg:#142238;--bs-table-color:#e0e8f3;--bs-table-border-color:#34465f;--bs-table-striped-bg:#192b43;--bs-table-striped-color:#e0e8f3;--bs-table-hover-bg:#203550;--bs-table-hover-color:#fff}
+html[data-bs-theme="dark"] :is(.form-control,.form-select){background-color:#101d31;color:#e0e8f3;border-color:#536882}html[data-bs-theme="dark"] .form-control::placeholder{color:#91a5bf}
+html[data-bs-theme="dark"] :is(.btn-outline-primary,.btn-outline-success,.btn-outline-warning){--bs-btn-color:#bcd7fc;--bs-btn-border-color:#7894b8;--bs-btn-disabled-color:#a9bdd6;--bs-btn-disabled-border-color:#536882}
+html[data-bs-theme="dark"] .dsh{--c-muted:#aebdd1;--c-line:#34465f;--c-surface:#142238}
+html[data-bs-theme="dark"] .dsh :is(.kpi-num,h3,.mini b){color:#d8e7ff}
+html[data-bs-theme="dark"] .dsh [style*="background:#fff"]{background:#142238!important}
+html[data-bs-theme="dark"] .sidebar{background:#101d31}
+@media print{html[data-bs-theme="dark"] main{background:white!important;color:black!important}.panel-theme-toggle{display:none}}
+</style>
+<script>
+(()=>{let theme='light';try{theme=localStorage.getItem('gh-panel-theme')||'light'}catch(e){}document.documentElement.setAttribute('data-bs-theme',theme==='dark'?'dark':'light')})();
+(()=>{try{if(localStorage.getItem('gh-panel-sidebar')==='tutup'&&window.matchMedia('(min-width:769px)').matches)document.documentElement.classList.add('sb-collapsed')}catch(e){}})();
+</script>
+
+</head>
+<body class="bg-body-tertiary">
+<div class="d-flex layout">
+  <nav class="sidebar flex-shrink-0" aria-label="Navigasi panel">
+    <div class="panel-brand-row">
+      <a href="{% url 'panel:dashboard' %}" class="panel-brand">{% include 'panel/_nav_icon.html' with icon='brand' %}<span>Grovehill<small>Panel instruktur</small></span></a>
+      <div class="panel-brand-actions"><button class="panel-theme-toggle" type="button" aria-label="Aktifkan mode malam" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 13A8.5 8.5 0 0 1 11 3.5 8.5 8.5 0 1 0 20.5 13Z"/></svg><span>Malam</span></button><button class="panel-sb-close" type="button" data-sb-close aria-label="Tutup menu samping" title="Tutup menu">{% include 'panel/_nav_icon.html' with icon='close' %}</button><button class="panel-mobile-menu" type="button" aria-expanded="false" aria-controls="panel-sidebar-content">{% include 'panel/_nav_icon.html' with icon='menu' %}<span>Menu</span></button></div>
+    </div>
+    <div id="panel-sidebar-content">
+      <div class="panel-drawer-head"><span>Menu</span><button class="panel-sb-close" type="button" data-sb-close aria-label="Tutup menu">{% include 'panel/_nav_icon.html' with icon='close' %}</button></div>
+      {% for section in sidebar_sections %}
+        {% if section.collapsed %}<details class="panel-nav-section" {% if section.active %}open{% endif %}><summary class="sidebar-heading">{{ section.title }}<span aria-hidden="true"><span class="panel-icon icon-chevron" aria-hidden="true"></span></span></summary>{% else %}<section class="panel-nav-section"><h2 class="sidebar-heading">{{ section.title }}</h2>{% endif %}
+          <ul class="nav flex-column">
+            {% for entry in section.entries %}
+            <li class="nav-item"><a class="nav-link{% if entry.active %} active{% endif %}" href="{{ entry.href }}" {% if entry.active %}aria-current="page"{% endif %}>{% include 'panel/_nav_icon.html' with icon=entry.icon %}<span>{{ entry.label }}</span>{% if entry.registration and pendaftar_baru %}<span class="panel-nav-badge" aria-label="{{ pendaftar_baru }} pendaftar baru">{{ pendaftar_baru }}</span>{% endif %}</a></li>
+            {% endfor %}
+          </ul>
+        {% if section.collapsed %}</details>{% else %}</section>{% endif %}
+      {% endfor %}
+      <div class="panel-nav-footer">
+        <button class="nav-link panel-logout" type="button" data-panel-install aria-haspopup="dialog" aria-controls="panel-install-dialog">{% include 'panel/_nav_icon.html' with icon='phone' %}<span>Pasang aplikasi</span></button>
+        <a class="nav-link" href="/admin/">{% include 'panel/_nav_icon.html' with icon='grid' %}<span>Django Admin</span></a>
+        <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="nav-link panel-logout" type="submit">{% include 'panel/_nav_icon.html' with icon='logout' %}<span>Keluar</span></button></form>
+      </div>
+    </div>
+  </nav>
+  <div class="panel-sb-backdrop" data-sb-backdrop aria-hidden="true"></div>
+  <button class="panel-sb-open" type="button" data-sb-open aria-label="Buka menu samping" title="Buka menu">{% include 'panel/_nav_icon.html' with icon='menu' %}</button>
+  <main class="flex-grow-1 p-3 p-md-4">
+    {% for m in messages %}
+      <div class="alert alert-{{ m.tags|default:'info' }} alert-dismissible fade show">{% include 'panel/_nav_icon.html' with icon=m.tags %} {{ m }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</div>
+<script src="{% static 'panel/vendor/bootstrap-5.3.3.bundle.min.js' %}"></script>
+<script>(()=>{
+  const root=document.documentElement,sidebar=document.querySelector('.sidebar'),menuBtn=document.querySelector('.panel-mobile-menu'),openBtn=document.querySelector('[data-sb-open]'),mq=window.matchMedia('(max-width:768px)');
+  if(!sidebar)return;
+  const save=v=>{try{localStorage.setItem('gh-panel-sidebar',v)}catch(e){}};
+  function drawer(open){sidebar.classList.toggle('is-menu-open',open);root.classList.toggle('sb-drawer-open',open);if(menuBtn)menuBtn.setAttribute('aria-expanded',String(open));if(open){const f=sidebar.querySelector('#panel-sidebar-content [data-sb-close]');f&&f.focus({preventScroll:true})}}
+  function desk(collapsed){root.classList.toggle('sb-collapsed',collapsed);save(collapsed?'tutup':'buka');if(collapsed)openBtn&&openBtn.focus({preventScroll:true})}
+  menuBtn&&menuBtn.addEventListener('click',()=>drawer(!sidebar.classList.contains('is-menu-open')));
+  document.querySelectorAll('[data-sb-close]').forEach(b=>b.addEventListener('click',()=>{if(mq.matches){drawer(false);menuBtn&&menuBtn.focus({preventScroll:true})}else desk(true)}));
+  openBtn&&openBtn.addEventListener('click',()=>desk(false));
+  document.querySelector('[data-sb-backdrop]')?.addEventListener('click',()=>drawer(false));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mq.matches&&sidebar.classList.contains('is-menu-open')){drawer(false);menuBtn&&menuBtn.focus()}});
+  sidebar.querySelectorAll('#panel-sidebar-content a.nav-link').forEach(a=>a.addEventListener('click',()=>{if(mq.matches)drawer(false)}));
+  const onMq=()=>{drawer(false);let v=null;try{v=localStorage.getItem('gh-panel-sidebar')}catch(e){}root.classList.toggle('sb-collapsed',!mq.matches&&v==='tutup')};
+  mq.addEventListener?mq.addEventListener('change',onMq):mq.addListener(onMq);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>root.classList.add('sb-anim')));
+})();</script>
+{% include 'panel/_pwa_install.html' %}
+<script>(()=>{const b=document.querySelector('.panel-theme-toggle');function sync(){const dark=document.documentElement.getAttribute('data-bs-theme')==='dark';b.setAttribute('aria-pressed',String(dark));b.setAttribute('aria-label',dark?'Aktifkan mode terang':'Aktifkan mode malam');b.querySelector('span').textContent=dark?'Terang':'Malam'}b.addEventListener('click',()=>{const t=document.documentElement.getAttribute('data-bs-theme')==='dark'?'light':'dark';document.documentElement.setAttribute('data-bs-theme',t);try{localStorage.setItem('gh-panel-theme',t)}catch(e){}sync()});window.addEventListener('storage',e=>{if(e.key==='gh-panel-theme'){document.documentElement.setAttribute('data-bs-theme',e.newValue==='dark'?'dark':'light');sync()}});sync()})();</script>
+</body>
+</html>

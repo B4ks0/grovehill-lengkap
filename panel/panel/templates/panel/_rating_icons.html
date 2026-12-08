@@ -1,0 +1,1 @@
+<span class="panel-rating" role="img" aria-label="{{ rating|default:0 }} of 5 stars">{% for n in "12345" %}<span class="panel-icon {% if forloop.counter <= rating %}icon-star-filled{% else %}icon-star is-empty{% endif %}" aria-hidden="true"></span>{% endfor %}</span>

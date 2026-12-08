@@ -1,0 +1,45 @@
+{% extends 'panel/base.html' %}
+{% load static %}
+{% block content %}
+<link rel="stylesheet" href="{% static 'panel/free-bulk-v1.css' %}">
+<a href="{% url 'panel:free_months' %}" class="small text-decoration-none">← Gratis bulanan</a>
+<h1 class="h4 mt-3 mb-2">Atur gratis sekaligus</h1>
+<p class="small text-secondary">Pilih program, centang pelajar, lalu terapkan bulan gratis yang sama. Maksimal dua bulan per anak, termasuk yang sudah dijalani.</p>
+<form method="post" data-free-bulk>
+  {% csrf_token %}
+  {% if form.non_field_errors %}<div class="alert alert-danger small" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+  <div class="free-bulk-filters mb-3">
+    <div><label for="{{ form.program.id_for_label }}" class="form-label small fw-semibold">Program</label>{{ form.program }}{% if form.program.errors %}<div class="text-danger small">{{ form.program.errors|striptags }}</div>{% endif %}</div>
+    <div data-free-class-wrap hidden><label for="{{ form.cg.id_for_label }}" class="form-label small fw-semibold">Kelas (opsional)</label>{{ form.cg }}{% if form.cg.errors %}<div class="text-danger small">{{ form.cg.errors|striptags }}</div>{% endif %}</div>
+    <div><label for="free-name-search" class="form-label small fw-semibold">Cari nama</label><input id="free-name-search" type="search" class="form-control" data-free-search placeholder="Nama pelajar" autocomplete="off"></div>
+  </div>
+  <fieldset class="mb-3"><legend class="form-label small fw-semibold">{{ form.months.label }}</legend>
+    <div class="d-flex flex-wrap gap-3">{% for option in form.months %}<label class="d-flex align-items-center gap-2 small">{{ option.tag }} {{ option.choice_label }}</label>{% endfor %}</div>
+    {% if form.months.errors %}<div class="text-danger small mt-1">{{ form.months.errors|striptags }}</div>{% endif %}
+  </fieldset>
+  <div class="free-bulk-toolbar mb-2"><span class="small text-secondary" data-free-result role="status">Pilih program untuk melihat pelajar.</span><button type="button" class="btn btn-outline-secondary btn-sm" data-free-clear>Kosongkan pilihan</button></div>
+  {% if form.students.errors %}<div class="text-danger small mb-2" role="alert">{{ form.students.errors|striptags }}</div>{% endif %}
+  <div class="table-wrap free-bulk-table-wrap">
+    <table class="table table-sm align-middle mb-0 free-bulk-table">
+      <thead><tr><th class="free-bulk-check"><input type="checkbox" class="form-check-input" data-free-all aria-label="Pilih semua pelajar yang dapat diterapkan pada hasil filter" disabled></th><th>Nama lengkap</th><th class="free-bulk-class-col">Program / kelas</th><th>Ketentuan</th></tr></thead>
+      <tbody>
+        {% for row in picker_rows %}<tr data-free-row="{{ row.id }}" hidden>
+          <td class="free-bulk-check"><input type="checkbox" name="students" value="{{ row.id }}" id="free-student-{{ row.id }}" class="form-check-input" data-free-check {% if row.checked %}checked{% endif %} {% if not row.eligible %}disabled{% endif %}></td>
+          <td class="free-bulk-name"><label for="free-student-{{ row.id }}">{{ row.name }}</label><small class="free-bulk-mobile-class">{% if row.program == 'privat' %}Privat{% else %}{{ row.group_name }}{% endif %}</small></td>
+          <td class="free-bulk-class-col">{% if row.program == 'privat' %}Privat{% else %}{{ row.group_name }}{% endif %}</td>
+          <td class="free-bulk-reason" data-free-reason>{% if not row.eligible %}{{ row.reason }}{% endif %}</td>
+        </tr>{% endfor %}
+        <tr data-free-empty><td colspan="4" class="text-secondary py-4">Pilih program untuk melihat pelajar.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <nav class="free-bulk-toolbar my-2" data-free-pages hidden aria-label="Pagination pelajar"><span class="small text-secondary" data-free-page></span><div class="d-flex gap-2"><button type="button" class="btn btn-outline-secondary btn-sm" data-free-prev>Sebelumnya</button><button type="button" class="btn btn-outline-secondary btn-sm" data-free-next>Berikutnya</button></div></nav>
+  <p class="small text-secondary my-2">Centang pada judul tabel untuk memilih semua hasil filter yang memenuhi ketentuan, termasuk halaman berikutnya. Pilihan tetap tersimpan saat menyaring kelas atau berpindah halaman; mengganti program mengosongkan pilihan.</p>
+  <div class="free-bulk-selected mb-3" aria-live="polite"><details data-free-selected-details><summary class="small fw-semibold" data-free-count>0 pelajar dipilih</summary><div data-free-selection class="mt-2"></div></details><p class="text-danger small mt-2 mb-0" data-free-warning hidden></p></div>
+  <div class="mb-3" style="max-width:640px"><label for="{{ form.note.id_for_label }}" class="form-label small fw-semibold">{{ form.note.label }}</label>{{ form.note }}{% if form.note.errors %}<div class="text-danger small">{{ form.note.errors|striptags }}</div>{% endif %}</div>
+  <p class="small text-secondary mb-3">Bulan lunas atau yang sudah menerima pembayaran tidak dapat digratiskan. Pengaturan yang sudah gratis tidak diduplikasi. Jika satu pilihan tidak valid, seluruh penerapan dibatalkan.</p>
+  <div class="d-flex gap-2 flex-wrap"><button class="btn btn-primary" data-free-submit>Terapkan gratis</button><a href="{% url 'panel:free_months' %}" class="btn btn-outline-secondary">Batal</a></div>
+</form>
+{{ picker_rows|json_script:'free-bulk-data' }}
+<script src="{% static 'panel/free-bulk-v1.js' %}"></script>
+{% endblock %}

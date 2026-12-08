@@ -1,0 +1,1472 @@
+[
+  {
+    "title": "Present Simple dan Present Continuous",
+    "summary": "Memilih bentuk untuk kebiasaan dan kegiatan yang sedang berlangsung.",
+    "minutes": 19,
+    "pairs": {
+      "setiap hari": "every day",
+      "saat ini": "at the moment",
+      "biasanya": "usually",
+      "sedang menunggu": "is waiting"
+    },
+    "mcqs": [
+      {
+        "prompt": "Mira usually _____ at home, but today she _____ at the library.",
+        "choices": [
+          "studies / is studying",
+          "is studying / studies",
+          "study / studying"
+        ],
+        "answer": "studies / is studying",
+        "explanation": "Usually menandai kebiasaan; today dalam konteks ini menandai keadaan sementara."
+      },
+      {
+        "prompt": "Why can’t Dito answer the phone?",
+        "choices": [
+          "He is taking a shower.",
+          "He takes a shower every morning.",
+          "He take a shower now."
+        ],
+        "answer": "He is taking a shower.",
+        "explanation": "Kegiatan yang berlangsung sekarang memakai am/is/are + verb-ing."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Kalimat “I am knowing the answer” lazim dipakai dalam bahasa Inggris standar.",
+        "answer": false,
+        "explanation": "Know biasanya merupakan stative verb: I know the answer."
+      }
+    ],
+    "writing": "Tulis enam kalimat: tiga kebiasaanmu dan tiga kegiatan yang sedang terjadi di sekitarmu.",
+    "hint": "Bedakan penanda waktu seperti every day dengan now atau at the moment."
+  },
+  {
+    "title": "Simple Past: Regular dan Irregular",
+    "summary": "Menceritakan kejadian selesai dengan kata kerja beraturan dan tidak beraturan.",
+    "minutes": 21,
+    "pairs": {
+      "mengunjungi": "visited",
+      "membeli": "bought",
+      "mengambil": "took",
+      "tiba": "arrived"
+    },
+    "mcqs": [
+      {
+        "prompt": "Last night, we _____ dinner at a small café.",
+        "choices": [
+          "ate",
+          "eat",
+          "eated"
+        ],
+        "answer": "ate",
+        "explanation": "Bentuk lampau tidak beraturan dari eat adalah ate."
+      },
+      {
+        "prompt": "Pilih kalimat negatif yang benar.",
+        "choices": [
+          "She didn’t watch the film.",
+          "She didn’t watched the film.",
+          "She not watch the film."
+        ],
+        "answer": "She didn’t watch the film.",
+        "explanation": "Sesudah did not, kata kerja kembali ke bentuk dasar."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Pertanyaan “Did you went there?” sudah benar.",
+        "answer": false,
+        "explanation": "Sesudah did gunakan bentuk dasar: Did you go there?"
+      }
+    ],
+    "writing": "Ceritakan akhir pekan terakhirmu dalam tujuh kalimat dan gunakan sedikitnya tiga irregular verbs.",
+    "hint": "Tambahkan penanda urutan: first, then, after that, dan finally."
+  },
+  {
+    "title": "Past Continuous dan Kejadian Terputus",
+    "summary": "Menghubungkan kegiatan yang sedang berlangsung di masa lalu dengan kejadian singkat.",
+    "minutes": 21,
+    "pairs": {
+      "sedang tidur": "was sleeping",
+      "sedang belajar": "were studying",
+      "ketika": "when",
+      "sementara": "while"
+    },
+    "mcqs": [
+      {
+        "prompt": "I _____ home when it started to rain.",
+        "choices": [
+          "was walking",
+          "walked now",
+          "am walking"
+        ],
+        "answer": "was walking",
+        "explanation": "Was walking menyatakan kegiatan yang sedang berlangsung saat hujan mulai."
+      },
+      {
+        "prompt": "While the children were playing, their mother _____ dinner.",
+        "choices": [
+          "was cooking",
+          "cooks yesterday",
+          "is cook"
+        ],
+        "answer": "was cooking",
+        "explanation": "Dua kegiatan yang berlangsung bersamaan dapat memakai past continuous."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Dalam “The phone rang while I was sleeping”, rang adalah kejadian singkat.",
+        "answer": true,
+        "explanation": "Simple past rang memotong kegiatan was sleeping yang sedang berlangsung."
+      }
+    ],
+    "writing": "Tulis cerita pendek tentang sesuatu yang terjadi ketika kamu sedang melakukan kegiatan lain.",
+    "hint": "Gunakan was/were + -ing, when, dan while."
+  },
+  {
+    "title": "Present Perfect untuk Pengalaman",
+    "summary": "Membicarakan pengalaman hidup tanpa menyebut waktu lampau yang spesifik.",
+    "minutes": 23,
+    "pairs": {
+      "pernah": "ever",
+      "belum pernah": "never",
+      "sudah mengunjungi": "have visited",
+      "sudah mencoba": "has tried"
+    },
+    "mcqs": [
+      {
+        "prompt": "_____ you ever _____ sushi?",
+        "choices": [
+          "Have / tried",
+          "Did / tried",
+          "Has / try"
+        ],
+        "answer": "Have / tried",
+        "explanation": "Pengalaman sampai sekarang memakai Have you ever + past participle."
+      },
+      {
+        "prompt": "Nina _____ never been on a plane.",
+        "choices": [
+          "has",
+          "did",
+          "is"
+        ],
+        "answer": "has",
+        "explanation": "Subjek Nina memakai has + past participle been."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Present perfect cocok dengan waktu selesai yang spesifik seperti “yesterday at 7”.",
+        "answer": false,
+        "explanation": "Waktu lampau spesifik biasanya memakai simple past."
+      }
+    ],
+    "writing": "Tulis enam pertanyaan Have you ever ...? lalu jawab tiga pertanyaan itu tentang dirimu.",
+    "hint": "Gunakan Yes, I have / No, I haven’t dan tambahkan rincian simple past bila ada."
+  },
+  {
+    "title": "Present Perfect: Just, Already, dan Yet",
+    "summary": "Menjelaskan tindakan yang baru selesai, sudah selesai, atau belum selesai.",
+    "minutes": 21,
+    "pairs": {
+      "baru saja": "just",
+      "sudah": "already",
+      "belum": "not yet",
+      "sudah selesai": "have finished"
+    },
+    "mcqs": [
+      {
+        "prompt": "I have _____ sent the email, so you can check it now.",
+        "choices": [
+          "just",
+          "yet",
+          "last night"
+        ],
+        "answer": "just",
+        "explanation": "Just berada di antara have dan past participle untuk sesuatu yang baru selesai."
+      },
+      {
+        "prompt": "Has Rudi arrived _____?",
+        "choices": [
+          "yet",
+          "already yesterday",
+          "just now ago"
+        ],
+        "answer": "yet",
+        "explanation": "Yet lazim berada di akhir pertanyaan dan kalimat negatif."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "“We haven’t eaten yet” berarti kegiatan makan belum terjadi sampai sekarang.",
+        "answer": true,
+        "explanation": "Not ... yet menyatakan sesuatu yang masih ditunggu."
+      }
+    ],
+    "writing": "Buat dialog enam baris tentang persiapan acara. Gunakan just, already, dan yet.",
+    "hint": "Contoh topik: menyiapkan makanan, mengirim undangan, dan membersihkan ruangan."
+  },
+  {
+    "title": "Future Plans: Going To dan Present Continuous",
+    "summary": "Menyatakan niat serta rencana yang sudah diatur.",
+    "minutes": 22,
+    "pairs": {
+      "berencana untuk": "be going to",
+      "bertemu besok": "meeting tomorrow",
+      "memesan": "book",
+      "mengatur": "arrange"
+    },
+    "mcqs": [
+      {
+        "prompt": "We _____ visit Bali next month. We are still choosing a hotel.",
+        "choices": [
+          "are going to",
+          "will yesterday",
+          "going"
+        ],
+        "answer": "are going to",
+        "explanation": "Going to menyatakan niat atau rencana."
+      },
+      {
+        "prompt": "I _____ the dentist at 3 p.m. tomorrow; the appointment is confirmed.",
+        "choices": [
+          "am seeing",
+          "see every day",
+          "saw"
+        ],
+        "answer": "am seeing",
+        "explanation": "Present continuous dapat menyatakan pengaturan masa depan yang pasti."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Kalimat “She is meeting Ana tonight” dapat merujuk pada rencana masa depan.",
+        "answer": true,
+        "explanation": "Penanda tonight membuat present continuous bermakna masa depan."
+      }
+    ],
+    "writing": "Tulis jadwal akhir pekanmu: dua niat dan dua pengaturan yang sudah pasti.",
+    "hint": "Gunakan going to untuk niat dan present continuous untuk janji atau pengaturan."
+  },
+  {
+    "title": "Will untuk Prediksi dan Keputusan",
+    "summary": "Menggunakan will untuk prediksi, tawaran, janji, dan keputusan spontan.",
+    "minutes": 20,
+    "pairs": {
+      "mungkin akan": "will probably",
+      "saya akan membantu": "I’ll help",
+      "janji": "promise",
+      "prediksi": "prediction"
+    },
+    "mcqs": [
+      {
+        "prompt": "The bags look heavy. I _____ carry one for you.",
+        "choices": [
+          "’ll",
+          "am going yesterday to",
+          "did"
+        ],
+        "answer": "’ll",
+        "explanation": "Keputusan atau tawaran spontan dapat memakai will."
+      },
+      {
+        "prompt": "I think people _____ use more electric cars in the future.",
+        "choices": [
+          "will",
+          "are yesterday",
+          "have"
+        ],
+        "answer": "will",
+        "explanation": "I think sering memperkenalkan prediksi dengan will."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "“I’ll call you tonight” dapat berfungsi sebagai janji.",
+        "answer": true,
+        "explanation": "Will sering digunakan untuk janji dan komitmen sederhana."
+      }
+    ],
+    "writing": "Tulis lima prediksi tentang sepuluh tahun mendatang dan dua tawaran bantuan.",
+    "hint": "Gunakan I think ..., probably, maybe, dan I’ll ...."
+  },
+  {
+    "title": "Countable, Uncountable, dan Quantifiers",
+    "summary": "Memilih much, many, a few, a little, serta enough berdasarkan jenis kata benda.",
+    "minutes": 22,
+    "pairs": {
+      "beberapa teman": "a few friends",
+      "sedikit air": "a little water",
+      "terlalu banyak": "too much",
+      "cukup": "enough"
+    },
+    "mcqs": [
+      {
+        "prompt": "How _____ information do we need?",
+        "choices": [
+          "much",
+          "many",
+          "a few"
+        ],
+        "answer": "much",
+        "explanation": "Information adalah uncountable noun sehingga memakai much."
+      },
+      {
+        "prompt": "There are only _____ chairs, but we need ten.",
+        "choices": [
+          "a few",
+          "a little",
+          "much"
+        ],
+        "answer": "a few",
+        "explanation": "Chairs dapat dihitung dan berbentuk jamak."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "“A little time” berarti ada sedikit waktu, bukan sama sekali tidak ada.",
+        "answer": true,
+        "explanation": "A little memiliki makna positif: sejumlah kecil masih tersedia."
+      }
+    ],
+    "writing": "Buat daftar kebutuhan piknik dengan many, much, a few, a little, dan enough.",
+    "hint": "Kelompokkan benda yang dapat dihitung dan yang tidak dapat dihitung."
+  },
+  {
+    "title": "Articles: A, An, The, dan Tanpa Artikel",
+    "summary": "Memilih artikel saat memperkenalkan, mengkhususkan, atau membicarakan sesuatu secara umum.",
+    "minutes": 21,
+    "pairs": {
+      "sebuah payung": "an umbrella",
+      "matahari": "the sun",
+      "musik secara umum": "music",
+      "buku yang tadi": "the book"
+    },
+    "mcqs": [
+      {
+        "prompt": "I saw _____ interesting film. _____ film was about space.",
+        "choices": [
+          "an / The",
+          "the / An",
+          "a / A"
+        ],
+        "answer": "an / The",
+        "explanation": "Penyebutan pertama memakai an; penyebutan berikutnya menjadi spesifik dengan the."
+      },
+      {
+        "prompt": "Pilih kalimat umum yang tepat.",
+        "choices": [
+          "I like music.",
+          "I like the music in general always.",
+          "I like a music."
+        ],
+        "answer": "I like music.",
+        "explanation": "Kata benda uncountable dalam makna umum sering tanpa artikel."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Kita memakai the untuk benda unik seperti the sun.",
+        "answer": true,
+        "explanation": "The dipakai ketika pendengar dapat mengenali rujukan yang unik."
+      }
+    ],
+    "writing": "Tulis satu paragraf tentang tempat yang kamu kunjungi dan perhatikan setiap penggunaan artikel.",
+    "hint": "Perkenalkan benda dengan a/an, lalu rujuk kembali dengan the."
+  },
+  {
+    "title": "Comparatives, Superlatives, dan As ... As",
+    "summary": "Membandingkan dua atau lebih orang, benda, dan tempat secara lebih lengkap.",
+    "minutes": 22,
+    "pairs": {
+      "paling ramai": "the busiest",
+      "sama cepatnya": "as fast as",
+      "kurang mahal": "less expensive",
+      "lebih jauh": "farther"
+    },
+    "mcqs": [
+      {
+        "prompt": "This road is _____ than the old road.",
+        "choices": [
+          "safer",
+          "more safe than",
+          "safest"
+        ],
+        "answer": "safer",
+        "explanation": "Safe menjadi safer untuk membandingkan dua hal."
+      },
+      {
+        "prompt": "Which is _____ building in your town?",
+        "choices": [
+          "the tallest",
+          "taller",
+          "as tall"
+        ],
+        "answer": "the tallest",
+        "explanation": "Superlative memakai the untuk satu anggota paling menonjol dalam kelompok."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "“My bag isn’t as heavy as yours” berarti tas saya lebih ringan.",
+        "answer": true,
+        "explanation": "Not as heavy as menunjukkan tingkat berat yang lebih rendah."
+      }
+    ],
+    "writing": "Bandingkan tiga tempat yang kamu kenal dalam delapan kalimat.",
+    "hint": "Gunakan comparative, superlative, dan satu pola as ... as."
+  },
+  {
+    "title": "Modal: Have To, Must, dan Should",
+    "summary": "Membedakan kewajiban, aturan kuat, larangan, dan saran.",
+    "minutes": 21,
+    "pairs": {
+      "harus bekerja": "have to work",
+      "wajib": "must",
+      "sebaiknya": "should",
+      "dilarang": "mustn’t"
+    },
+    "mcqs": [
+      {
+        "prompt": "You _____ show your ticket before entering.",
+        "choices": [
+          "have to",
+          "should maybe",
+          "mustn’t"
+        ],
+        "answer": "have to",
+        "explanation": "Have to menyatakan kewajiban karena aturan atau keadaan."
+      },
+      {
+        "prompt": "You look tired. You _____ go to bed earlier.",
+        "choices": [
+          "should",
+          "mustn’t",
+          "don’t have to"
+        ],
+        "answer": "should",
+        "explanation": "Should menyatakan saran."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "“You don’t have to come early” berarti kamu dilarang datang lebih awal.",
+        "answer": false,
+        "explanation": "Don’t have to berarti tidak wajib; mustn’t berarti dilarang."
+      }
+    ],
+    "writing": "Tulis aturan dan saran untuk siswa baru: dua have to, dua mustn’t, dan dua should.",
+    "hint": "Bedakan aturan wajib, larangan, dan saran."
+  },
+  {
+    "title": "Can, Could, dan Permintaan Sopan",
+    "summary": "Meminta izin, bantuan, atau layanan dengan tingkat kesopanan yang sesuai.",
+    "minutes": 20,
+    "pairs": {
+      "bolehkah saya": "could I",
+      "bisakah Anda": "could you",
+      "tentu saja": "of course",
+      "maaf, tidak bisa": "sorry, I can’t"
+    },
+    "mcqs": [
+      {
+        "prompt": "_____ you open the window, please?",
+        "choices": [
+          "Could",
+          "Mustn’t",
+          "Did"
+        ],
+        "answer": "Could",
+        "explanation": "Could you ...? adalah permintaan bantuan yang sopan."
+      },
+      {
+        "prompt": "Di kafe, permintaan yang alami adalah ...",
+        "choices": [
+          "Could I have a glass of water, please?",
+          "I must water now.",
+          "Can water is mine?"
+        ],
+        "answer": "Could I have a glass of water, please?",
+        "explanation": "Could I have ...? cocok untuk meminta barang atau layanan."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Can I ...? dan Could I ...? sama-sama dapat digunakan untuk meminta izin.",
+        "answer": true,
+        "explanation": "Could I biasanya terdengar sedikit lebih sopan atau formal."
+      }
+    ],
+    "writing": "Buat tiga dialog singkat: meminta izin, meminta bantuan, dan memesan sesuatu.",
+    "hint": "Gunakan please, thank you, dan respons positif atau penolakan yang sopan."
+  },
+  {
+    "title": "Relative Clauses: Who, Which, dan That",
+    "summary": "Menambahkan informasi tentang orang atau benda tanpa membuat kalimat terpisah.",
+    "minutes": 22,
+    "pairs": {
+      "orang yang": "person who",
+      "benda yang": "thing which",
+      "film yang": "film that",
+      "tetangga": "neighbour"
+    },
+    "mcqs": [
+      {
+        "prompt": "A mechanic is a person _____ repairs cars.",
+        "choices": [
+          "who",
+          "which",
+          "where"
+        ],
+        "answer": "who",
+        "explanation": "Who merujuk pada orang."
+      },
+      {
+        "prompt": "This is the phone _____ I bought yesterday.",
+        "choices": [
+          "that",
+          "who",
+          "when"
+        ],
+        "answer": "that",
+        "explanation": "That dapat merujuk pada benda dalam defining relative clause."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "“A library is a place who has books” memakai relative pronoun yang tepat.",
+        "answer": false,
+        "explanation": "Untuk place/benda gunakan that/which, atau where dengan struktur berbeda."
+      }
+    ],
+    "writing": "Gabungkan enam pasang kalimat memakai who, which, atau that.",
+    "hint": "Contoh: I know a woman. She teaches art. → I know a woman who teaches art."
+  },
+  {
+    "title": "First Conditional",
+    "summary": "Membicarakan kemungkinan masa depan dan akibatnya.",
+    "minutes": 22,
+    "pairs": {
+      "jika hujan": "if it rains",
+      "akan tinggal": "will stay",
+      "terlambat": "late",
+      "kemungkinan": "possibility"
+    },
+    "mcqs": [
+      {
+        "prompt": "If we leave now, we _____ the bus.",
+        "choices": [
+          "will catch",
+          "caught",
+          "catch yesterday"
+        ],
+        "answer": "will catch",
+        "explanation": "Klausa hasil memakai will + kata kerja dasar."
+      },
+      {
+        "prompt": "Pilih kalimat yang benar.",
+        "choices": [
+          "If it rains, we’ll stay inside.",
+          "If it will rain, we stay yesterday.",
+          "If rains, we will stayed."
+        ],
+        "answer": "If it rains, we’ll stay inside.",
+        "explanation": "Klausa if memakai present simple meskipun maknanya masa depan."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Urutan klausa boleh dibalik: “We’ll stay inside if it rains.”",
+        "answer": true,
+        "explanation": "Makna tetap sama; koma biasanya tidak diperlukan jika klausa if berada di akhir."
+      }
+    ],
+    "writing": "Tulis enam kemungkinan dan hasilnya tentang sekolah, cuaca, uang, atau akhir pekan.",
+    "hint": "Pakai If + present simple, will + base verb."
+  },
+  {
+    "title": "Gerund dan Infinitive Dasar",
+    "summary": "Memakai verb-ing atau to + verb setelah kata kerja umum.",
+    "minutes": 22,
+    "pairs": {
+      "suka membaca": "enjoy reading",
+      "ingin pergi": "want to go",
+      "berharap bertemu": "hope to meet",
+      "selesai bekerja": "finish working"
+    },
+    "mcqs": [
+      {
+        "prompt": "I enjoy _____ new people.",
+        "choices": [
+          "meeting",
+          "to meeting",
+          "meet to"
+        ],
+        "answer": "meeting",
+        "explanation": "Enjoy diikuti gerund atau verb-ing."
+      },
+      {
+        "prompt": "They decided _____ by train.",
+        "choices": [
+          "to travel",
+          "travelling to",
+          "travelled"
+        ],
+        "answer": "to travel",
+        "explanation": "Decide umumnya diikuti to-infinitive."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "“She wants learning English” adalah pola standar yang benar.",
+        "answer": false,
+        "explanation": "Want diikuti to-infinitive: She wants to learn English."
+      }
+    ],
+    "writing": "Tulis delapan kalimat tentang hal yang kamu sukai, hindari, ingin, dan rencanakan.",
+    "hint": "Gunakan enjoy/finish + -ing dan want/hope/plan + to-infinitive."
+  },
+  {
+    "title": "Adverbs of Manner",
+    "summary": "Menjelaskan cara suatu tindakan dilakukan dan mengenali bentuk tidak beraturan.",
+    "minutes": 19,
+    "pairs": {
+      "dengan hati-hati": "carefully",
+      "dengan cepat": "quickly",
+      "dengan baik": "well",
+      "dengan keras": "hard"
+    },
+    "mcqs": [
+      {
+        "prompt": "Please speak _____; the baby is sleeping.",
+        "choices": [
+          "quietly",
+          "quiet",
+          "more quiet person"
+        ],
+        "answer": "quietly",
+        "explanation": "Adverb quietly menjelaskan cara speak dilakukan."
+      },
+      {
+        "prompt": "Rina sings very _____.",
+        "choices": [
+          "well",
+          "good",
+          "bestly"
+        ],
+        "answer": "well",
+        "explanation": "Bentuk adverb dari good adalah well."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Dalam “He works hard”, hard adalah adverb yang benar tanpa akhiran -ly.",
+        "answer": true,
+        "explanation": "Hard dapat berfungsi sebagai adjective maupun adverb."
+      }
+    ],
+    "writing": "Deskripsikan bagaimana lima orang melakukan kegiatan berbeda.",
+    "hint": "Pilih kata kerja yang jelas lalu tambahkan carefully, slowly, well, atau adverb lain."
+  },
+  {
+    "title": "Phrasal Verbs Sehari-hari",
+    "summary": "Memahami gabungan kata kerja dan partikel yang umum dalam rutinitas.",
+    "minutes": 20,
+    "pairs": {
+      "bangun tidur": "wake up",
+      "memakai pakaian": "put on",
+      "mencari": "look for",
+      "mematikan": "turn off"
+    },
+    "mcqs": [
+      {
+        "prompt": "Please _____ the lights before you leave.",
+        "choices": [
+          "turn off",
+          "look after",
+          "wake up"
+        ],
+        "answer": "turn off",
+        "explanation": "Turn off berarti mematikan perangkat atau lampu."
+      },
+      {
+        "prompt": "I can’t find my keys. Can you help me _____ them?",
+        "choices": [
+          "look for",
+          "put on",
+          "sit down"
+        ],
+        "answer": "look for",
+        "explanation": "Look for berarti berusaha menemukan sesuatu."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "“Look after the baby” berarti menjaga bayi.",
+        "answer": true,
+        "explanation": "Look after bermakna merawat atau menjaga."
+      }
+    ],
+    "writing": "Tulis rutinitas harian menggunakan sedikitnya enam phrasal verbs.",
+    "hint": "Gunakan konteks agar arti setiap phrasal verb jelas."
+  },
+  {
+    "title": "Pekerjaan dan Dunia Kerja",
+    "summary": "Membicarakan pekerjaan, tanggung jawab, jadwal, dan pengalaman kerja sederhana.",
+    "minutes": 23,
+    "pairs": {
+      "melamar pekerjaan": "apply for a job",
+      "rekan kerja": "colleague",
+      "giliran kerja": "shift",
+      "menghadiri rapat": "attend a meeting"
+    },
+    "mcqs": [
+      {
+        "prompt": "A nurse usually _____ patients in a hospital.",
+        "choices": [
+          "looks after",
+          "looks for a job patient",
+          "turns a nurse"
+        ],
+        "answer": "looks after",
+        "explanation": "Look after berarti merawat."
+      },
+      {
+        "prompt": "A: “What do you do?” B: “_____”",
+        "choices": [
+          "I’m a shop assistant.",
+          "I do at eight o’clock.",
+          "I am work yesterday."
+        ],
+        "answer": "I’m a shop assistant.",
+        "explanation": "What do you do? menanyakan pekerjaan."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "“I work the night shift” menjelaskan waktu kerja, bukan jenis pekerjaan.",
+        "answer": true,
+        "explanation": "Shift adalah periode waktu kerja."
+      }
+    ],
+    "writing": "Tulis profil pekerjaan idealmu: jabatan, tempat, tugas, jam kerja, dan alasan.",
+    "hint": "Gunakan I’d like to be ..., I would work ..., dan because ...."
+  },
+  {
+    "title": "Sekolah, Kursus, dan Cara Belajar",
+    "summary": "Mendiskusikan mata pelajaran, kebiasaan belajar, kesulitan, dan kemajuan.",
+    "minutes": 23,
+    "pairs": {
+      "mengikuti kursus": "take a course",
+      "lulus ujian": "pass an exam",
+      "mencatat": "take notes",
+      "meningkatkan": "improve"
+    },
+    "mcqs": [
+      {
+        "prompt": "I need to _____ my listening before the test.",
+        "choices": [
+          "improve",
+          "pass a listening",
+          "note improve"
+        ],
+        "answer": "improve",
+        "explanation": "Improve berarti membuat kemampuan menjadi lebih baik."
+      },
+      {
+        "prompt": "Which habit helps you remember a lesson?",
+        "choices": [
+          "Reviewing your notes.",
+          "Forgetting every instruction.",
+          "Never practising."
+        ],
+        "answer": "Reviewing your notes.",
+        "explanation": "Meninjau catatan membantu mengulang informasi penting."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "“Fail an exam” dan “pass an exam” memiliki arti yang berlawanan.",
+        "answer": true,
+        "explanation": "Pass berarti berhasil; fail berarti tidak berhasil mencapai nilai kelulusan."
+      }
+    ],
+    "writing": "Buat rencana belajar satu minggu dengan target, waktu, kegiatan, dan cara memeriksa kemajuan.",
+    "hint": "Gunakan need to, should, going to, dan kosakata belajar."
+  },
+  {
+    "title": "Rumah, Menyewa, dan Perbaikan",
+    "summary": "Memahami iklan tempat tinggal dan menjelaskan masalah rumah sederhana.",
+    "minutes": 23,
+    "pairs": {
+      "uang sewa": "rent",
+      "pemilik rumah": "landlord",
+      "rusak": "broken",
+      "memperbaiki": "repair"
+    },
+    "mcqs": [
+      {
+        "prompt": "Iklan: “Small furnished room, $120 per week, bills included.” Apa yang termasuk?",
+        "choices": [
+          "Biaya tagihan.",
+          "Makanan setiap hari.",
+          "Sebuah mobil."
+        ],
+        "answer": "Biaya tagihan.",
+        "explanation": "Bills included berarti biaya seperti listrik atau air sudah masuk harga."
+      },
+      {
+        "prompt": "The shower isn’t working. I need to call the _____.",
+        "choices": [
+          "landlord",
+          "passenger",
+          "waiter"
+        ],
+        "answer": "landlord",
+        "explanation": "Landlord adalah pemilik atau pihak yang menyewakan rumah."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Furnished berarti tempat tinggal tersedia tanpa perabot apa pun.",
+        "answer": false,
+        "explanation": "Furnished berarti perabot dasar sudah tersedia."
+      }
+    ],
+    "writing": "Tulis pesan kepada pemilik rumah tentang dua masalah dan waktu yang cocok untuk perbaikan.",
+    "hint": "Jelaskan masalah dengan sopan: The ... isn’t working. Could you ...?"
+  },
+  {
+    "title": "Makanan, Resep, dan Restoran",
+    "summary": "Mengikuti urutan resep serta memesan dan menanggapi masalah di restoran.",
+    "minutes": 23,
+    "pairs": {
+      "memotong": "chop",
+      "merebus": "boil",
+      "menu": "menu",
+      "tagihan": "bill"
+    },
+    "mcqs": [
+      {
+        "prompt": "Resep berkata “First, boil the water.” Apa yang dilakukan terlebih dahulu?",
+        "choices": [
+          "Heat the water until it boils.",
+          "Serve the meal.",
+          "Pay the bill."
+        ],
+        "answer": "Heat the water until it boils.",
+        "explanation": "Boil the water berarti memanaskan air sampai mendidih."
+      },
+      {
+        "prompt": "Cara sopan melaporkan pesanan yang salah adalah ...",
+        "choices": [
+          "Excuse me, I ordered the soup, not the salad.",
+          "This wrong. Go!",
+          "I no order anything soup."
+        ],
+        "answer": "Excuse me, I ordered the soup, not the salad.",
+        "explanation": "Excuse me dan penjelasan yang jelas membuat keluhan tetap sopan."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "“Could we have the bill, please?” digunakan ketika ingin membayar.",
+        "answer": true,
+        "explanation": "Bill adalah daftar biaya makanan dan minuman."
+      }
+    ],
+    "writing": "Tulis resep sederhana lima langkah atau dialog restoran delapan baris.",
+    "hint": "Gunakan first, next, then, after that, dan finally."
+  },
+  {
+    "title": "Kesehatan, Janji Temu, dan Saran",
+    "summary": "Mendeskripsikan gejala, mengatur janji, dan memahami saran dasar.",
+    "minutes": 24,
+    "pairs": {
+      "membuat janji": "make an appointment",
+      "demam": "fever",
+      "obat": "medicine",
+      "merasa lebih baik": "feel better"
+    },
+    "mcqs": [
+      {
+        "prompt": "You have had a cough for a week. What should you do?",
+        "choices": [
+          "Make an appointment with a doctor.",
+          "Run all night.",
+          "Never drink anything."
+        ],
+        "answer": "Make an appointment with a doctor.",
+        "explanation": "Keluhan yang berlangsung lama layak dibicarakan dengan tenaga kesehatan."
+      },
+      {
+        "prompt": "Receptionist: “Is Tuesday at ten suitable?” Respons yang tepat adalah ...",
+        "choices": [
+          "Yes, that works for me.",
+          "I suitable medicine.",
+          "Tuesday was a fever."
+        ],
+        "answer": "Yes, that works for me.",
+        "explanation": "That works for me menyatakan waktu tersebut cocok."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "“Take this medicine twice a day” berarti meminumnya dua kali setiap hari.",
+        "answer": true,
+        "explanation": "Twice a day menyatakan frekuensi dua kali per hari."
+      }
+    ],
+    "writing": "Buat dialog telepon untuk membuat janji dokter dan menjelaskan dua gejala.",
+    "hint": "Sertakan durasi gejala: I’ve had ... for three days."
+  },
+  {
+    "title": "Perjalanan, Hotel, dan Masalah",
+    "summary": "Memesan akomodasi, memahami rincian perjalanan, dan meminta solusi.",
+    "minutes": 24,
+    "pairs": {
+      "kamar tunggal": "single room",
+      "pemesanan": "booking",
+      "ketinggalan kereta": "miss the train",
+      "bagasi": "luggage"
+    },
+    "mcqs": [
+      {
+        "prompt": "You need a room for two people. Which room should you ask for?",
+        "choices": [
+          "A double room.",
+          "A single ticket.",
+          "A luggage room only."
+        ],
+        "answer": "A double room.",
+        "explanation": "Double room dirancang untuk dua tamu."
+      },
+      {
+        "prompt": "My train was at 8:00, but I arrived at 8:10. I _____ it.",
+        "choices": [
+          "missed",
+          "lost at",
+          "was missing now"
+        ],
+        "answer": "missed",
+        "explanation": "Miss a train berarti tidak sempat menaikinya sebelum berangkat."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "“Breakfast is included” berarti sarapan tidak memerlukan biaya tambahan.",
+        "answer": true,
+        "explanation": "Included menunjukkan layanan sudah masuk dalam harga."
+      }
+    ],
+    "writing": "Tulis email pendek kepada hotel untuk memesan kamar dan menanyakan dua fasilitas.",
+    "hint": "Cantumkan tanggal, jumlah tamu, jenis kamar, dan pertanyaan yang jelas."
+  },
+  {
+    "title": "Belanja, Pengembalian, dan Keluhan",
+    "summary": "Membandingkan produk serta menjelaskan kerusakan dan meminta penukaran.",
+    "minutes": 23,
+    "pairs": {
+      "struk": "receipt",
+      "mengembalikan": "return",
+      "mengganti barang": "exchange",
+      "ukuran": "size"
+    },
+    "mcqs": [
+      {
+        "prompt": "This shirt is too small. Could I _____ it for a larger one?",
+        "choices": [
+          "exchange",
+          "receipt",
+          "price it yesterday"
+        ],
+        "answer": "exchange",
+        "explanation": "Exchange berarti menukar barang dengan barang lain."
+      },
+      {
+        "prompt": "Mengapa pembeli biasanya membawa receipt?",
+        "choices": [
+          "To show proof of purchase.",
+          "To make the item larger.",
+          "To choose a bus stop."
+        ],
+        "answer": "To show proof of purchase.",
+        "explanation": "Struk membuktikan bahwa barang dibeli di toko tersebut."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "“It doesn’t fit me” dapat digunakan untuk pakaian yang ukurannya tidak sesuai.",
+        "answer": true,
+        "explanation": "Fit membicarakan kesesuaian ukuran atau bentuk pakaian."
+      }
+    ],
+    "writing": "Buat dialog keluhan di toko: jelaskan masalah, tunjukkan struk, dan minta solusi.",
+    "hint": "Gunakan I bought this ..., but ..., Could I return/exchange it?"
+  },
+  {
+    "title": "Teknologi dan Petunjuk Penggunaan",
+    "summary": "Memahami instruksi perangkat serta menjelaskan masalah teknologi sederhana.",
+    "minutes": 22,
+    "pairs": {
+      "mengisi daya": "charge",
+      "kata sandi": "password",
+      "mengunduh": "download",
+      "menyalakan ulang": "restart"
+    },
+    "mcqs": [
+      {
+        "prompt": "Your phone battery is at 2%. You need to _____ it.",
+        "choices": [
+          "charge",
+          "download",
+          "log in the battery"
+        ],
+        "answer": "charge",
+        "explanation": "Charge berarti mengisi energi baterai."
+      },
+      {
+        "prompt": "Instruksi: “Restart the app, then log in again.” Apa yang dilakukan setelah restart?",
+        "choices": [
+          "Log in again.",
+          "Delete the phone.",
+          "Buy a new password."
+        ],
+        "answer": "Log in again.",
+        "explanation": "Then menunjukkan langkah berikutnya."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Password yang kuat sebaiknya dibagikan kepada semua teman.",
+        "answer": false,
+        "explanation": "Password harus dijaga pribadi agar akun tetap aman."
+      }
+    ],
+    "writing": "Tulis petunjuk enam langkah untuk memakai aplikasi atau perangkat yang kamu kenal.",
+    "hint": "Gunakan imperative dan penanda urutan yang jelas."
+  },
+  {
+    "title": "Cuaca, Lingkungan, dan Kebiasaan Hijau",
+    "summary": "Memahami prakiraan cuaca dan membicarakan tindakan lingkungan sederhana.",
+    "minutes": 23,
+    "pairs": {
+      "prakiraan cuaca": "weather forecast",
+      "mendaur ulang": "recycle",
+      "menghemat air": "save water",
+      "berangin": "windy"
+    },
+    "mcqs": [
+      {
+        "prompt": "Forecast: “Heavy rain in the afternoon.” Apa yang sebaiknya dibawa?",
+        "choices": [
+          "An umbrella.",
+          "Sunglasses only.",
+          "A frying pan."
+        ],
+        "answer": "An umbrella.",
+        "explanation": "Heavy rain menunjukkan hujan deras."
+      },
+      {
+        "prompt": "Which action reduces household waste?",
+        "choices": [
+          "Reusing bags.",
+          "Throwing away reusable bottles.",
+          "Buying more packaging."
+        ],
+        "answer": "Reusing bags.",
+        "explanation": "Menggunakan tas kembali mengurangi barang sekali pakai."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "“The temperature will drop” berarti cuaca akan menjadi lebih dingin.",
+        "answer": true,
+        "explanation": "Drop berarti suhu menurun."
+      }
+    ],
+    "writing": "Tulis prakiraan cuaca tiga hari dan berikan dua saran kegiatan untuk setiap hari.",
+    "hint": "Gunakan will untuk prakiraan dan should untuk saran."
+  },
+  {
+    "title": "Undangan, Acara, dan Pengaturan",
+    "summary": "Membuat undangan, menegosiasikan waktu, serta mengonfirmasi perubahan.",
+    "minutes": 22,
+    "pairs": {
+      "tersedia": "available",
+      "menunda": "postpone",
+      "mengonfirmasi": "confirm",
+      "tempat acara": "venue"
+    },
+    "mcqs": [
+      {
+        "prompt": "A: “Are you free on Friday evening?” B: “_____”",
+        "choices": [
+          "Yes, I’m available after six.",
+          "I free yesterday six.",
+          "Friday is a venue."
+        ],
+        "answer": "Yes, I’m available after six.",
+        "explanation": "Available menyatakan seseorang mempunyai waktu."
+      },
+      {
+        "prompt": "The event is moved from Monday to Wednesday. It has been _____.",
+        "choices": [
+          "postponed",
+          "invited a place",
+          "availabled"
+        ],
+        "answer": "postponed",
+        "explanation": "Postpone berarti memindahkan acara ke waktu yang lebih kemudian."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "To confirm an arrangement berarti memastikan detailnya sudah disepakati.",
+        "answer": true,
+        "explanation": "Konfirmasi mengurangi salah paham tentang waktu, tempat, atau peserta."
+      }
+    ],
+    "writing": "Tulis percakapan untuk mengatur acara, menolak satu waktu, menawarkan waktu lain, dan mengonfirmasi.",
+    "hint": "Gunakan Are you free ...?, How about ...?, dan See you at ...."
+  },
+  {
+    "title": "Perasaan, Pendapat, dan Alasan",
+    "summary": "Mengungkapkan emosi, persetujuan, ketidaksetujuan, dan alasan sederhana.",
+    "minutes": 24,
+    "pairs": {
+      "bersemangat": "excited",
+      "khawatir": "worried",
+      "menurut saya": "in my opinion",
+      "saya kurang setuju": "I don’t really agree"
+    },
+    "mcqs": [
+      {
+        "prompt": "How did you feel before the interview?",
+        "choices": [
+          "I was nervous.",
+          "I was a nervous interview.",
+          "I did nervous."
+        ],
+        "answer": "I was nervous.",
+        "explanation": "Adjective nervous mengikuti bentuk be untuk menjelaskan perasaan."
+      },
+      {
+        "prompt": "Cara tidak setuju yang sopan adalah ...",
+        "choices": [
+          "I see your point, but I don’t agree.",
+          "You are completely wrong and stop.",
+          "No opinion because."
+        ],
+        "answer": "I see your point, but I don’t agree.",
+        "explanation": "Mengakui pendapat lawan bicara membuat ketidaksetujuan lebih sopan."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Because memperkenalkan alasan, sedangkan so memperkenalkan hasil.",
+        "answer": true,
+        "explanation": "Contoh: I was tired, so I went home. I went home because I was tired."
+      }
+    ],
+    "writing": "Tulis pendapat tentang belajar daring dalam delapan kalimat dengan dua alasan dan satu contoh.",
+    "hint": "Gunakan In my opinion, because, so, but, dan satu ungkapan persetujuan."
+  },
+  {
+    "title": "Membaca Tanda, Pengumuman, dan Pesan",
+    "summary": "Menemukan tujuan, pembaca, dan tindakan penting dalam teks nyata yang pendek.",
+    "minutes": 24,
+    "pairs": {
+      "dilarang masuk": "no entry",
+      "dibatalkan": "cancelled",
+      "harap diperhatikan": "please note",
+      "batas waktu": "deadline"
+    },
+    "mcqs": [
+      {
+        "prompt": "Notice: “Pool closed for cleaning until 2 p.m.” Apa yang harus dilakukan pengunjung?",
+        "choices": [
+          "Wait until after 2 p.m. to swim.",
+          "Clean the pool themselves.",
+          "Enter before the pool opens."
+        ],
+        "answer": "Wait until after 2 p.m. to swim.",
+        "explanation": "Until 2 p.m. menunjukkan kolam belum tersedia sebelum waktu itu."
+      },
+      {
+        "prompt": "Message: “Please send the form by Thursday.” Apa informasi terpenting?",
+        "choices": [
+          "The deadline is Thursday.",
+          "The form is a restaurant.",
+          "Thursday has been cancelled."
+        ],
+        "answer": "The deadline is Thursday.",
+        "explanation": "By Thursday menyatakan batas waktu paling lambat."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Tanda “Staff only” berarti area tersebut terbuka untuk semua pengunjung.",
+        "answer": false,
+        "explanation": "Staff only membatasi akses hanya untuk staf."
+      }
+    ],
+    "writing": "Buat tiga pengumuman singkat untuk sekolah, tempat kerja, atau fasilitas umum.",
+    "hint": "Setiap pengumuman harus menyatakan siapa, apa, kapan, dan tindakan yang diperlukan."
+  },
+  {
+    "title": "Membaca Email dan Menemukan Detail",
+    "summary": "Memahami tujuan email serta mencari waktu, tempat, alasan, dan tindakan lanjutan.",
+    "minutes": 24,
+    "pairs": {
+      "subjek email": "subject",
+      "lampiran": "attachment",
+      "membalas": "reply",
+      "meneruskan": "forward"
+    },
+    "mcqs": [
+      {
+        "prompt": "Email: “The meeting is now in Room 4 at 10:30. Please bring the sales report.” Apa yang harus dibawa?",
+        "choices": [
+          "The sales report.",
+          "A room key.",
+          "Breakfast for four."
+        ],
+        "answer": "The sales report.",
+        "explanation": "Kalimat terakhir menyebutkan tindakan yang diminta."
+      },
+      {
+        "prompt": "Jika sebuah file dikirim bersama email, file itu disebut ...",
+        "choices": [
+          "an attachment",
+          "a subject room",
+          "a reply time"
+        ],
+        "answer": "an attachment",
+        "explanation": "Attachment adalah dokumen atau file yang disertakan."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Reply mengirim jawaban kepada pengirim, sedangkan forward mengirim email kepada orang lain.",
+        "answer": true,
+        "explanation": "Kedua fungsi memiliki penerima yang berbeda."
+      }
+    ],
+    "writing": "Tulis balasan email: konfirmasi bahwa kamu memahami perubahan dan ajukan satu pertanyaan.",
+    "hint": "Mulai dengan sapaan, jawab inti pesan, tanyakan detail, lalu tutup dengan sopan."
+  },
+  {
+    "title": "Menulis Catatan dan Pesan 25+ Kata",
+    "summary": "Menyampaikan semua poin penting dalam pesan singkat yang jelas dan terhubung.",
+    "minutes": 25,
+    "pairs": {
+      "memberi tahu": "inform",
+      "menjelaskan": "explain",
+      "mengajak": "invite",
+      "meminta": "request"
+    },
+    "mcqs": [
+      {
+        "prompt": "Tugas meminta kamu menjelaskan keterlambatan. Kalimat mana yang memenuhi poin itu?",
+        "choices": [
+          "I’ll be late because my bus has broken down.",
+          "The bus is blue.",
+          "Hello and goodbye."
+        ],
+        "answer": "I’ll be late because my bus has broken down.",
+        "explanation": "Kalimat tersebut menyatakan keadaan dan alasannya."
+      },
+      {
+        "prompt": "Pesan yang baik seharusnya ...",
+        "choices": [
+          "menjawab semua poin yang diminta",
+          "mengulang satu kata berkali-kali",
+          "mengabaikan pembaca"
+        ],
+        "answer": "menjawab semua poin yang diminta",
+        "explanation": "Pemenuhan semua content points membuat pesan berguna bagi pembaca."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Kata sambung and, but, because, dan so membantu menghubungkan gagasan.",
+        "answer": true,
+        "explanation": "Connector membuat pesan pendek terasa lebih runtut."
+      }
+    ],
+    "writing": "Tulis pesan minimal 35 kata kepada teman: ubah rencana, jelaskan alasan, dan tawarkan waktu baru.",
+    "hint": "Periksa tiga poin isi, kata sambung, ejaan, serta sapaan dan penutup."
+  },
+  {
+    "title": "Menulis Cerita Pendek dari Situasi",
+    "summary": "Membangun cerita sederhana dengan awal, masalah, urutan, dan akhir.",
+    "minutes": 28,
+    "pairs": {
+      "tiba-tiba": "suddenly",
+      "untungnya": "luckily",
+      "pada akhirnya": "in the end",
+      "kejadian": "event"
+    },
+    "mcqs": [
+      {
+        "prompt": "Kalimat pembuka cerita yang memberi latar adalah ...",
+        "choices": [
+          "Last Saturday, Maya went to the beach with her cousin.",
+          "Because and suddenly.",
+          "The end was first."
+        ],
+        "answer": "Last Saturday, Maya went to the beach with her cousin.",
+        "explanation": "Pembuka menyebut waktu, tokoh, dan tempat."
+      },
+      {
+        "prompt": "Connector mana yang cocok memperkenalkan kejadian tak terduga?",
+        "choices": [
+          "Suddenly",
+          "Usually every day only",
+          "Before the title"
+        ],
+        "answer": "Suddenly",
+        "explanation": "Suddenly menandai perubahan atau kejadian mendadak."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Cerita A2 boleh memakai urutan simple past dan beberapa detail deskriptif.",
+        "answer": true,
+        "explanation": "Urutan yang jelas dan detail sederhana membantu pembaca mengikuti cerita."
+      }
+    ],
+    "writing": "Tulis cerita 70–90 kata tentang perjalanan yang tidak berjalan sesuai rencana.",
+    "hint": "Susun latar, masalah, tindakan, dan akhir; gunakan suddenly, then, dan in the end."
+  },
+  {
+    "title": "Berbicara: Informasi Pribadi dan Tindak Lanjut",
+    "summary": "Menjawab pertanyaan pribadi dengan detail lalu mengajukan pertanyaan balik.",
+    "minutes": 25,
+    "pairs": {
+      "waktu luang": "free time",
+      "lingkungan tempat tinggal": "neighbourhood",
+      "baru-baru ini": "recently",
+      "bagaimana denganmu?": "how about you?"
+    },
+    "mcqs": [
+      {
+        "prompt": "A: “What do you enjoy doing at weekends?” Jawaban terbaik adalah ...",
+        "choices": [
+          "I usually cycle with my brother because the roads are quiet.",
+          "Weekend yes.",
+          "I enjoy because doing."
+        ],
+        "answer": "I usually cycle with my brother because the roads are quiet.",
+        "explanation": "Jawaban lengkap memberi kegiatan, orang, dan alasan."
+      },
+      {
+        "prompt": "Setelah menjawab, cara menjaga percakapan adalah ...",
+        "choices": [
+          "Ask a related question back.",
+          "Stay silent immediately.",
+          "Repeat the same word."
+        ],
+        "answer": "Ask a related question back.",
+        "explanation": "Pertanyaan balik menunjukkan minat dan mempertahankan interaksi."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Jawaban A2 dapat berupa beberapa kalimat sederhana yang saling terhubung.",
+        "answer": true,
+        "explanation": "A2 bergerak melampaui jawaban satu kata menuju uraian singkat."
+      }
+    ],
+    "writing": "Siapkan jawaban lisan untuk enam topik: rumah, keluarga, kerja/sekolah, hobi, makanan, dan liburan.",
+    "hint": "Untuk setiap topik, beri jawaban 3–4 kalimat dan satu pertanyaan balik."
+  },
+  {
+    "title": "Berbicara: Membandingkan Pilihan",
+    "summary": "Membahas kesukaan, memberi alasan, dan mencapai pilihan bersama.",
+    "minutes": 25,
+    "pairs": {
+      "saya lebih suka": "I prefer",
+      "bagaimana kalau": "what about",
+      "ide yang bagus": "a good idea",
+      "setuju": "agree"
+    },
+    "mcqs": [
+      {
+        "prompt": "A: “Shall we go cycling?” B: “_____”",
+        "choices": [
+          "That’s a good idea because the weather is nice.",
+          "Cycling was agree bicycle.",
+          "No because yes."
+        ],
+        "answer": "That’s a good idea because the weather is nice.",
+        "explanation": "Respons menyatakan persetujuan dan alasan."
+      },
+      {
+        "prompt": "Untuk menawarkan pilihan lain, gunakan ...",
+        "choices": [
+          "What about visiting the museum?",
+          "You must my choice.",
+          "Museum was no alternative."
+        ],
+        "answer": "What about visiting the museum?",
+        "explanation": "What about + verb-ing/noun memperkenalkan alternatif."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Diskusi yang baik mencakup respons terhadap ide lawan bicara, bukan hanya menyebut pilihan sendiri.",
+        "answer": true,
+        "explanation": "Interaksi membutuhkan mendengarkan, menanggapi, dan bertukar alasan."
+      }
+    ],
+    "writing": "Tulis dialog sepuluh baris untuk memilih kegiatan akhir pekan dari tiga pilihan.",
+    "hint": "Gunakan prefer, because, What about ...?, agree/disagree, dan keputusan akhir."
+  },
+  {
+    "title": "Review Terpadu A2 Key",
+    "summary": "Menggabungkan tata bahasa, kosakata, membaca, interaksi, dan tulisan pada tingkat A2.",
+    "minutes": 32,
+    "pairs": {
+      "pengalaman": "experience",
+      "pengaturan": "arrangement",
+      "memberi alasan": "give a reason",
+      "memecahkan masalah": "solve a problem"
+    },
+    "mcqs": [
+      {
+        "prompt": "Pesan: “Hi Leo, I’ve already bought the tickets. The film starts at 7, so let’s meet outside the cinema at 6:40.” Apa yang sudah dilakukan pengirim?",
+        "choices": [
+          "Bought the tickets.",
+          "Watched the film.",
+          "Cancelled the cinema."
+        ],
+        "answer": "Bought the tickets.",
+        "explanation": "Already bought menyatakan tiket telah dibeli."
+      },
+      {
+        "prompt": "Pilih kalimat yang benar.",
+        "choices": [
+          "If the weather is good, we’ll have a picnic.",
+          "If the weather will good, we had picnic.",
+          "If good weather, picnic yesterday."
+        ],
+        "answer": "If the weather is good, we’ll have a picnic.",
+        "explanation": "First conditional memakai present simple di klausa if dan will di klausa hasil."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Pada A2, pembelajar dapat menangani pertukaran informasi rutin dan menulis pesan sederhana yang terhubung.",
+        "answer": true,
+        "explanation": "Kemampuan tersebut selaras dengan komunikasi sederhana dalam situasi familiar."
+      }
+    ],
+    "writing": "Tulis 90–110 kata tentang rencana perjalanan: persiapan yang sudah selesai, jadwal, kemungkinan masalah, dan solusinya.",
+    "hint": "Gunakan present perfect, future plan, first conditional, serta connector and, but, because, dan so."
+  }
+]

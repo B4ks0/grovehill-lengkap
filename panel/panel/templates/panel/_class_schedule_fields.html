@@ -1,0 +1,64 @@
+  <fieldset class="card card-body mb-3" id="schedule-fields">
+    <legend class="fs-6 fw-semibold mb-2">Jadwal kelas</legend>
+    <div class="small text-secondary mb-2">Hari dan jam adalah jadwal rutin mingguan dalam WITA. Durasi diisi dalam menit (opsional). Maksimal 14 slot.</div>
+    <div id="slot-list">
+      {% for sl in form.jadwal.slots %}
+      <div class="d-flex flex-wrap gap-2 mb-2 slot-row">
+        <select name="slot_hari" class="form-select" style="flex:1 1 7rem;min-width:0" aria-label="Hari">
+          {% for h in hari_list %}<option value="{{ forloop.counter0 }}" {% if sl.hari == forloop.counter0 %}selected{% endif %}>{{ h }}</option>{% endfor %}
+        </select>
+        <input type="time" name="slot_jam" value="{{ sl.jam }}" class="form-control" style="flex:1 1 7rem;min-width:0" aria-label="Jam mulai" required>
+        <input type="number" name="slot_durasi" value="{{ sl.durasi }}" min="1" max="720" class="form-control" style="flex:1 1 6rem;min-width:0" aria-label="Durasi (menit)" placeholder="Menit">
+        <button type="button" class="btn btn-outline-danger btn-sm slot-hapus" aria-label="Hapus slot">Hapus</button>
+      </div>
+      {% endfor %}
+    </div>
+    <p id="slot-empty" class="small text-secondary" {% if form.jadwal.slots %}hidden{% endif %}>Belum ada jadwal rutin. Tekan Tambah hari &amp; jam untuk mengisinya.</p>
+    <template id="slot-tpl">
+      <div class="d-flex flex-wrap gap-2 mb-2 slot-row">
+        <select name="slot_hari" class="form-select" style="flex:1 1 7rem;min-width:0" aria-label="Hari">{% for h in hari_list %}<option value="{{ forloop.counter0 }}">{{ h }}</option>{% endfor %}</select>
+        <input type="time" name="slot_jam" class="form-control" style="flex:1 1 7rem;min-width:0" aria-label="Jam mulai" required>
+        <input type="number" name="slot_durasi" min="1" max="720" class="form-control" style="flex:1 1 6rem;min-width:0" aria-label="Durasi (menit)" placeholder="Menit">
+        <button type="button" class="btn btn-outline-danger btn-sm slot-hapus" aria-label="Hapus slot">Hapus</button>
+      </div>
+    </template>
+    <div><button type="button" class="btn btn-sm btn-outline-primary" id="slot-tambah">+ Tambah hari &amp; jam</button></div>
+    <div class="form-text mt-2">Untuk menghapus slot, tekan Hapus lalu simpan. Mengubah jadwal rutin tidak memindahkan tanggal sesi belajar yang sudah dibuat.</div>
+    <div class="row g-3 mt-1">
+      <div class="col-sm-4">
+        <label class="form-label fw-semibold" for="kap">Kapasitas</label>
+        <div data-jenis-kap="reguler" {% if g.is_lembaga %}style="display:none"{% endif %}>
+          <input id="kap" {% if g.is_lembaga %}disabled{% endif %} type="number" min="1" max="{{ kap_maks }}" name="kapasitas" value="{{ form.jadwal.kapasitas|default:kap_maks }}" class="form-control">
+          <div class="form-text">Kelas Reguler maksimal {{ kap_maks }} anak.</div>
+        </div>
+        <div data-jenis-kap="mitra" {% if not g.is_lembaga %}style="display:none"{% endif %} class="form-control-plaintext fw-semibold">Tanpa batas<div class="form-text fw-normal">Kelas Mitra tidak dibatasi kapasitas.</div></div>
+      </div>
+      <div class="col-sm-4">
+        <label class="form-label fw-semibold" for="pertama">Pertemuan pertama</label>
+        <input id="pertama" type="date" name="pertemuan_pertama" value="{{ form.jadwal.pertemuan_pertama }}" class="form-control">
+      </div>
+      <div class="col-sm-4">
+        <label class="form-label fw-semibold" for="berlaku">Jadwal final mulai</label>
+        <input id="berlaku" type="date" name="jadwal_berlaku" value="{{ form.jadwal.jadwal_berlaku }}" class="form-control">
+        <div class="form-text">Setelah tanggal ini jadwal dianggap final.</div>
+      </div>
+      <div class="col-12">
+        <label class="form-label fw-semibold" for="lokasi">Lokasi</label>
+        <input id="lokasi" name="lokasi" maxlength="255" value="{{ form.jadwal.lokasi }}" class="form-control">
+      </div>
+      <div class="col-12">
+        <label class="form-label fw-semibold" for="jcat">Catatan jadwal / perubahan <span class="text-secondary fw-normal">(opsional)</span></label>
+        <textarea id="jcat" name="jadwal_catatan" rows="2" class="form-control" placeholder="mis. Tidak lagi hari Rabu; Rabu diganti Kamis 16.30">{{ form.jadwal.jadwal_catatan }}</textarea>
+      </div>
+    </div>
+  </fieldset>
+  <script>
+  (function(){
+    const list=document.getElementById('slot-list'), tpl=document.getElementById('slot-tpl');
+    const add=document.getElementById('slot-tambah'), empty=document.getElementById('slot-empty');
+    function sync(){empty.hidden=!!list.children.length;add.disabled=list.children.length>=14;}
+    add.addEventListener('click',()=>{if(list.children.length>=14)return;list.appendChild(tpl.content.cloneNode(true));sync();list.lastElementChild.querySelector('select').focus();});
+    list.addEventListener('click',e=>{const b=e.target.closest('.slot-hapus');if(b){b.closest('.slot-row').remove();sync();}});
+    sync();
+  })();
+  </script>

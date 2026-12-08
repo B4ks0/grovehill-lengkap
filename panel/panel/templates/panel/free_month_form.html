@@ -1,0 +1,22 @@
+{% extends 'panel/base.html' %}
+{% block content %}
+<a href="{% url 'panel:free_months' %}{% if group_id %}?cg={{ group_id }}{% endif %}" class="small text-decoration-none">← Gratis bulanan</a>
+<h1 class="h4 mt-3 mb-2">{{ title }}</h1>
+<p class="small text-secondary mb-3">Pilih bulan berjalan atau bulan depan. Maksimal dua bulan gratis per anak, termasuk bulan yang sudah dijalani. Bulan yang sudah lunas atau menerima pembayaran tidak dapat digratiskan.</p>
+<form method="post" class="card card-body" style="max-width:640px">
+  {% csrf_token %}
+  {% if form.non_field_errors %}<div class="alert alert-danger small">{{ form.non_field_errors }}</div>{% endif %}
+  {% for field in form %}
+  <div class="mb-3">
+    <label class="form-label fw-semibold" {% if field.name != 'months' %}for="{{ field.id_for_label }}"{% endif %}>{{ field.label }}</label>
+    {% if field.name == 'months' %}
+      <div class="d-flex flex-wrap gap-3">{% for option in field %}<label class="d-flex align-items-center gap-2 small">{{ option.tag }} {{ option.choice_label }}</label>{% endfor %}</div>
+    {% else %}{{ field }}{% endif %}
+    {% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}
+    {% if field.errors %}<div class="text-danger small mt-1">{{ field.errors|striptags }}</div>{% endif %}
+  </div>
+  {% endfor %}
+  <p class="small text-secondary">Tagihan bulan gratis tidak masuk total keuangan atau invoice LMS. Tagihan lama yang belum dibayar tetap tersimpan dan kembali berlaku jika mode gratis dibatalkan. Setelah bulannya berakhir, bulan berikutnya kembali ditagih normal.</p>
+  <div class="d-flex flex-wrap gap-2"><button class="btn btn-primary">Simpan pengaturan</button><a href="{% url 'panel:free_months' %}" class="btn btn-outline-secondary">Batal</a></div>
+</form>
+{% endblock %}

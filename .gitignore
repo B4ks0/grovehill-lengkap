@@ -1,0 +1,19 @@
+# rahasia & data
+.env
+.env.*
+!.env.example
+*.sql
+*.sqlite3
+*.log
+*.bak*
+.django_secret_key
+panel/media/
+web/storage/app/*
+web/storage/framework/*
+web/storage/logs/*
+web/bootstrap/cache/*.php
+# dependensi
+web/vendor/
+web/node_modules/
+__pycache__/
+*.pyc

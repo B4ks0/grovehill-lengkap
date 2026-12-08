@@ -1,0 +1,45 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111f37"><title>Koneksi panel · Grovehill</title><style>*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px;background:#f3f5f9;color:#182740;font-family:system-ui,sans-serif}main{max-width:390px}svg{width:44px;height:44px;stroke:#173157;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}h1{font-size:24px;margin:20px 0 12px;color:#173157}p{font-size:15px;line-height:1.65;color:#586a84}a{display:inline-block;margin-top:12px;border-radius:9px;padding:12px 18px;color:#fff;background:#173157;text-decoration:none;font-weight:600}</style></head><body><main><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18c-2-8 3-14 15-15 0 11-5 17-12 16m-4 2L16 8"/></svg><h1>Panel belum terhubung</h1><p>Pastikan server Django di Termux tetap berjalan dan koneksi internet tersedia. Panel akan terbuka otomatis setelah server tersambung kembali.</p><p id="connection-status" role="status" aria-live="polite">Memeriksa koneksi ke panel…</p><a id="retry" href="/?source=app">Coba lagi</a></main><script>
+(() => {
+  const retry = document.getElementById('retry');
+  const status = document.getElementById('connection-status');
+  const target = location.pathname === '/panel-offline/'
+    ? '/?source=app' : location.pathname + location.search + location.hash;
+  retry.href = target;
+  let timer = null, checking = false, leaving = false;
+  function schedule() {
+    clearTimeout(timer);
+    if (!document.hidden && !leaving) timer = setTimeout(check, 10000);
+  }
+  async function check() {
+    clearTimeout(timer);
+    if (checking || leaving || document.hidden) return;
+    checking = true;
+    status.textContent = 'Memeriksa koneksi ke panel…';
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 5000);
+    try {
+      const response = await fetch('/panel-health/?check=' + Date.now(), {
+        cache: 'no-store', credentials: 'same-origin', signal: controller.signal
+      });
+      if (!response.ok) throw new Error('unavailable');
+      const data = await response.json();
+      if (data.service !== 'grovehill-panel' || data.reachable !== true) throw new Error('unavailable');
+      leaving = true;
+      status.textContent = 'Panel tersambung. Membuka halaman…';
+      location.replace(target);
+    } catch (_) {
+      status.textContent = 'Server belum merespons. Akan dicoba kembali otomatis.';
+    } finally {
+      clearTimeout(timeout); checking = false; schedule();
+    }
+  }
+  retry.addEventListener('click', event => { event.preventDefault(); check(); });
+  window.addEventListener('online', check);
+  window.addEventListener('pageshow', () => { leaving = false; check(); });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) clearTimeout(timer); else check();
+  });
+  window.addEventListener('pagehide', () => { leaving = true; clearTimeout(timer); });
+  check();
+})();
+</script></body></html>

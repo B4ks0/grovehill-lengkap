@@ -1,0 +1,165 @@
+{% extends "panel/base.html" %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <h1 class="h4 mb-0"><span class="panel-icon icon-check" aria-hidden="true"></span> ACC → Jadikan Murid</h1>
+  <a href="{% url 'panel:registration' %}" class="btn btn-sm btn-outline-secondary">← Kembali</a>
+</div>
+
+{% if already %}
+<div class="alert alert-warning">
+  Pendaftaran ini sudah ditandai <strong>Jadi murid</strong>. Melanjutkan akan membuat
+  data murid <strong>baru lagi</strong> — lakukan hanya kalau data intinya memang belum dibuat.
+</div>
+{% endif %}
+
+<div class="row g-4">
+  <div class="col-12 col-lg-4">
+    <div class="card shadow-sm">
+      <div class="card-header fw-semibold small text-uppercase text-secondary">Data dari form konsultasi</div>
+      <div class="card-body small">
+        <dl class="row mb-0">
+          <dt class="col-5 text-secondary fw-normal">Nama anak</dt><dd class="col-7">{{ inq.student_name|default:"—" }}</dd>
+          <dt class="col-5 text-secondary fw-normal">Wali</dt><dd class="col-7">{{ inq.parent_name|default:"—" }}</dd>
+          {% if jk %}<dt class="col-5 text-secondary fw-normal">Jenis kelamin</dt><dd class="col-7">{{ jk }}</dd>{% endif %}
+          {% if program %}<dt class="col-5 text-secondary fw-normal">Program</dt><dd class="col-7"><span class="badge {% if program == 'Classroom' %}text-bg-success{% else %}text-bg-primary{% endif %}"><span class="panel-icon icon-user" aria-hidden="true"></span> {{ program }}</span></dd>{% endif %}
+          <dt class="col-5 text-secondary fw-normal">Email</dt><dd class="col-7 text-break">{{ inq.email|default:"—" }}</dd>
+          {% if wa %}<dt class="col-5 text-secondary fw-normal">WhatsApp</dt><dd class="col-7">{% if wa_link %}<a href="{{ wa_link }}" target="_blank" rel="noopener" class="text-success fw-semibold text-decoration-none"><span class="panel-icon icon-phone" aria-hidden="true"></span> {{ wa }}</a>{% else %}<span class="panel-icon icon-phone" aria-hidden="true"></span> {{ wa }}{% endif %}</dd>{% endif %}
+          {% if alamat %}<dt class="col-5 text-secondary fw-normal">Alamat</dt><dd class="col-7"><span class="panel-icon icon-pin" aria-hidden="true"></span> {{ alamat }}</dd>{% endif %}
+          <dt class="col-5 text-secondary fw-normal">Usia</dt><dd class="col-7">{{ inq.age_group|default:"—" }}</dd>
+          <dt class="col-5 text-secondary fw-normal">Level awal</dt><dd class="col-7">{{ inq.current_level|default:"—" }}</dd>
+        </dl>
+        {% if inq.learning_goals %}
+        <hr class="my-2">
+        <div class="text-secondary">Tujuan / kebutuhan:</div>
+        <div style="white-space:pre-wrap">{{ inq.learning_goals }}</div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12 col-lg-8">
+    <form method="post" class="card shadow-sm">
+      {% csrf_token %}
+      <div class="card-header fw-semibold small text-uppercase text-secondary">Data murid inti</div>
+      <div class="card-body">
+        <div class="row g-3">
+          <div class="col-12">
+            <label class="form-label small fw-semibold d-block">Program les <span class="text-danger">*</span></label>
+            <div class="btn-group" role="group" id="acc-program">
+              <input type="radio" class="btn-check" name="program" id="prog-privat" value="privat" autocomplete="off" {% if form.program == 'privat' %}checked{% endif %}>
+              <label class="btn btn-outline-primary" for="prog-privat"><span class="panel-icon icon-user" aria-hidden="true"></span> Privat <span class="small opacity-75">(pakai paket)</span></label>
+              <input type="radio" class="btn-check" name="program" id="prog-classroom" value="classroom" autocomplete="off" {% if form.program == 'classroom' %}checked{% endif %}>
+              <label class="btn btn-outline-success" for="prog-classroom"><span class="panel-icon icon-users" aria-hidden="true"></span> Classroom <span class="small opacity-75">(tanpa paket)</span></label>
+            </div>
+            <div class="form-text">Classroom otomatis <strong>tanpa paket</strong> starter/reguler.</div>
+          </div>
+          <div class="col-md-8">
+            <label class="form-label small fw-semibold">Nama lengkap <span class="text-danger">*</span></label>
+            <input name="nama_lengkap" class="form-control" required value="{{ form.nama_lengkap }}">
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small fw-semibold">Panggilan <span class="text-danger">*</span></label>
+            <input name="panggilan" class="form-control" required value="{{ form.panggilan }}">
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label small fw-semibold">Wali / orang tua</label>
+            <input name="orang_tua" class="form-control" value="{{ form.orang_tua }}">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-semibold">Email login</label>
+            <input name="email" type="email" class="form-control" value="{{ form.email }}">
+            <div class="form-text">Kosong pun boleh — sistem akan membuatkan email otomatis saat sync.</div>
+          </div>
+
+          <div class="col-md-3">
+            <label class="form-label small fw-semibold">Jenis kelamin <span class="text-danger">*</span></label>
+            <select name="jenis_kelamin" class="form-select" required>
+              <option value="" {% if not form.jenis_kelamin %}selected{% endif %}>—</option>
+              <option value="P" {% if form.jenis_kelamin == 'P' %}selected{% endif %}>Perempuan</option>
+              <option value="L" {% if form.jenis_kelamin == 'L' %}selected{% endif %}>Laki-laki</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label small fw-semibold">Level CEFR <span class="text-danger">*</span></label>
+            <select name="cefr_level" class="form-select" required>
+              {% for c in cefr %}
+                <option value="{{ c }}" {% if form.cefr_level == c %}selected{% endif %}>{{ c }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="col-md-3" id="acc-kelas-wrap">
+            <label class="form-label small fw-semibold">Paket <span class="text-danger">*</span></label>
+            <select name="kelas" class="form-select" id="acc-kelas">
+              <option value="starter" {% if form.kelas == 'starter' %}selected{% endif %}>starter</option>
+              <option value="reguler" {% if form.kelas == 'reguler' %}selected{% endif %}>reguler</option>
+            </select>
+          </div>
+          <div class="col-md-3">
+            <label class="form-label small fw-semibold">Usia</label>
+            <input name="usia" class="form-control" value="{{ form.usia }}">
+            <div class="form-text">Boleh teks; hanya angka yang diambil.</div>
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label small fw-semibold">Telepon <span class="text-secondary fw-normal">(opsional)</span></label>
+            <input name="telp" class="form-control" value="{{ form.telp }}">
+            <div class="form-text">Terisi otomatis dari nomor WhatsApp pendaftar — bisa diubah.</div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-semibold">Domisili <span class="text-secondary fw-normal">(opsional)</span></label>
+            <input name="domisili" class="form-control" value="{{ form.domisili }}">
+            <div class="form-text">Terisi otomatis dari alamat pendaftar — bisa diubah.</div>
+          </div>
+
+          {% if instructors %}
+          <div class="col-md-6">
+            <label class="form-label small fw-semibold">Instruktur</label>
+            <select name="instructor_id" class="form-select">
+              {% for i in instructors %}
+                <option value="{{ i.id }}" {% if form.instructor_id == i.id|stringformat:'s' %}selected{% endif %}>
+                  {{ i.panggilan|default:i.nama_lengkap }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          {% endif %}
+
+          <div class="col-md-6">
+            <label class="form-label small fw-semibold">Student ID</label>
+            <input name="student_id" class="form-control font-monospace" value="{{ form.student_id }}">
+            <div class="form-text">Digenerate otomatis & unik. Ubah hanya bila perlu.</div>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label small fw-semibold">Password awal</label>
+            <div class="form-control-plaintext small text-muted">
+              Dibuatkan otomatis &amp; ditampilkan <strong>sekali</strong> setelah murid dibuat.
+            </div>
+            <div class="form-text">Salin lalu kirim lewat WhatsApp. Panel tidak menyimpannya.</div>
+          </div>
+        </div>
+      </div>
+      <div class="card-footer d-flex justify-content-end gap-2">
+        <a href="{% url 'panel:registration' %}" class="btn btn-outline-secondary">Batal</a>
+        <button type="submit" class="btn btn-success"><span class="panel-icon icon-check" aria-hidden="true"></span> Buat murid & tandai enrolled</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+(function () {
+  var wrap = document.getElementById('acc-kelas-wrap');
+  var sel = document.getElementById('acc-kelas');
+  var classroomRadio = document.getElementById('prog-classroom');
+  function sync() {
+    var classroom = classroomRadio && classroomRadio.checked;
+    if (wrap) wrap.style.display = classroom ? 'none' : '';
+    if (sel) sel.disabled = !!classroom; // disabled -> tak terkirim -> server simpan kelas kosong
+  }
+  document.querySelectorAll('#acc-program input[name=program]').forEach(function (r) {
+    r.addEventListener('change', sync);
+  });
+  sync();
+})();
+</script>
+{% endblock %}

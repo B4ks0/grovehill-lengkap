@@ -1,0 +1,275 @@
+{% extends "panel/base.html" %}
+{% load dash %}
+{% block content %}
+<div class="mb-2"><a href="{% url 'panel:classgroup' %}" class="text-decoration-none">&larr; Kelompok Kelas</a></div>
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-1">
+  <h1 class="h4 mb-0"><span class="panel-icon icon-users" aria-hidden="true"></span> {{ g.name }}
+    {% if g.is_active %}<span class="badge text-bg-success align-middle">Aktif</span>{% else %}<span class="badge text-bg-secondary align-middle">Nonaktif</span>{% endif %}
+  </h1>
+  <a href="{% url 'panel:classgroup_edit' g.id %}" class="btn btn-sm btn-outline-secondary"><span class="panel-icon icon-edit" aria-hidden="true"></span> Edit</a>
+</div>
+<p class="text-secondary small mb-4">
+  {% if g.description %}{{ g.description }} · {% endif %}
+  {% if instr %}Tutor: {{ instr.nama_lengkap }}{% else %}Tutor belum ditentukan{% endif %}
+  · <span class="panel-icon icon-users" aria-hidden="true"></span> {{ member_total }} murid
+  · <span class="panel-icon icon-calendar" aria-hidden="true"></span> Target {{ g.meetings_per_month }}×/bulan{% if g.meeting_schedule %} ({{ g.meeting_schedule }}){% endif %}
+  · <span class="panel-icon icon-credit" aria-hidden="true"></span> {% if g.billing_mode == 'lembaga' %}Kelas Mitra{% if bill.partner %} · {{ bill.partner.nama }}{% endif %}{% else %}Kelas Reguler · {{ g.fee_per_student|rp }}/anak/paket{% endif %}
+</p>
+
+{% if jdw %}
+<div class="card shadow-sm mb-4" id="jadwal">
+  <div class="card-header bg-white d-flex flex-wrap justify-content-between align-items-center gap-2">
+    <span class="fw-semibold"><span class="panel-icon icon-calendar" aria-hidden="true"></span> Jadwal kelas
+      {% if jdw.final %}<span class="badge text-bg-success align-middle">Final</span>{% elif jdw.berlaku %}<span class="badge text-bg-warning align-middle">Final mulai {{ jdw.berlaku }}</span>{% else %}<span class="badge text-bg-secondary align-middle">Usulan · belum final</span>{% endif %}</span>
+    <a href="{% url 'panel:classgroup_schedule' g.id %}" class="btn btn-sm btn-outline-secondary">Ubah jadwal</a>
+  </div>
+  <div class="card-body">
+    {% if jdw.slots %}
+    <div class="d-flex flex-wrap gap-2 mb-3">{% for sl in jdw.slots %}<span class="badge text-bg-light border fs-6 fw-semibold">{{ sl.hari_nama }} · {{ sl.jam }}{% if sl.durasi_menit %} · {{ sl.durasi_menit }} menit{% endif %}</span>{% endfor %}<span class="align-self-center small text-secondary">WITA</span></div>
+    {% else %}<p class="small text-warning-emphasis">Jadwal belum diisi. <a href="{% url 'panel:classgroup_schedule' g.id %}">Atur jadwal →</a></p>{% endif %}
+    <div class="row g-2 small">
+      <div class="col-sm-4"><div class="text-secondary">Anggota / kapasitas</div><div class="fw-semibold {% if jdw.penuh %}text-danger{% endif %}">{{ jdw.anggota }}{% if jdw.tanpa_batas %} · tanpa batas (Kelas Mitra){% elif jdw.kapasitas %} / {{ jdw.kapasitas }}{% if jdw.penuh %} · penuh{% else %} · sisa {{ jdw.sisa_kursi }} kursi{% endif %}{% endif %}</div></div>
+      <div class="col-sm-4"><div class="text-secondary">Pertemuan pertama</div><div class="fw-semibold">{{ jdw.pertama|default:"—" }}</div></div>
+      <div class="col-sm-4"><div class="text-secondary">Jadwal final mulai</div><div class="fw-semibold">{{ jdw.berlaku|default:"belum ditentukan (usulan)" }}</div></div>
+      {% if g.lokasi %}<div class="col-12"><div class="text-secondary">Lokasi</div><div>{{ g.lokasi }}</div></div>{% endif %}
+      {% if g.jadwal_catatan %}<div class="col-12"><div class="text-secondary">Catatan</div><div>{{ g.jadwal_catatan|linebreaksbr }}</div></div>{% endif %}
+    </div>
+    <details class="mt-3"><summary class="small fw-semibold" style="cursor:pointer">Teks pengumuman jadwal untuk grup WhatsApp</summary>
+      <textarea id="teks-wa" class="form-control mt-2 font-monospace small" rows="12" readonly>{{ jdw.pengumuman }}</textarea>
+      <button type="button" class="btn btn-sm btn-outline-primary mt-2" onclick="const t=document.getElementById('teks-wa');t.select();(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(()=>{this.textContent='Tersalin ✓'}).catch(()=>{document.execCommand('copy');this.textContent='Tersalin ✓'})">Salin teks</button>
+    </details>
+  </div>
+</div>
+{% endif %}
+{% if bill %}{% include 'panel/_classgroup_billing.html' %}{% endif %}
+
+<div class="card shadow-sm mb-4">
+  <div class="card-header bg-white d-flex flex-wrap justify-content-between align-items-center gap-2">
+    <span class="fw-semibold"><span class="panel-icon icon-check" aria-hidden="true"></span> Kehadiran Classroom</span>
+    <form method="get" class="d-flex align-items-center gap-2">
+      <label class="small text-secondary" for="attendance-month">Bulan</label>
+      <input id="attendance-month" type="month" name="month" value="{{ attendance_month }}" class="form-control form-control-sm" onchange="this.form.submit()">
+    </form>
+  </div>
+  <div class="card-body">
+    <form method="post" action="{% url 'panel:classgroup_attendance_save' g.id %}">
+      {% csrf_token %}
+      <div class="d-flex flex-wrap align-items-end gap-2 mb-3">
+        <div><label class="form-label small mb-1">Tanggal pertemuan</label><input type="date" name="attendance_date" value="{{ today }}" class="form-control form-control-sm" required></div>
+        <div class="small text-secondary pb-1">Target kelas: <strong>{{ g.meetings_per_month }}×/bulan</strong>{% if g.meeting_schedule %} · {{ g.meeting_schedule }}{% endif %}</div>
+      </div>
+      {% if attendance_rows %}
+      <div class="table-responsive">
+        <table class="table table-sm align-middle">
+          <thead><tr><th>Murid</th><th style="min-width:8rem">Status</th><th style="min-width:12rem">Catatan</th><th>Rekap {{ attendance_month }}</th></tr></thead>
+          <tbody>
+          {% for row in attendance_rows %}
+            <tr>
+              <td class="fw-semibold">{{ row.student.nama_lengkap }}</td>
+              <td><select name="status_{{ row.student.id }}" class="form-select form-select-sm">{% for value,label in attendance_statuses %}<option value="{{ value }}">{{ label }}</option>{% endfor %}</select></td>
+              <td><input name="note_{{ row.student.id }}" class="form-control form-control-sm" maxlength="255" placeholder="opsional"></td>
+              <td class="small text-nowrap">
+                <span class="text-success">H {{ row.counts.hadir }}</span> · I {{ row.counts.izin }} · S {{ row.counts.sakit }} · <span class="text-danger">A {{ row.counts.alpa }}</span>
+                <span class="badge text-bg-light ms-1">{{ row.total }}/{{ g.meetings_per_month }}</span>
+                {% if row.remaining %}<span class="text-secondary">sisa {{ row.remaining }}</span>{% else %}<span class="text-success">target tercapai</span>{% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <button class="btn btn-success btn-sm">Simpan kehadiran semua murid</button>
+      {% else %}
+      <p class="text-secondary small mb-0">Tambahkan anggota kelas terlebih dahulu untuk mencatat kehadiran.</p>
+      {% endif %}
+    </form>
+
+    {% if attendance_dates %}
+    <hr><div class="small"><strong>Tanggal tercatat bulan ini:</strong> {% for d in attendance_dates %}<span class="badge text-bg-light">{{ d|date:"d M" }}</span> {% endfor %}</div>
+    {% endif %}
+  </div>
+</div>
+
+{% include 'panel/_class_free_months.html' %}
+<div class="row g-4">
+  <!-- ===== Anggota ===== -->
+  <div class="col-12 col-lg-5">
+    <div class="card shadow-sm">
+      <div class="card-header bg-white fw-semibold"><span class="panel-icon icon-users" aria-hidden="true"></span> Anggota kelas ({{ member_total }})</div>
+      <div class="card-body">
+        {% if members %}
+        <ul class="list-group list-group-flush mb-3">
+          {% for s in members %}
+          <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+            <span>{{ s.nama_lengkap }}{% if s.panggilan %} <span class="text-secondary">({{ s.panggilan }})</span>{% endif %}
+              <span class="badge text-bg-light">{{ s.cefr_level }}</span>{% if s.free_label %}<small class="d-block text-primary mt-1">{{ s.free_label }}</small>{% endif %}</span>
+            <form method="post" action="{% url 'panel:classgroup_member_remove' g.id s.id %}"
+                  onsubmit="return confirm('Keluarkan {{ s.panggilan|default:s.nama_lengkap }} dari kelompok?');">
+              {% csrf_token %}
+              <button class="btn btn-sm btn-outline-danger py-0">keluarkan</button>
+            </form>
+          </li>
+          {% endfor %}
+        </ul>
+        {% else %}
+        <p class="text-secondary small">Belum ada anggota. Tambahkan murid classroom di bawah.</p>
+        {% endif %}
+
+        <form method="post" action="{% url 'panel:classgroup_member_add' g.id %}" class="d-flex gap-2">
+          {% csrf_token %}
+          <select name="student_id" class="form-select form-select-sm" required>
+            <option value="">— Pilih murid classroom —</option>
+            {% for s in available %}
+              <option value="{{ s.id }}">{{ s.nama_lengkap }}{% if s.panggilan %} ({{ s.panggilan }}){% endif %}</option>
+            {% endfor %}
+          </select>
+          <button class="btn btn-sm btn-success text-nowrap" {% if not available %}disabled{% endif %}>+ Tambah</button>
+        </form>
+        {% if not available %}<p class="text-secondary small mt-2 mb-0">Tidak ada murid classroom yang belum berkelompok. Murid classroom baru muncul di sini setelah di-ACC dengan program Classroom.</p>{% endif %}
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Beri tugas & materi ===== -->
+  <div class="col-12 col-lg-7">
+    <!-- Tugas -->
+    <div class="card shadow-sm mb-4">
+      <div class="card-header bg-white fw-semibold"><span class="panel-icon icon-edit" aria-hidden="true"></span> Beri tugas ke seluruh kelas</div>
+      <div class="card-body">
+        <form method="post" action="{% url 'panel:classgroup_assign_task' g.id %}">
+          {% csrf_token %}
+          <div class="row g-2">
+            <div class="col-12"><input name="title" class="form-control form-control-sm" placeholder="Judul tugas *" required maxlength="255"></div>
+            <div class="col-6">
+              <select name="assignment_type" class="form-select form-select-sm">
+                {% for t in task_types %}<option value="{{ t }}">{{ t }}</option>{% endfor %}
+              </select>
+            </div>
+            <div class="col-6"><input name="skill_focus" class="form-control form-select-sm form-control-sm" placeholder="Skill focus (mis. Writing)"></div>
+            <div class="col-12"><textarea name="brief" class="form-control form-control-sm" rows="2" placeholder="Instruksi / brief tugas"></textarea></div>
+            <div class="col-4"><label class="form-label small mb-0">Deadline</label><input type="date" name="due_on" class="form-control form-control-sm"></div>
+            <div class="col-4"><label class="form-label small mb-0">Poin</label><input type="number" name="points" class="form-control form-control-sm" value="10" min="0"></div>
+            <div class="col-4"><label class="form-label small mb-0">Estimasi menit</label><input type="number" name="estimated_minutes" class="form-control form-control-sm" value="15" min="1"></div>
+          </div>
+          <button class="btn btn-sm btn-primary mt-3" {% if not members %}disabled{% endif %}>Beri ke {{ member_total }} murid</button>
+          {% if not members %}<span class="text-secondary small ms-2">Tambah anggota dulu.</span>{% endif %}
+        </form>
+
+        {% if tpl_tugas %}
+        <form method="post" action="{% url 'panel:classgroup_assign_from_template' g.id %}" class="d-flex gap-2 mt-2 pt-2 border-top">
+          {% csrf_token %}
+          <select name="template_id" class="form-select form-select-sm" required>
+            <option value=""> …atau ambil dari template tugas —</option>
+            {% for t in tpl_tugas %}<option value="{{ t.id }}">{{ t.title }} ({{ t.assignment_type }})</option>{% endfor %}
+          </select>
+          <button class="btn btn-sm btn-outline-primary text-nowrap" {% if not members %}disabled{% endif %}>Beri</button>
+        </form>
+        {% endif %}
+        <div class="mt-1"><a href="{% url 'panel:template_library' %}" class="small text-decoration-none"><span class="panel-icon icon-layers" aria-hidden="true"></span> Kelola perpustakaan template →</a></div>
+
+        {% if assignments %}
+        <hr>
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <p class="small fw-semibold mb-0">Tugas kelompok yang sudah diberikan:</p>
+          <form method="post" action="{% url 'panel:classgroup_reset_all' g.id %}"
+                onsubmit="return confirm('Reset progres SEMUA tugas kelompok yang BELUM disubmit? Jawaban yang sudah dikumpulkan tidak tersentuh.');">
+            {% csrf_token %}
+            <button class="btn btn-sm btn-outline-warning py-0" title="Hapus progres draft semua tugas (yang sudah submit dilewati)"><span class="panel-icon icon-refresh" aria-hidden="true"></span> Reset semua progres</button>
+          </form>
+        </div>
+        <ul class="list-group list-group-flush">
+          {% for a in assignments %}
+          <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+            <span>{{ a.title }} <span class="badge text-bg-light">{{ a.type }}</span>
+              {% if a.when %}<span class="text-secondary small">· deadline {{ a.when }}</span>{% endif %}
+              <span class="text-secondary small">· {{ a.count }} murid</span></span>
+            <span class="d-flex gap-1">
+              {% if a.type != 'paket' %}
+              <a href="{% url 'panel:classgroup_task_edit' g.id %}?title={{ a.title|urlencode }}"
+                 class="btn btn-sm btn-outline-secondary py-0">edit</a>
+              <form method="post" action="{% url 'panel:template_save_from_group' g.id %}"
+                    title="Simpan tugas ini sebagai template supaya bisa dipakai ulang ke kelompok lain">
+                {% csrf_token %}<input type="hidden" name="kind" value="tugas"><input type="hidden" name="title" value="{{ a.title }}">
+                <button class="btn btn-sm btn-outline-primary py-0"><span class="panel-icon icon-star" aria-hidden="true"></span> template</button>
+              </form>
+              {% endif %}
+              <form method="post" action="{% url 'panel:classgroup_task_reset' g.id %}"
+                    onsubmit="return confirm('Reset progres tugas &quot;{{ a.title }}&quot; yang BELUM disubmit? Jawaban yang sudah dikumpulkan tidak tersentuh.');">
+                {% csrf_token %}<input type="hidden" name="title" value="{{ a.title }}">
+                <button class="btn btn-sm btn-outline-warning py-0">reset</button>
+              </form>
+              <form method="post" action="{% url 'panel:classgroup_task_delete' g.id %}"
+                    onsubmit="return confirm('Hapus tugas &quot;{{ a.title }}&quot; dari semua murid kelompok?');">
+                {% csrf_token %}<input type="hidden" name="title" value="{{ a.title }}">
+                <button class="btn btn-sm btn-outline-danger py-0">hapus</button>
+              </form>
+            </span>
+          </li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- Materi = Pertemuan (lessonsession, sama format dgn privat) -->
+    <div class="card shadow-sm">
+      <div class="card-header bg-white fw-semibold"><span class="panel-icon icon-book" aria-hidden="true"></span> Beri materi (pertemuan) ke seluruh kelas</div>
+      <div class="card-body">
+        <form method="post" action="{% url 'panel:classgroup_assign_material' g.id %}">
+          {% csrf_token %}
+          <div class="row g-2">
+            <div class="col-8"><input name="title" class="form-control form-control-sm" placeholder="Judul pertemuan * (mis. Pertemuan 9 — Past Tense)" required maxlength="300"></div>
+            <div class="col-4"><input type="date" name="tanggal" class="form-control form-control-sm" value="{{ today }}"></div>
+            <div class="col-12">{% include 'panel/_session_library_picker.html' %}</div>
+            <div class="col-12"><input name="aktivitas" class="form-control form-control-sm" placeholder="Aktivitas / latihan di kelas (opsional)"></div>
+            <div class="col-12"><textarea name="pr" class="form-control form-control-sm" rows="2" placeholder="PR / homework (opsional)"></textarea></div>
+            <div class="col-12"><input name="rencana_berikutnya" class="form-control form-control-sm" placeholder="Rencana pertemuan berikutnya (opsional)"></div>
+          </div>
+          <button class="btn btn-sm btn-primary mt-3" {% if not members %}disabled{% endif %}>Beri ke {{ member_total }} murid</button>
+          {% if not members %}<span class="text-secondary small ms-2">Tambah anggota dulu.</span>{% endif %}
+        </form>
+
+        {% if tpl_materi %}
+        <form method="post" action="{% url 'panel:classgroup_assign_from_template' g.id %}" class="d-flex gap-2 mt-2 pt-2 border-top">
+          {% csrf_token %}
+          <select name="template_id" class="form-select form-select-sm" required>
+            <option value=""> …atau ambil dari template materi —</option>
+            {% for t in tpl_materi %}<option value="{{ t.id }}">{{ t.title }}</option>{% endfor %}
+          </select>
+          <button class="btn btn-sm btn-outline-primary text-nowrap" {% if not members %}disabled{% endif %}>Beri</button>
+        </form>
+        {% endif %}
+
+        {% if materials %}
+        <hr>
+        <p class="small fw-semibold mb-2">Pertemuan (materi) yang sudah diberikan:</p>
+        <ul class="list-group list-group-flush">
+          {% for mt in materials %}
+          <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+            <span>{{ mt.title }}
+              {% if mt.when %}<span class="text-secondary small">· {{ mt.when }}</span>{% endif %}
+              <span class="text-secondary small">· {{ mt.count }} murid</span></span>
+            <span class="d-flex gap-1">
+              <a href="{% url 'panel:classgroup_material_edit' g.id %}?title={{ mt.title|urlencode }}"
+                 class="btn btn-sm btn-outline-secondary py-0">edit</a>
+              <form method="post" action="{% url 'panel:template_save_from_group' g.id %}"
+                    title="Simpan pertemuan ini sebagai template">
+                {% csrf_token %}<input type="hidden" name="kind" value="materi"><input type="hidden" name="title" value="{{ mt.title }}">
+                <button class="btn btn-sm btn-outline-primary py-0"><span class="panel-icon icon-star" aria-hidden="true"></span> template</button>
+              </form>
+              <form method="post" action="{% url 'panel:classgroup_material_delete' g.id %}"
+                    onsubmit="return confirm('Hapus pertemuan &quot;{{ mt.title }}&quot; dari semua murid kelompok?');">
+                {% csrf_token %}<input type="hidden" name="title" value="{{ mt.title }}">
+                <button class="btn btn-sm btn-outline-danger py-0">hapus</button>
+              </form>
+            </span>
+          </li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% include 'panel/_pagination.html' %}
+{% endblock %}

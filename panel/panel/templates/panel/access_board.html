@@ -1,0 +1,147 @@
+{% extends "panel/base.html" %}
+{% block content %}
+<form id="gh-csrf" class="d-none">{% csrf_token %}</form>
+<style>
+  .access-table th, .access-table td { padding: .65rem .75rem; }
+  .access-table .access-name { min-width: 220px; max-width: 330px; white-space: normal; }
+  .access-table .access-name a { font-weight: 600; text-decoration: none; }
+  .access-table .access-name a:hover { text-decoration: underline; }
+  .access-table .access-email { max-width: none; }
+  .access-table .access-action { width: 84px; overflow: visible; }
+  .access-table .form-switch { min-height: 1.5rem; padding-left: 0; display: flex; justify-content: flex-end; align-items: center; }
+  .access-table .acc-toggle { float: none; margin: 0; width: 2.3rem; height: 1.2rem; cursor: pointer; }
+  .access-table .acc-status { min-width: 64px; font-weight: 600; }
+  .access-table .acc-status.is-active { background: #e5edf7; color: #173157; }
+  .access-table .acc-status.is-inactive { background: #edf0f4; color: #68768b; }
+</style>
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+  <h1 class="h4 mb-0">Akses LMS</h1>
+  <span id="active-summary" class="badge text-bg-secondary" aria-live="polite">{{ active_n }}/{{ total }} aktif</span>
+</div>
+<p class="text-secondary small mb-3">Pilih program dan kelas, lalu atur akses LMS melalui sakelar pada setiap baris.</p>
+
+<div class="d-flex flex-wrap gap-3 align-items-end mb-2">
+  <div style="min-width:180px;max-width:260px;flex:1">
+    <label for="sel-program" class="form-label small text-secondary mb-1">Program</label>
+    <select id="sel-program" class="form-select form-select-sm">
+      <option value="">— Pilih program —</option>
+      <option value="privat" {% if selected_program == "privat" %}selected{% endif %}>Privat</option>
+      <option value="classroom" {% if selected_program == "classroom" %}selected{% endif %}>Classroom</option>
+    </select>
+  </div>
+  <div class="{% if selected_program != 'classroom' %}d-none{% endif %}" id="wrap-class" style="min-width:180px;max-width:340px;flex:1">
+    <label for="sel-class" class="form-label small text-secondary mb-1">Kelompok / Kelas</label>
+    <select id="sel-class" class="form-select form-select-sm">
+      <option value="">— Pilih kelas —</option>
+      {% for cg in classgroups %}
+      <option value="{{ cg.id }}" {% if selected_cg == cg.id|stringformat:"s" %}selected{% endif %}>{{ cg.name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+</div>
+<p id="pick-hint" class="text-secondary small mb-3">
+  {% if not selected_program %}Mulai dengan memilih program.
+  {% elif selected_program == 'classroom' and not selected_cg %}Pilih kelas untuk melihat akun siswanya.
+  {% else %}Akses aktif memungkinkan siswa masuk dan menggunakan LMS.{% endif %}
+</p>
+<div id="access-feedback" class="text-danger small mb-2" role="alert" hidden></div>
+
+<div class="table-wrap">
+  <table class="table table-hover table-sm align-middle mb-0 access-table" aria-label="Daftar akses akun LMS siswa">
+    <thead class="table-light">
+      <tr>
+        <th scope="col">Nama Lengkap</th>
+        <th scope="col">Email</th>
+        <th scope="col">Program / Kelas</th>
+        <th scope="col">Status</th>
+        <th scope="col" class="text-end">Akses</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for c in cards %}
+      <tr id="access-row-{{ c.obj.pk }}" data-pk="{{ c.obj.pk }}">
+        <td class="access-name">
+          {% if c.student_pk %}
+          <a href="{% url 'panel:detail' 'students' c.student_pk %}" title="Lihat profil {{ c.obj.name }}">{{ c.obj.name }}</a>
+          {% else %}{{ c.obj.name }}{% endif %}
+        </td>
+        <td class="access-email">{{ c.obj.email }}</td>
+        <td>{% if c.program == 'classroom' %}{{ c.cg_name|default:'Classroom' }}{% else %}Privat{% endif %}</td>
+        <td><span class="acc-status badge {% if c.active %}is-active{% else %}is-inactive{% endif %}">{% if c.active %}Aktif{% else %}Nonaktif{% endif %}</span></td>
+        <td class="access-action text-end">
+          <div class="form-check form-switch mb-0">
+            <input class="form-check-input acc-toggle" type="checkbox" role="switch" data-pk="{{ c.obj.pk }}"
+                   aria-label="Akses LMS untuk {{ c.obj.name }}" {% if c.active %}checked{% endif %}>
+          </div>
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="5" class="text-center text-secondary py-4">
+        {% if not selected_program %}Pilih program untuk melihat akun siswa.
+        {% elif selected_program == 'classroom' and not selected_cg %}Pilih kelas untuk melihat akun siswa.
+        {% else %}Tidak ada akun siswa pada pilihan ini.{% endif %}
+      </td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% include 'panel/_pagination.html' %}
+
+<script>
+(function () {
+  const csrf = document.querySelector('#gh-csrf [name=csrfmiddlewaretoken]')?.value;
+  const summary = document.getElementById('active-summary');
+  const feedback = document.getElementById('access-feedback');
+  let activeTotal = {{ active_n }};
+  let allTotal = {{ total }};
+  function paint(pk, active) {
+    const status = document.querySelector('#access-row-' + pk + ' .acc-status');
+    if (!status) return;
+    status.className = 'acc-status badge ' + (active ? 'is-active' : 'is-inactive');
+    status.textContent = active ? 'Aktif' : 'Nonaktif';
+  }
+  document.querySelectorAll('.acc-toggle').forEach(function (box) {
+    box.addEventListener('change', async function () {
+      const previous = !box.checked;
+      box.disabled = true;
+      feedback.hidden = true;
+      try {
+        const response = await fetch('/access/' + box.dataset.pk + '/toggle/', {
+          method: 'POST',
+          headers: { 'X-CSRFToken': csrf, 'Content-Type': 'application/x-www-form-urlencoded' },
+        });
+        const data = await response.json();
+        if (!response.ok || typeof data.active !== 'boolean') throw new Error(data.error || 'Gagal mengubah status akses.');
+        if (previous !== data.active) activeTotal += data.active ? 1 : -1;
+        box.checked = data.active;
+        paint(box.dataset.pk, data.active);
+        if (!data.active) {
+          document.getElementById('access-row-' + box.dataset.pk)?.remove();
+          allTotal -= 1;
+        }
+        summary.textContent = activeTotal + '/' + allTotal + ' aktif';
+      } catch (error) {
+        box.checked = previous;
+        feedback.textContent = error.message || 'Gagal terhubung ke server. Coba lagi.';
+        feedback.hidden = false;
+      } finally {
+        box.disabled = false;
+      }
+    });
+  });
+  const selProgram = document.getElementById('sel-program');
+  const selClass = document.getElementById('sel-class');
+  function navigate(clearClass) {
+    const url = new URL(location.href);
+    url.searchParams.delete('page');
+    url.searchParams.set('program', selProgram.value);
+    if (clearClass || !selClass.value) url.searchParams.delete('cg');
+    else url.searchParams.set('cg', selClass.value);
+    location.href = url.toString();
+  }
+  selProgram.addEventListener('change', () => navigate(true));
+  selClass.addEventListener('change', () => navigate(false));
+})();
+</script>
+{% endblock %}

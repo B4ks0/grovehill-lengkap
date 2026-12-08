@@ -1,0 +1,296 @@
+{% load dash %}
+{% if data_unavailable %}
+<div class="alert alert-warning" role="alert">Koneksi atau pembacaan database sedang bermasalah. Angka belum ditampilkan agar tidak dianggap sebagai data nol. Pembaruan otomatis akan mencoba kembali. Anda juga dapat menekan Perbarui.</div>
+{% else %}
+<div class="d-flex flex-wrap gap-2 mb-3 quick">
+  <a href="{% url 'panel:registration' %}" class="btn btn-sm btn-light border"><span class="panel-icon icon-edit" aria-hidden="true"></span> Pendaftaran{% if pendaftar_baru %} <span class="badge text-bg-danger">{{ pendaftar_baru }}</span>{% endif %}</a>
+  <a href="{% url 'panel:board' %}" class="btn btn-sm btn-light border"><span class="panel-icon icon-calendar" aria-hidden="true"></span> Sesi belajar</a>
+  <a href="{% url 'panel:classgroup' %}" class="btn btn-sm btn-light border"><span class="panel-icon icon-users" aria-hidden="true"></span> Kelompok kelas</a>
+  <a href="{% url 'panel:grading_inbox' %}" class="btn btn-sm btn-light border"><span class="panel-icon icon-check" aria-hidden="true"></span> Kotak koreksi</a>
+  <a href="{% url 'panel:bloom_deck' %}" class="btn btn-sm btn-light border"><span class="panel-icon icon-star" aria-hidden="true"></span> Penilaian Bloom</a>
+  <a href="{% url 'panel:library_board' %}" class="btn btn-sm btn-light border"><span class="panel-icon icon-book" aria-hidden="true"></span> Pustaka</a>
+  <a href="{% url 'panel:add' 'payments' %}" class="btn btn-sm btn-light border"><span class="panel-icon icon-plus" aria-hidden="true"></span> Catat pembayaran</a>
+</div>
+
+{# ===== KPI ===== #}
+<div class="row g-3 mb-4">
+  <div class="col-6 col-lg-4 col-xxl-2"><a class="kpi" href="{% url 'panel:list' 'payments' %}?bulan={{ uang.bulan_ini|slice:':-5' }}&tahun={{ uang.tahun }}">
+    <div class="kpi-label">Diterima · {{ uang.bulan_ini }}</div>
+    <div class="kpi-num">{{ uang.bayar_ini|rp }}</div>
+    <div class="kpi-sub">{{ uang.pct_ini }}% dari {{ uang.tagih_ini|rp }} total</div></a></div>
+  <div class="col-6 col-lg-4 col-xxl-2"><a class="kpi" href="#h-uang">
+    <div class="kpi-label">Belum dibayar (semua bulan)</div>
+    <div class="kpi-num" style="color:#b4461a">{{ uang.piutang|rp }}</div>
+    <div class="kpi-sub">{{ uang.n_belum }} tanggungan terbuka</div></a></div>
+  <div class="col-6 col-lg-4 col-xxl-2"><div class="kpi">
+    <div class="kpi-label">Pemasukan {{ uang.tahun }}</div>
+    <div class="kpi-num">{{ uang.tahun_bayar|rp }}</div>
+    <div class="kpi-sub">rata-rata {{ uang.rata_bulanan|rp }}/bulan (12 bln)</div></div></div>
+  <div class="col-6 col-lg-4 col-xxl-2"><a class="kpi" href="{% url 'panel:access' %}">
+    <div class="kpi-label">Murid aktif</div>
+    <div class="kpi-num">{{ murid.aktif }}</div>
+    <div class="kpi-sub">{{ murid.nonaktif }} akun nonaktif · {{ murid.instruktur_aktif }} instruktur</div></a></div>
+  <div class="col-6 col-lg-4 col-xxl-2"><a class="kpi" href="{% url 'panel:board' %}">
+    <div class="kpi-label">Sesi bulan ini</div>
+    <div class="kpi-num">{{ belajar.sesi.bulan_ini }}</div>
+    <div class="kpi-sub">{{ belajar.sesi.bulan_ini_selesai }} selesai · {{ belajar.sesi.akan_datang }} akan datang</div></a></div>
+  <div class="col-6 col-lg-4 col-xxl-2"><a class="kpi" href="{% url 'panel:bloom_deck' %}">
+    <div class="kpi-label">Penilaian Bloom bulan ini</div>
+    <div class="kpi-num">{{ nilai.bulan_ini }}</div>
+    <div class="kpi-sub">rata-rata {% if nilai.rata_bintang %}{{ nilai.rata_bintang }}<span class="panel-icon icon-star" aria-hidden="true"></span>{% else %}—{% endif %} dari {{ nilai.total }} penilaian</div></a></div>
+</div>
+
+{% if growth %}{% include 'panel/_student_growth.html' %}{% endif %}
+
+{# ===== KEUANGAN ===== #}
+<section class="sec" aria-labelledby="h-uang" data-dashboard-key="keuangan">
+  <div class="sec-head"><h2 id="h-uang"><span class="panel-icon icon-credit" aria-hidden="true"></span> Keuangan</h2><a href="{% url 'panel:list' 'payments' %}">Semua pembayaran →</a></div>
+  <form id="dashboard-finance-filter" class="dashboard-finance-filter" method="get" action="#h-uang" aria-label="Pilih kelas dan privat untuk keuangan" onchange="if(!window.__dashboardFinanceLive){if(event.target.hasAttribute('data-finance-all'))this.querySelectorAll('[name=keuangan_kelas]').forEach(input=>input.checked=event.target.checked);this.requestSubmit()}">
+    <input type="hidden" name="filter_keuangan" value="1">
+    {% for key,value in finance_growth_query %}<input type="hidden" name="{{ key }}" value="{{ value }}">{% endfor %}
+    <span>Tampilkan:</span>
+    <label><input type="checkbox" data-finance-all {% if finance_all %}checked{% endif %}> Semua</label>
+    {% for item in finance_choices %}<label id="finance-choice-{{ item.value }}"><input type="checkbox" name="keuangan_kelas" value="{{ item.value }}" {% if item.checked %}checked{% endif %}> {{ item.label }}</label>{% endfor %}
+    <noscript><button type="submit" class="btn btn-sm btn-outline-secondary">Tampilkan</button></noscript>
+  </form>
+  <div class="row g-4">
+    <div class="col-xl-7">
+      <h3>Pemasukan &amp; tanggungan · 12 bulan</h3>
+      <div class="legend"><span><span class="sw" style="background:var(--c-terima)"></span>Diterima</span><span><span class="sw" style="background:var(--c-sisa)"></span>Belum dibayar</span></div>
+      <div class="chart" role="group" aria-label="Grafik pemasukan per bulan, 12 bulan terakhir — klik bulan untuk melihat rinciannya">
+        {% for g in uang.grafik %}
+        <button type="button" class="col bulan-btn{% if forloop.last %} kini is-picked{% endif %}" data-bulan="{{ g.key }}" aria-pressed="{% if forloop.last %}true{% else %}false{% endif %}" aria-controls="detail-{{ g.key }}" aria-label="{{ g.bulan }}: diterima {{ g.diterima|rp }}, belum dibayar {{ g.sisa|rp }}">
+          {% if g.total %}<div class="val">{{ g.total|rps }}</div>{% endif %}
+          <div class="stack" style="height:calc({{ g.diterima_pct }}% + {{ g.sisa_pct }}%)">
+            {% if g.diterima %}<div class="seg" style="flex:{{ g.diterima }} 0 0;background:var(--c-terima)"></div>{% endif %}
+            {% if g.sisa %}<div class="seg" style="flex:{{ g.sisa }} 0 0;background:var(--c-sisa)"></div>{% endif %}
+          </div>
+          <div class="tip"><b>{{ g.bulan }}</b><br>Diterima: {{ g.diterima|rp }}<br>Belum dibayar: {{ g.sisa|rp }}<br>{{ g.lunas }}/{{ g.n }} pembayaran lunas<br><i>Klik untuk rincian</i></div>
+        </button>
+        {% endfor %}
+      </div>
+      <div class="chart-x">{% for g in uang.grafik %}<span{% if forloop.last %} class="kini"{% endif %} data-label="{{ g.key }}">{{ g.label }}<span class="yr"> {{ g.th }}</span></span>{% endfor %}</div>
+      <div class="small text-secondary mt-1">Klik salah satu bulan — panel di kanan menampilkan khusus bulan itu.</div>
+      <details class="mt-2"><summary>Lihat sebagai tabel</summary>
+        <table class="table table-sm mt-2 mb-0"><thead><tr><th>Bulan</th><th class="num">Diterima</th><th class="num">Belum dibayar</th><th class="num">Lunas</th></tr></thead><tbody>
+        {% for g in uang.grafik %}<tr><td>{{ g.bulan }}</td><td class="num">{{ g.diterima|rp }}</td><td class="num">{{ g.sisa|rp }}</td><td class="num">{{ g.lunas }}/{{ g.n }}</td></tr>{% endfor %}
+        </tbody></table>
+      </details>
+      <div class="small text-secondary mt-3">Keseluruhan: diterima <strong>{{ uang.total_bayar|rp }}</strong> sejak awal · <strong>{{ uang.tahun_bayar|rp }}</strong> di {{ uang.tahun }} · <strong>{{ uang.tahun_lalu_bayar|rp }}</strong> di {{ uang.tahun|add:"-1" }}</div>
+    </div>
+
+    <div class="col-xl-5" id="detail-bulan">
+    {% for g in uang.grafik %}
+      <div class="detail-bulan" id="detail-{{ g.key }}" {% if not forloop.last %}hidden{% endif %}>
+        <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2 mb-2">
+          <h3 class="mb-0">{{ g.bulan }}{% if forloop.last %} <span class="tag">bulan ini</span>{% endif %}</h3>
+          <a class="small" href="{% url 'panel:keuangan' %}?dari={{ g.key }}&amp;sampai={{ g.key }}">Buka di Keuangan →</a>
+        </div>
+        {% with d=g.detail %}
+        <div class="row g-2 mb-3">
+          <div class="col-6"><div class="mini"><b>{{ d.total.ditagih|rps }}</b><span>Total · {{ d.total.n }} pembayaran</span></div></div>
+          <div class="col-6"><div class="mini"><b style="color:#1c5cab">{{ d.total.diterima|rps }}</b><span>Diterima · {{ d.total.pct }}%</span></div></div>
+          <div class="col-6"><div class="mini"><b {% if d.total.sisa %}style="color:#b4461a"{% endif %}>{{ d.total.sisa|rps }}</b><span>Belum dibayar</span></div></div>
+          <div class="col-6"><div class="mini"><b>{{ d.total.lunas }}/{{ d.total.n }}</b><span>Pembayaran lunas{% if d.total.gratis %} · {{ d.total.gratis }} gratis{% endif %}</span></div></div>
+        </div>
+
+        <section class="income-breakdown" aria-labelledby="income-title-{{ g.key }}">
+          <h3 id="income-title-{{ g.key }}">Total tagihan per sumber</h3>
+          <div class="income-total">{{ d.penghasilan.total|rp }} <span>lunas + belum lunas</span></div>
+          {% if d.penghasilan.total %}
+          <div class="income-layout">
+            <svg class="income-pie" viewBox="0 0 200 200" role="img" aria-labelledby="income-chart-title-{{ g.key }}">
+              <title id="income-chart-title-{{ g.key }}">Total tagihan {{ g.bulan }} menurut kelas dan privat: {{ d.penghasilan.total|rp }}</title>
+              {% for part in d.penghasilan.segments %}
+              {% if part.full %}<circle cx="100" cy="100" r="94" fill="{{ part.warna }}"><title>{{ part.nama }}: {{ part.jumlah|rp }} ({{ part.persen }}%)</title></circle>
+              {% else %}<path d="{{ part.path }}" fill="{{ part.warna }}" stroke="#fff" stroke-width="1.5"><title>{{ part.nama }}: {{ part.jumlah|rp }} ({{ part.persen }}%)</title></path>{% endif %}
+              {% endfor %}
+            </svg>
+            <ul class="income-legend">
+              {% for part in d.penghasilan.segments %}
+              <li><span class="income-dot" style="background:{{ part.warna }}" aria-hidden="true"></span><div><strong>{{ part.nama }}</strong><span>{{ part.jumlah|rp }} <small>· {{ part.persen }}%</small></span></div></li>
+              {% endfor %}
+            </ul>
+          </div>
+          {% else %}<p class="income-empty">Belum ada tagihan pada bulan ini.</p>{% endif %}
+          <p class="income-caption">Mencakup tagihan lunas dan belum lunas, mengikuti bulan dan pilihan kelas/privat di atas.</p>
+        </section>
+
+        <h3 class="mt-1">Per kelas</h3>
+        <table class="table table-sm align-middle per-kelas">
+          <thead><tr><th>Kelas</th><th class="num">Lunas</th><th style="width:34%">Terkumpul</th></tr></thead>
+          <tbody>
+            {% for k in d.per_kelas %}
+            <tr>
+              <td>{{ k.nama }}</td>
+              <td class="num">{{ k.lunas }}/{{ k.n }}</td>
+              <td><div class="prog"><div style="width:{{ k.pct }}%"></div></div><div class="small text-secondary mt-1">{{ k.diterima|rps }} / {{ k.ditagih|rps }} · {{ k.pct }}%</div></td>
+            </tr>
+            {% empty %}<tr><td colspan="3" class="text-secondary">Belum ada data pembayaran di bulan ini.</td></tr>{% endfor %}
+          </tbody>
+        </table>
+
+        <h3 class="mt-3">Pembayaran {{ g.bulan }} <span class="text-secondary fw-normal">({{ d.total.n }})</span></h3>
+        <div class="scroll-y">
+        <table class="table table-sm table-hover align-middle mb-0">
+          <tbody>
+          {% for r in d.rows %}
+            <tr>
+              <td>{% if r.jenis == 'lembaga' %}<a href="{% url 'panel:mitra_detail' r.pid %}" class="text-decoration-none">{{ r.nama }}</a> <span class="tag">mitra</span>{% else %}<a href="{% if r.account_id %}{% url 'panel:package_account' r.account_id %}{% else %}{% url 'panel:keuangan_murid_detail' r.sid %}{% endif %}" class="text-decoration-none">{{ r.nama }}</a>{% endif %}<br><span class="small text-secondary">{{ r.grup }}{% if r.periode != g.bulan %} · {{ r.periode }}{% endif %}</span></td>
+              <td class="num">{{ r.jumlah|rp }}<br>{% if r.gratis %}<span class="tag" style="background:#e8f0fe;color:#1c5cab">gratis</span>{% elif r.status == 'lunas' %}<span class="tag" style="background:#dcefdc;color:#1d6b1d">lunas{% if r.tanggal_bayar %} · {{ r.tanggal_bayar|date:"d/m" }}{% endif %}</span>{% else %}<span class="tag warn">belum dibayar</span>{% endif %}</td>
+            </tr>
+          {% empty %}<tr><td class="text-secondary">Tidak ada tagihan di {{ g.bulan }}.</td></tr>{% endfor %}
+          </tbody>
+        </table>
+        </div>
+        {% endwith %}
+
+
+      </div>
+    {% endfor %}
+    </div>
+  </div>
+
+
+
+  <section class="mt-3" aria-label="Kalender keuangan">
+    <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+      <button type="button" class="btn btn-sm btn-outline-secondary" data-calendar-step="-1" aria-label="Bulan sebelumnya">‹</button>
+      <h3 class="m-0 text-center" aria-live="polite" data-calendar-title>{{ uang.bulan_ini }}</h3>
+      <button type="button" class="btn btn-sm btn-outline-secondary" data-calendar-step="1" aria-label="Bulan berikutnya">›</button>
+    </div>
+    {% for g in uang.grafik %}
+    <div data-calendar-month="{{ g.key }}" data-calendar-label="{{ g.calendar.label }}"{% if not forloop.last %} hidden{% endif %}>
+      {% include "panel/_finance_calendar.html" with cal=g.calendar calendar_id=g.key %}
+    </div>
+    {% endfor %}
+    <div data-calendar-month="forecast" data-calendar-label="{{ uang.forecast_calendar.label }} · Prediksi" hidden>
+      {% include "panel/_finance_calendar.html" with cal=uang.forecast_calendar calendar_id="forecast" predicted=True %}
+    </div>
+  </section>
+</section>
+
+{# ===== MURID & KELAS ===== #}
+<section class="sec" aria-labelledby="h-murid" data-dashboard-key="murid">
+  <div class="sec-head"><h2 id="h-murid"><span class="panel-icon icon-user" aria-hidden="true"></span> Murid & kelas</h2><a href="{% url 'panel:list' 'students' %}">Data pelajar →</a></div>
+  <div class="row g-4">
+    <div class="col-md-6 col-xl-4">
+      <h3>Kelompok kelas</h3>
+      {% for k in murid.kelompok %}
+        <a href="{% url 'panel:classgroup_detail' k.id %}" class="hbar text-decoration-none text-reset"><span class="nm" title="{{ k.label }}">{{ k.label }}</span><span class="tr"><span class="fl d-block" style="width:{{ k.pct }}%"></span></span><span class="nb">{{ k.n }}</span></a>
+      {% empty %}<div class="text-secondary small">Belum ada kelompok.</div>{% endfor %}
+      <div class="small text-secondary mt-2">Angka = jumlah murid di tiap kelompok.</div>
+    </div>
+    <div class="col-md-6 col-xl-4">
+      <h3>Program (murid aktif)</h3>
+      {% for p in murid.program %}
+        <div class="hbar"><span class="nm">{{ p.label }}</span><span class="tr"><span class="fl d-block" style="width:{{ p.pct }}%"></span></span><span class="nb">{{ p.n }}</span></div>
+      {% endfor %}
+      <h3 class="mt-3">Level CEFR</h3>
+      {% for c in murid.cefr %}
+        <div class="hbar"><span class="nm">{{ c.label }}</span><span class="tr"><span class="fl d-block" style="width:{{ c.pct }}%{% if c.label == 'Belum diisi' %};background:#a9b7c9{% endif %}"></span></span><span class="nb">{{ c.n }}</span></div>
+      {% endfor %}
+    </div>
+    <div class="col-xl-4">
+      <div class="row g-2">
+        <div class="col-6"><a href="{% url 'panel:access' %}" class="mini d-block text-decoration-none"><b>{{ murid.aktif }}</b><span>Akun LMS aktif</span></a></div>
+        <div class="col-6"><a href="{% url 'panel:access' %}" class="mini d-block text-decoration-none"><b>{{ murid.nonaktif }}</b><span>Akun nonaktif</span></a></div>
+        <div class="col-6"><a href="{% url 'panel:registration' %}" class="mini d-block text-decoration-none"><b>{{ murid.daftar.new|default:0 }}</b><span>Pendaftar baru menunggu</span></a></div>
+        <div class="col-6"><a href="{% url 'panel:registration' %}" class="mini d-block text-decoration-none"><b>{{ murid.daftar_baru }}</b><span>Pendaftar bulan ini</span></a></div>
+        <div class="col-6"><div class="mini"><b>{{ murid.daftar.contacted|default:0 }}</b><span>Sudah dihubungi</span></div></div>
+        <div class="col-6"><div class="mini"><b>{{ murid.daftar.enrolled|default:0 }}</b><span>Pendaftar jadi murid</span></div></div>
+        <div class="col-12"><a href="{% url 'panel:list' 'instructors' %}" class="mini d-block text-decoration-none"><b>{{ murid.instruktur_aktif }} <small class="text-secondary fw-normal fs-6">/ {{ murid.instruktur_total }}</small></b><span>Instruktur aktif</span></a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{# ===== PEMBELAJARAN ===== #}
+<section class="sec" aria-labelledby="h-belajar" data-dashboard-key="belajar">
+  <div class="sec-head"><h2 id="h-belajar"><span class="panel-icon icon-calendar" aria-hidden="true"></span> Pembelajaran</h2><a href="{% url 'panel:board' %}">Sesi belajar →</a></div>
+  <div class="row g-4">
+    <div class="col-xl-7">
+      <h3>Sesi per bulan</h3>
+      <div class="legend"><span><span class="sw" style="background:var(--c-terima)"></span>Selesai</span><span><span class="sw" style="background:#86b6ef"></span>Terjadwal / belum ditandai selesai</span></div>
+      <div class="chart" role="img" aria-label="Grafik jumlah sesi per bulan">
+        {% for g in belajar.grafik %}
+        <div class="col{% if g.kini %} kini{% endif %}" tabindex="0">
+          {% if g.total %}<div class="val">{{ g.total }}</div>{% endif %}
+          <div class="stack" style="height:calc({{ g.selesai_pct }}% + {{ g.terjadwal_pct }}%)">
+            {% if g.selesai %}<div class="seg" style="flex:{{ g.selesai }} 0 0;background:var(--c-terima)"></div>{% endif %}
+            {% if g.terjadwal %}<div class="seg" style="flex:{{ g.terjadwal }} 0 0;background:#86b6ef"></div>{% endif %}
+          </div>
+          <div class="tip"><b>{{ g.bulan }}</b><br>Selesai: {{ g.selesai }}<br>Terjadwal: {{ g.terjadwal }}</div>
+        </div>
+        {% endfor %}
+      </div>
+      <div class="chart-x">{% for g in belajar.grafik %}<span{% if g.kini %} class="kini"{% endif %}>{{ g.label }}<span class="yr"> {{ g.th }}</span></span>{% endfor %}</div>
+      <div class="row g-2 mt-3">
+        <div class="col-6 col-md-3"><div class="mini"><b>{{ belajar.sesi.selesai }}</b><span>Sesi selesai (total)</span></div></div>
+        <div class="col-6 col-md-3"><div class="mini"><b>{{ belajar.sesi.akan_datang }}</b><span>Sesi akan datang</span></div></div>
+        <div class="col-6 col-md-3"><div class="mini"{% if belajar.sesi.lewat_belum_selesai %} style="border-color:#f2c48c"{% endif %}><b>{{ belajar.sesi.lewat_belum_selesai }}</b><span>Sudah lewat, belum ditandai selesai</span></div></div>
+        <div class="col-6 col-md-3"><div class="mini"><b>{{ belajar.sesi.total }}</b><span>Semua sesi</span></div></div>
+      </div>
+    </div>
+    <div class="col-xl-5">
+      <h3>Sesi berikutnya</h3>
+      <ul class="list-group list-group-flush mb-3">
+        {% for s in belajar.berikut %}
+          <li class="list-group-item px-0 d-flex gap-3">
+            <span class="text-nowrap small fw-semibold" style="min-width:58px">{{ s.tgl }}</span>
+            <span class="small text-truncate"><a href="{% url 'panel:detail' 'publications' s.id %}" class="text-decoration-none">{{ s.topik|default:"(tanpa topik)" }}</a><br><span class="text-secondary">{{ s.siapa|default:"—" }}</span></span>
+          </li>
+        {% empty %}<li class="list-group-item px-0 text-secondary small">Belum ada sesi terjadwal.</li>{% endfor %}
+      </ul>
+    </div>
+  </div>
+  <h3 class="mt-2">Materi & latihan</h3>
+  <div class="row g-2">
+    <div class="col-6 col-md-4 col-xl-2"><a href="{% url 'panel:library_board' %}" class="mini d-block text-decoration-none"><b>{{ belajar.artikel_terbit }}</b><span>Artikel pustaka terbit</span></a></div>
+    <div class="col-6 col-md-4 col-xl-2"><a href="{% url 'panel:library_board' %}" class="mini d-block text-decoration-none"><b>{{ belajar.media_terbit }}</b><span>Video/audio/PDF terbit{% if belajar.draf %} · {{ belajar.draf }} draf{% endif %}</span></a></div>
+    <div class="col-6 col-md-4 col-xl-2"><a href="{% url 'panel:library_topics' %}" class="mini d-block text-decoration-none"><b>{{ belajar.lain.topik }}</b><span>Topik pustaka</span></a></div>
+    <div class="col-6 col-md-4 col-xl-2"><div class="mini"><b>{{ belajar.lain.item_dipakai }}</b><span>Item pustaka dipakai di {{ belajar.lain.tautan_sesi }} tautan sesi</span></div></div>
+    <div class="col-6 col-md-4 col-xl-2"><a href="{% url 'panel:latihan_board' %}" class="mini d-block text-decoration-none"><b>{{ belajar.lain.paket_terbit }}</b><span>Latihan mandiri LMS tampil</span></a></div>
+    <div class="col-6 col-md-4 col-xl-2"><div class="mini"><b>{{ belajar.lain.panduan }}</b><span>Panduan praktik · {{ belajar.lain.langkah_panduan }} langkah</span></div></div>
+    <div class="col-6 col-md-4 col-xl-2"><div class="mini"><b>{{ belajar.lain.materi }}</b><span>Materi kelas</span></div></div>
+    <div class="col-6 col-md-4 col-xl-2"><a href="{% url 'panel:template_library' %}" class="mini d-block text-decoration-none"><b>{{ belajar.lain.template }}</b><span>Template latihan & materi</span></a></div>
+    <div class="col-6 col-md-4 col-xl-2"><div class="mini"><b>{{ belajar.lain.tugas }}</b><span>Tugas individu</span></div></div>
+    <div class="col-6 col-md-4 col-xl-2"><div class="mini"><b>{{ belajar.lain.panduan_dikerjakan }}</b><span>Jawaban panduan masuk</span></div></div>
+  </div>
+</section>
+
+{# ===== PENILAIAN ===== #}
+<section class="sec" aria-labelledby="h-nilai" data-dashboard-key="nilai">
+  <div class="sec-head"><h2 id="h-nilai"><span class="panel-icon icon-star" aria-hidden="true"></span> Penilaian & perkembangan</h2><a href="{% url 'panel:bloom_board' %}">Peta Bloom & CEFR →</a></div>
+  <div class="row g-4">
+    <div class="col-md-6 col-xl-4">
+      <h3>Sebaran bintang Bloom</h3>
+      {% for b in nilai.bintang %}
+        <div class="hbar"><span class="nm stars" aria-label="{{ b.bintang }} bintang">{% include 'panel/_rating_icons.html' with rating=b.bintang %}</span><span class="tr"><span class="fl d-block" style="width:{{ b.pct }}%"></span></span><span class="nb">{{ b.n }}</span></div>
+      {% endfor %}
+      <div class="small text-secondary mt-2">Rata-rata <b>{% if nilai.rata_bintang %}{{ nilai.rata_bintang }}<span class="panel-icon icon-star" aria-hidden="true"></span>{% else %}—{% endif %}</b> dari {{ nilai.total }} penilaian, {{ nilai.murid }} murid, {{ nilai.skill }} skill.</div>
+    </div>
+    <div class="col-md-6 col-xl-8">
+      <div class="row g-2">
+        <div class="col-6 col-xl-3"><a href="{% url 'panel:bloom_deck' %}" class="mini d-block text-decoration-none"><b>{{ nilai.bulan_ini }}</b><span>Penilaian Bloom bulan ini</span></a></div>
+        <div class="col-6 col-xl-3"><a href="{% url 'panel:bloom_board' %}" class="mini d-block text-decoration-none"><b>{{ nilai.lain.indikator }}</b><span>Indikator Bloom × CEFR</span></a></div>
+        <div class="col-6 col-xl-3"><div class="mini"><b>{{ nilai.lain.skill_sesi }}</b><span>Target skill di sesi</span></div></div>
+        <div class="col-6 col-xl-3"><a href="{% url 'panel:bloom_monthly' %}" class="mini d-block text-decoration-none"><b>{{ nilai.lain.profil }}</b><span>Profil perkembangan murid</span></a></div>
+        <div class="col-6 col-xl-3"><a href="{% url 'panel:grading_inbox' %}" class="mini d-block text-decoration-none"{% if nilai.lain.belum_dinilai %} style="border-color:#f2c48c"{% endif %}><b>{{ nilai.lain.belum_dinilai|default:0 }}</b><span>Jawaban belum dikoreksi (dari {{ nilai.lain.jawaban }})</span></a></div>
+        <div class="col-6 col-xl-3"><a href="{% url 'panel:quiz_results' %}" class="mini d-block text-decoration-none"><b>{{ nilai.lain.kuis }}</b><span>Hasil live quiz{% if nilai.lain.kuis_rata is not None %} · rata-rata {{ nilai.lain.kuis_rata }}%{% endif %}</span></a></div>
+        <div class="col-6 col-xl-3"><a href="{% url 'panel:list' 'reports' %}" class="mini d-block text-decoration-none"><b>{{ nilai.lain.rapor }}</b><span>Rapor</span></a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{# ===== WEBSITE ===== #}
+<section class="sec" aria-labelledby="h-web" data-dashboard-key="website">
+  <div class="sec-head"><h2 id="h-web"><span class="panel-icon icon-globe" aria-hidden="true"></span> Website</h2><a href="https://grovehill.co.id/" target="_blank" rel="noopener">grovehill.co.id <span class="panel-icon icon-external" aria-hidden="true"></span></a></div>
+  <div class="row g-2">
+    <div class="col-6 col-md-4"><a href="{% url 'panel:poster_board' %}" class="mini d-block text-decoration-none"><b>{{ web.poster_aktif }} <small class="text-secondary fw-normal fs-6">/ {{ web.poster }}</small></b><span>Poster beranda tampil</span></a></div>
+    <div class="col-6 col-md-4"><a href="{% url 'panel:blog_board' %}" class="mini d-block text-decoration-none"><b>{{ web.blog_terbit }} <small class="text-secondary fw-normal fs-6">/ {{ web.blog }}</small></b><span>Artikel blog terbit</span></a></div>
+    <div class="col-6 col-md-4"><a href="{% url 'panel:carousel_board' %}" class="mini d-block text-decoration-none"><b>{{ web.slide }}</b><span>Slide carousel (panel)</span></a></div>
+  </div>
+</section>
+{% endif %}

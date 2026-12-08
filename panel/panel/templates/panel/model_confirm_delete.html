@@ -1,0 +1,15 @@
+{% extends "panel/base.html" %}
+{% block content %}
+<h1 class="h4 mb-3">{{ title }}</h1>
+<div class="card border-danger shadow-sm" style="max-width:560px">
+  <div class="card-body">
+    <p>Are you sure you want to delete <strong>{{ obj }}</strong> from table <code>{{ model.db_table }}</code>?</p>
+    <p class="text-danger small">This action cannot be undone.</p>
+    <form method="post" class="d-flex gap-2">
+      {% csrf_token %}
+      <button class="btn btn-danger">Yes, delete</button>
+      <a href="{% url 'panel:list' slug %}" class="btn btn-outline-secondary">Cancel</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

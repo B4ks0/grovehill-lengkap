@@ -1,0 +1,7 @@
+{% extends "panel/base.html" %}
+{% block content %}
+<style>.bloom-edit label{display:block;font-weight:700;font-size:.9rem;margin:1rem 0}.bloom-edit input:not([type=checkbox]),.bloom-edit select,.bloom-edit textarea{display:block;width:100%;border:1px solid #cddbd1;border-radius:.65rem;padding:.65rem;margin-top:.35rem}.bloom-edit textarea{min-height:110px}.bloom-edit .errorlist{color:#a8382e}</style>
+<div class="d-flex align-items-center gap-3 mb-3"><a href="{% url 'panel:bloom_board' %}" class="btn btn-outline-secondary">← Peta Bloom</a><h1 class="h3 mb-0">{{ title }}</h1></div>
+<p class="text-secondary">Ubah tingkat, proses Bloom, area, dan tiga kriteria yang benar-benar dapat diamati. Kunci indikator lama tetap sama agar riwayat nilai siswa tidak terputus.</p>
+<form method="post" class="card card-body bloom-edit" style="max-width:760px">{% csrf_token %}{% if indicator %}<p class="small text-secondary">Kunci tetap: <code>{{ indicator.skill_key }}</code></p>{% endif %}{% for field in form %}<label>{{ field.label }}{{ field }}{% if field.help_text %}<span class="d-block text-secondary small mt-1">{{ field.help_text }}</span>{% endif %}{% if field.errors %}<span class="text-danger small">{{ field.errors }}</span>{% endif %}</label>{% endfor %}<div><button class="btn btn-success">Simpan indikator</button></div></form>
+{% endblock %}

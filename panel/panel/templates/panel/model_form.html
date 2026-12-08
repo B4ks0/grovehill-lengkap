@@ -1,0 +1,508 @@
+{% extends "panel/base.html" %}
+{% block content %}
+{% if is_session %}{{ form.media }}{% endif %}
+<h1 class="h4 mb-3">{{ title }}</h1>
+<div class="card shadow-sm" style="max-width:760px">
+  <div class="card-body">
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+      {% for field in form.visible_fields %}
+      <div class="mb-3">
+        <label class="form-label fw-semibold" for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}
+        {% if field.errors %}<div class="text-danger small">{{ field.errors|striptags }}</div>{% endif %}
+      </div>
+      {% endfor %}
+      {% for field in form.hidden_fields %}{{ field }}{% endfor %}
+      {% if is_session %}
+        {% if form.session_group_name %}<p class="small text-secondary">Sesi dan materi untuk seluruh kelas <strong>{{ form.session_group_name }}</strong>.</p>{% endif %}
+        <div class="mb-3">{% include 'panel/_session_library_picker.html' %}</div>
+        {% if legacy_material and obj %}
+        <div class="alert alert-warning">
+          Pertemuan ini masih punya isi materi lama. Materi itu tetap tampil sebagai fallback sampai dipindahkan ke Pustaka.
+          <button class="btn btn-sm btn-warning ms-2" type="submit" form="promote-legacy-form">Pindahkan ke Pustaka</button>
+        </div>
+        {% endif %}
+      {% endif %}
+      <div class="d-flex gap-2">
+        <button class="btn btn-primary">Save</button>
+        <a href="{% url 'panel:list' slug %}" class="btn btn-outline-secondary">Cancel</a>
+      </div>
+    </form>
+    {% if is_session and legacy_material and obj %}
+    <form id="promote-legacy-form" method="post" action="{% url 'panel:session_promote_legacy' obj.id %}" onsubmit="return confirm('Buat materi Pustaka dari isi lama, tautkan, lalu kosongkan salinan lama?');">{% csrf_token %}</form>
+    {% endif %}
+  </div>
+</div>
+{% if slug == 'students' %}{% include 'panel/_student_free_months.html' %}{% endif %}
+{% for name, vals in suggestions.items %}
+<datalist id="dl_{{ name }}">
+  {% for v in vals %}<option value="{{ v }}"></option>{% endfor %}
+</datalist>
+{% endfor %}
+<script>
+  document.querySelectorAll('form input:not([type=checkbox]):not([type=hidden]), form select, form textarea')
+    .forEach(el => el.classList.add(el.tagName === 'SELECT' ? 'form-select' : 'form-control'));
+
+  // Form murid: Classroom → tampilkan pilihan kelompok kelas; Privat → tampilkan paket.
+  (function () {
+    const prog = document.querySelector('[name=program]');
+    const cg = document.querySelector('[name=class_group_id]'), pk = document.querySelector('[name=kelas]');
+    if (!prog || !cg || !pk) return;
+    const box = el => el.closest('.mb-3');
+    function sync() {
+      const classroom = prog.value === 'classroom';
+      box(cg).style.display = classroom ? '' : 'none';
+      box(pk).style.display = classroom ? 'none' : '';
+    }
+    prog.addEventListener('change', sync); sync();
+  })();
+
+  // ===== Editorial block editor (sistem redaksi: judul, sub, paragraf, quote, list, pertanyaan) =====
+  const BLOCK_TYPES = {
+    heading:    { label: '𝗛 Heading',     hint: 'Section title' },
+    subheading: { label: 'h Subheading',  hint: 'Sub-section title' },
+    paragraph:  { label: '¶ Paragraph',   hint: 'Body text' },
+    quote:      { label: ' Quote',       hint: 'Quoted text', hasSource: true },
+    list:       { label: '• List',        hint: 'One item per line' },
+    question:   { label: '? Question',    hint: 'Discussion / review question' },
+  };
+
+  const WRITE_URL = "{{ write_url|default:'' }}";
+  document.querySelectorAll('textarea.article-editor').forEach(ta => {
+    // Konten artikel selalu diedit di halaman redaksi khusus — form ini hanya data
+    const card = document.createElement('div');
+    card.className = 'border rounded p-3 bg-body-tertiary d-flex align-items-center gap-3 flex-wrap';
+    if (WRITE_URL) {
+      let n = 0;
+      try { const b = JSON.parse(ta.value); if (Array.isArray(b)) n = b.length; } catch (e) {}
+      card.innerHTML = `<span class="text-secondary small">Article content (${n} block${n === 1 ? '' : 's'}) is edited in its own editorial page.</span>`;
+      const link = document.createElement('a');
+      link.href = WRITE_URL;
+      link.className = 'btn btn-sm btn-primary';
+      PanelIcons.label(link, 'edit', 'Open Article Editor');
+      card.appendChild(link);
+    } else {
+      card.innerHTML = '<span class="text-secondary small"> After saving, you will be taken straight to the Article Editor to write the content.</span>';
+    }
+    ta.parentNode.insertBefore(card, ta);
+    return;
+    const wrap = document.createElement('div');
+    wrap.className = 'border rounded p-2 bg-body';
+    ta.parentNode.insertBefore(wrap, ta);
+
+    let blocks = [];
+    try {
+      const parsed = JSON.parse(ta.value);
+      if (Array.isArray(parsed) && parsed.every(b => b && b.type)) blocks = parsed;
+      else if (ta.value.trim()) blocks = [{ type: 'paragraph', text: ta.value.trim() }];
+    } catch (e) {
+      if (ta.value.trim()) blocks = [{ type: 'paragraph', text: ta.value.trim() }];
+    }
+
+    const save = () => { ta.value = blocks.length ? JSON.stringify(blocks, null, 1) : ''; };
+
+    const render = () => {
+      wrap.innerHTML = '';
+      blocks.forEach((b, i) => {
+        const card = document.createElement('div');
+        card.className = 'border rounded p-2 mb-2 bg-body-tertiary';
+        const head = document.createElement('div');
+        head.className = 'd-flex align-items-center gap-1 mb-1';
+        head.innerHTML = `<span class="badge text-bg-secondary">${BLOCK_TYPES[b.type].label}</span>`;
+        const mk = (txt, cls, fn) => {
+          const btn = document.createElement('button');
+          btn.type = 'button'; btn.className = 'btn btn-sm py-0 px-1 ' + cls; if (txt === 'Remove') { PanelIcons.label(btn, 'delete', ''); btn.setAttribute('aria-label', 'Remove block'); btn.title='Remove block'; } else { btn.textContent = txt; }
+          btn.onclick = fn; return btn;
+        };
+        const tools = document.createElement('span');
+        tools.className = 'ms-auto d-flex gap-1';
+        tools.appendChild(mk('↑', 'btn-outline-secondary', () => { if (i > 0) { [blocks[i-1], blocks[i]] = [blocks[i], blocks[i-1]]; save(); render(); } }));
+        tools.appendChild(mk('↓', 'btn-outline-secondary', () => { if (i < blocks.length-1) { [blocks[i+1], blocks[i]] = [blocks[i], blocks[i+1]]; save(); render(); } }));
+        tools.appendChild(mk('Remove', 'btn-outline-danger', () => { blocks.splice(i, 1); save(); render(); }));
+        head.appendChild(tools);
+        card.appendChild(head);
+
+        const inp = document.createElement('textarea');
+        inp.className = 'form-control form-control-sm';
+        inp.rows = (b.type === 'paragraph' || b.type === 'list') ? 3 : 1;
+        inp.placeholder = BLOCK_TYPES[b.type].hint;
+        inp.value = b.type === 'list' ? (b.items || []).join('\n') : (b.text || '');
+        inp.oninput = () => {
+          if (b.type === 'list') b.items = inp.value.split('\n').filter(x => x.trim());
+          else b.text = inp.value;
+          save();
+        };
+        card.appendChild(inp);
+
+        if (BLOCK_TYPES[b.type].hasSource) {
+          const src = document.createElement('input');
+          src.className = 'form-control form-control-sm mt-1';
+          src.placeholder = 'Source / reference (optional)';
+          src.value = b.source || '';
+          src.oninput = () => { b.source = src.value; save(); };
+          card.appendChild(src);
+        }
+        wrap.appendChild(card);
+      });
+
+      const addBar = document.createElement('div');
+      addBar.className = 'd-flex flex-wrap gap-1 pt-1';
+      Object.entries(BLOCK_TYPES).forEach(([t, cfg]) => {
+        const btn = document.createElement('button');
+        btn.type = 'button'; btn.className = 'btn btn-sm btn-outline-primary';
+        btn.textContent = '+ ' + cfg.label;
+        btn.onclick = () => { blocks.push(t === 'list' ? { type: t, items: [] } : { type: t, text: '' }); save(); render();
+                              wrap.querySelectorAll('textarea')[blocks.length-1]?.focus(); };
+        addBar.appendChild(btn);
+      });
+      wrap.appendChild(addBar);
+    };
+    render(); save();
+  });
+  document.querySelectorAll('datalist').forEach(dl => {
+    const input = document.getElementById('id_' + dl.id.slice(3));
+    if (input && input.tagName === 'INPUT') input.setAttribute('list', dl.id);
+  });
+
+  // Editor "brief" tugas: template & mode mengikuti dropdown jenis
+  document.querySelectorAll('textarea[data-switch]').forEach(ta => {
+    const sel = document.getElementById('id_' + ta.dataset.switch);
+    if (!sel) return;
+    const map = JSON.parse(ta.dataset.templates || '{}');
+    const hints = JSON.parse(ta.dataset.plainHints || '{}');
+    const apply = () => {
+      const kind = sel.value;
+      if (map[kind]) {
+        ta.dataset.template = map[kind];
+        delete ta.dataset.plainMode;
+        ta.placeholder = 'JSON — click "Insert example" for the ' + kind + ' format';
+      } else {
+        ta.dataset.template = '';
+        ta.dataset.plainMode = '1';
+        ta.placeholder = hints[kind] || 'Plain text instructions.';
+      }
+      ta.dispatchEvent(new Event('input'));
+    };
+    sel.addEventListener('change', apply);
+    apply();
+
+    // Estimasi menit menyesuaikan jenis tugas (hanya selama belum diubah manual)
+    const est = document.getElementById('id_estimated_minutes');
+    if (est) {
+      const MIN = { quiz: 20, flashcard: 20, essay: 60, audio: 5, editorial: 30 };
+      let touched = false;
+      est.addEventListener('input', () => touched = true);
+      sel.addEventListener('change', () => {
+        if (!touched && MIN[sel.value]) est.value = MIN[sel.value];
+      });
+    }
+  });
+
+  // Editor JSON: tombol contoh + rapikan + indikator valid
+  document.querySelectorAll('textarea.json-editor').forEach(ta => {
+    const bar = document.createElement('div');
+    bar.className = 'd-flex gap-2 align-items-center mb-1 flex-wrap';
+    const status = document.createElement('span');
+    status.className = 'small ms-auto';
+
+    if (ta.dataset.template !== undefined || ta.dataset.switch) {
+      const btnFill = document.createElement('button');
+      btnFill.type = 'button';
+      btnFill.className = 'btn btn-sm btn-outline-primary';
+      PanelIcons.label(btnFill, 'file', 'Insert example');
+      btnFill.onclick = () => {
+        if (!ta.dataset.template) return alert('This type uses plain text — no JSON example needed.');
+        if (!ta.value.trim() || confirm('Overwrite current content with the example?')) {
+          ta.value = ta.dataset.template; ta.dispatchEvent(new Event('input'));
+        }
+      };
+      bar.appendChild(btnFill);
+
+      const btnCopy = document.createElement('button');
+      btnCopy.type = 'button';
+      btnCopy.className = 'btn btn-sm btn-outline-secondary';
+      btnCopy.textContent = 'Copy example';
+      btnCopy.onclick = () => navigator.clipboard.writeText(ta.dataset.template || '')
+        .then(() => { PanelIcons.label(btnCopy, 'check', 'Copied'); setTimeout(() => btnCopy.textContent = 'Copy example', 1500); });
+      bar.appendChild(btnCopy);
+      ta._jsonBtns = [btnFill, btnCopy];
+    }
+
+    const btnTidy = document.createElement('button');
+    btnTidy.type = 'button';
+    btnTidy.className = 'btn btn-sm btn-outline-secondary';
+    PanelIcons.label(btnTidy, 'settings', 'Prettify');
+    btnTidy.onclick = () => {
+      try { ta.value = JSON.stringify(JSON.parse(ta.value), null, 2); ta.dispatchEvent(new Event('input')); }
+      catch (e) { alert('JSON is not valid yet: ' + e.message); }
+    };
+    bar.appendChild(btnTidy);
+    bar.appendChild(status);
+
+    const check = () => {
+      if (ta._jsonBtns) ta._jsonBtns.forEach(b => b.classList.toggle('d-none', !!ta.dataset.plainMode));
+      if (ta.dataset.plainMode) { status.textContent = 'free text (not JSON)'; status.className = 'small ms-auto text-info'; if (btnTidy) btnTidy.classList.add('d-none'); return; }
+      if (btnTidy) btnTidy.classList.remove('d-none');
+      if (!ta.value.trim()) { status.textContent = 'empty'; status.className = 'small ms-auto text-secondary'; return; }
+      try { JSON.parse(ta.value); PanelIcons.label(status, 'check', 'valid JSON'); status.className = 'small ms-auto text-success'; }
+      catch (e) { PanelIcons.label(status, 'close', 'invalid JSON'); status.className = 'small ms-auto text-danger'; }
+    };
+    ta.addEventListener('input', check); check();
+    ta.parentNode.insertBefore(bar, ta);
+  });
+
+  // ===== Widget "Selesai" satu klik di FORM (hanya publikasi: punya status + mode) =====
+  (function () {
+    const sStatus = document.getElementById('id_status');
+    const sMode = document.getElementById('id_mode');
+    if (!sStatus || !sMode) return;
+    const rowStatus = sStatus.closest('.mb-3');
+    const rowMode = sMode.closest('.mb-3');
+    if (!rowStatus || !rowMode) return;
+
+    const box = document.createElement('div');
+    box.className = 'mb-3';
+    box.innerHTML = '<label class="form-label fw-semibold">Status pertemuan</label><div class="gh-formdone"></div>';
+    rowStatus.parentNode.insertBefore(box, rowStatus);
+    rowStatus.classList.add('d-none');
+    rowMode.classList.add('d-none');
+    const host = box.querySelector('.gh-formdone');
+
+    function setVals(status, mode) { sStatus.value = status; sMode.value = mode; render(); }
+
+    function render() {
+      const done = sStatus.value === 'completed';
+      const mode = sMode.value;
+      host.innerHTML = '';
+      if (done) {
+        const lbl = mode === 'online' ? ' Online' : (mode === 'kunjungan' ? ' Kunjungan' : '');
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'btn btn-success d-flex align-items-center justify-content-between';
+        b.style.minWidth = '240px';
+        b.innerHTML = '<span>' + PanelIcons.html('check') + ' Selesai</span>' + (lbl ? `<span class="badge text-bg-light text-dark ms-2">${lbl}</span>` : '');
+        b.title = 'Klik untuk hapus centang';
+        b.onclick = () => setVals('', '');
+        host.appendChild(b);
+        const hint = document.createElement('div');
+        hint.className = 'form-text';
+        hint.textContent = 'Klik tombol untuk hapus centang (kembali belum mulai).';
+        host.appendChild(hint);
+      } else {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'btn btn-outline-secondary';
+        b.style.minWidth = '240px';
+        PanelIcons.label(b, 'square', 'Tandai selesai');
+        b.onclick = choose;
+        host.appendChild(b);
+      }
+    }
+
+    function choose() {
+      host.innerHTML = '';
+      const w = document.createElement('div');
+      w.className = 'd-flex gap-2 align-items-center flex-wrap';
+      w.innerHTML = '<span class="text-secondary">Via:</span>';
+      [['kunjungan', ' Kunjungan'], ['online', ' Online']].forEach(([m, t]) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'btn btn-outline-success';
+        PanelIcons.label(b, m === 'online' ? 'laptop' : 'home', t.trim());
+        b.onclick = () => setVals('completed', m);
+        w.appendChild(b);
+      });
+      const x = document.createElement('button');
+      x.type = 'button';
+      x.className = 'btn btn-link text-secondary';
+      x.textContent = 'Batal';
+      x.onclick = render;
+      w.appendChild(x);
+      host.appendChild(w);
+    }
+
+    render();
+  })();
+
+  // ===== Paket Tugas builder (jenis 'paket': brief = array halaman quiz/flashcard/essay) =====
+  (function () {
+    const sel = document.getElementById('id_assignment_type');
+    const ta = document.getElementById('id_brief');
+    if (!sel || !ta) return;
+
+    const PAGE = {
+      quiz:      { label: ' Quiz', badge: 'primary' },
+      flashcard: { label: ' Flashcard', badge: 'info' },
+      essay:     { label: ' Essay', badge: 'warning' },
+    };
+    const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F'];
+
+    const row = ta.closest('.mb-3') || ta.parentNode;
+    // bar editor JSON lama (dari json-editor handler) — disembunyikan saat mode paket
+    const jsonBar = (ta.previousElementSibling && ta.previousElementSibling.querySelector
+                     && ta.previousElementSibling.querySelector('button')) ? ta.previousElementSibling : null;
+
+    const box = document.createElement('div');
+    box.className = 'gh-paket';
+    row.appendChild(box);
+
+    let manual = false;
+    let pages = [];
+
+    const esc = s => (s == null ? '' : String(s));
+    function readPages() {
+      try { const p = JSON.parse(ta.value); if (Array.isArray(p)) return p; } catch (e) {}
+      return [];
+    }
+    function save() { ta.value = pages.length ? JSON.stringify(pages, null, 1) : ''; ta.dispatchEvent(new Event('input')); }
+    function isPaket() { return sel.value === 'paket'; }
+
+    function mkField(labelText, el) {
+      const wrap = document.createElement('div');
+      wrap.className = 'mb-1';
+      const lb = document.createElement('label');
+      lb.className = 'form-label small text-secondary mb-0';
+      lb.textContent = labelText;
+      wrap.appendChild(lb); wrap.appendChild(el);
+      return wrap;
+    }
+    function input(val, ph) {
+      const i = document.createElement('input');
+      i.type = 'text'; i.className = 'form-control form-control-sm';
+      i.value = esc(val); i.placeholder = ph || ''; return i;
+    }
+    function textarea(val, ph, rows) {
+      const t = document.createElement('textarea');
+      t.className = 'form-control form-control-sm'; t.rows = rows || 2;
+      t.value = esc(val); t.placeholder = ph || ''; return t;
+    }
+
+    function pageCard(p, idx) {
+      const card = document.createElement('div');
+      card.className = 'border rounded p-2 mb-2 bg-body-tertiary';
+      const head = document.createElement('div');
+      head.className = 'd-flex align-items-center gap-1 mb-1';
+      head.innerHTML = `<span class="badge text-bg-${PAGE[p.type].badge}">Hal ${idx + 1} · ${PAGE[p.type].label}</span>`;
+      const tools = document.createElement('span');
+      tools.className = 'ms-auto d-flex gap-1';
+      const mk = (t, c, fn) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn-sm py-0 px-1 ' + c; if (t === 'Remove') { PanelIcons.label(b, 'delete', ''); b.setAttribute('aria-label', 'Remove block'); b.title='Remove block'; } else { b.textContent = t; } b.onclick = fn; return b; };
+      tools.appendChild(mk('↑', 'btn-outline-secondary', () => { if (idx > 0) { [pages[idx - 1], pages[idx]] = [pages[idx], pages[idx - 1]]; save(); renderBuilder(); } }));
+      tools.appendChild(mk('↓', 'btn-outline-secondary', () => { if (idx < pages.length - 1) { [pages[idx + 1], pages[idx]] = [pages[idx], pages[idx + 1]]; save(); renderBuilder(); } }));
+      tools.appendChild(mk('Remove', 'btn-outline-danger', () => { pages.splice(idx, 1); save(); renderBuilder(); }));
+      head.appendChild(tools);
+      card.appendChild(head);
+
+      if (p.type === 'quiz') {
+        const soal = textarea(p.soal, 'Tulis soal (bahasa Inggris)…', 2);
+        soal.oninput = () => { p.soal = soal.value; save(); };
+        card.appendChild(mkField('Soal', soal));
+        p.pilihan = Array.isArray(p.pilihan) ? p.pilihan : ['', '', '', ''];
+        while (p.pilihan.length < 4) p.pilihan.push('');
+        const opts = document.createElement('div');
+        p.pilihan.slice(0, 4).forEach((opt, oi) => {
+          const grp = document.createElement('div');
+          grp.className = 'input-group input-group-sm mb-1';
+          grp.innerHTML = `<span class="input-group-text">${LETTERS[oi]}</span>`;
+          const inp = input(opt, 'pilihan ' + LETTERS[oi]);
+          inp.oninput = () => { p.pilihan[oi] = inp.value; save(); };
+          grp.appendChild(inp); opts.appendChild(grp);
+        });
+        card.appendChild(mkField('Pilihan jawaban', opts));
+        const row2 = document.createElement('div');
+        row2.className = 'd-flex gap-2';
+        const ans = document.createElement('select');
+        ans.className = 'form-select form-select-sm';
+        LETTERS.slice(0, 4).forEach(L => { const o = document.createElement('option'); o.value = L; o.textContent = 'Kunci: ' + L; ans.appendChild(o); });
+        ans.value = (p.jawaban || 'A');
+        ans.onchange = () => { p.jawaban = ans.value; save(); };
+        const poin = document.createElement('input');
+        poin.type = 'number'; poin.min = 0; poin.className = 'form-control form-control-sm';
+        poin.style.maxWidth = '110px'; poin.value = (p.poin != null ? p.poin : 20); poin.placeholder = 'poin';
+        poin.oninput = () => { p.poin = parseInt(poin.value) || 0; save(); };
+        row2.appendChild(ans); row2.appendChild(poin);
+        card.appendChild(mkField('Kunci & poin', row2));
+      } else if (p.type === 'flashcard') {
+        const indo = input(p.indo, 'kata Indonesia'); indo.oninput = () => { p.indo = indo.value; save(); };
+        const eng = input(p.english, 'English word'); eng.oninput = () => { p.english = eng.value; save(); };
+        const poin = document.createElement('input');
+        poin.type = 'number'; poin.min = 0; poin.className = 'form-control form-control-sm';
+        poin.value = (p.poin != null ? p.poin : 10); poin.placeholder = 'poin';
+        poin.oninput = () => { p.poin = parseInt(poin.value) || 0; save(); };
+        card.appendChild(mkField('Indonesia', indo));
+        card.appendChild(mkField('English', eng));
+        card.appendChild(mkField('Poin', poin));
+      } else if (p.type === 'essay') {
+        const per = textarea(p.perintah, 'Perintah menulis, mis. Write 3 sentences about your morning.', 3);
+        per.oninput = () => { p.perintah = per.value; save(); };
+        card.appendChild(mkField('Perintah', per));
+      }
+      return card;
+    }
+
+    function header() {
+      const h = document.createElement('div');
+      h.className = 'd-flex align-items-center gap-2 mb-2';
+      const pts = pages.reduce((s, p) => s + (parseInt(p.poin) || 0), 0);
+      h.innerHTML = `<span class="fw-semibold">Paket Tugas</span>
+        <span class="badge text-bg-secondary">${pages.length} halaman</span>
+        <span class="badge text-bg-success">${pts} poin</span>`;
+      const tgl = document.createElement('div');
+      tgl.className = 'form-check form-switch ms-auto';
+      tgl.innerHTML = `<input class="form-check-input" type="checkbox" id="gh-paket-manual" ${manual ? 'checked' : ''}>
+        <label class="form-check-label small" for="gh-paket-manual">Mode JSON manual</label>`;
+      tgl.querySelector('input').onchange = (e) => { manual = e.target.checked; apply(); };
+      h.appendChild(tgl);
+      return h;
+    }
+
+    function renderBuilder() {
+      box.innerHTML = '';
+      box.className = 'gh-paket border rounded p-2 bg-body';
+      box.appendChild(header());
+      pages.forEach((p, i) => box.appendChild(pageCard(p, i)));
+      const add = document.createElement('div');
+      add.className = 'd-flex flex-wrap gap-1 pt-1';
+      Object.entries(PAGE).forEach(([t, cfg]) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'btn btn-sm btn-outline-primary';
+        b.textContent = '+ ' + cfg.label;
+        b.onclick = () => {
+          const blank = t === 'quiz' ? { type: 'quiz', soal: '', pilihan: ['', '', '', ''], jawaban: 'A', poin: 20 }
+            : t === 'flashcard' ? { type: 'flashcard', indo: '', english: '', poin: 10 }
+            : { type: 'essay', perintah: '' };
+          pages.push(blank); save(); renderBuilder();
+        };
+        add.appendChild(b);
+      });
+      box.appendChild(add);
+    }
+
+    function apply() {
+      if (isPaket()) {
+        if (jsonBar) jsonBar.classList.add('d-none');
+        box.classList.remove('d-none');
+        if (manual) {
+          ta.classList.remove('d-none');
+          box.innerHTML = '';
+          box.className = 'gh-paket mb-2';
+          box.appendChild(header());
+        } else {
+          ta.classList.add('d-none');
+          pages = readPages();
+          renderBuilder();
+        }
+      } else {
+        if (jsonBar) jsonBar.classList.remove('d-none');
+        ta.classList.remove('d-none');
+        box.classList.add('d-none');
+      }
+    }
+
+    sel.addEventListener('change', apply);
+    apply();
+  })();
+</script>
+{% endblock %}

@@ -1,0 +1,117 @@
+{% extends "panel/base.html" %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-1">
+  <h1 class="h4 mb-0"><span class="panel-icon icon-live" aria-hidden="true"></span> Live Assignment</h1>
+  {% if terbuka %}<span class="badge text-bg-danger fs-6">{{ terbuka }} sesi sedang terbuka</span>
+  {% else %}<span class="badge text-bg-light text-secondary fs-6">tidak ada sesi terbuka</span>{% endif %}
+</div>
+<p class="text-secondary small mb-4">
+  Tugas Live <strong>tidak tayang</strong> sampai dibuka di sini, dan langsung hilang dari LMS begitu ditutup.
+  Sasarannya mengikuti tugasnya sendiri: tugas privat ke <strong>satu murid</strong>, tugas kelompok ke <strong>seluruh anggota kelasnya</strong> — kelas tidak bisa dipilih per anak.
+  Saat ditutup, semua jawaban dikunci jadi histori yang <strong>hanya terbaca di panel ini</strong>.
+</p>
+
+{% if live %}
+<div class="card shadow-sm mb-4">
+  <div class="card-header bg-white"><strong>Tugas Live</strong></div>
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light">
+        <tr><th>Judul</th><th>Sasaran</th><th class="text-center">Keadaan</th><th class="text-center">Jawaban</th><th class="text-end">Aksi</th></tr>
+      </thead>
+      <tbody>
+        {% for b in live %}
+        <tr {% if b.terbuka %}class="table-danger"{% endif %}>
+          <td>
+            <strong>{{ b.obj.title }}</strong>
+            <div class="text-secondary small">{{ b.obj.assignment_type }} · {{ b.obj.points }} poin</div>
+          </td>
+          <td>
+            {% if b.kelompok %}<span class="badge text-bg-primary"><span class="panel-icon icon-users" aria-hidden="true"></span></span>{% else %}<span class="badge text-bg-secondary"><span class="panel-icon icon-user" aria-hidden="true"></span></span>{% endif %}
+            {{ b.sasaran }}
+          </td>
+          <td class="text-center">
+            {% if b.terbuka %}
+              <span class="badge text-bg-danger"><span class="panel-icon icon-live" aria-hidden="true"></span> TERBUKA</span>
+              <div class="text-secondary small">sejak {{ b.obj.live_opened_at|date:"d M H:i" }}</div>
+            {% else %}
+              <span class="badge text-bg-secondary"><span class="panel-icon icon-stop" aria-hidden="true"></span> tertutup</span>
+              {% if b.obj.live_closed_at %}<div class="text-secondary small">{{ b.obj.live_closed_at|date:"d M H:i" }}</div>{% endif %}
+            {% endif %}
+          </td>
+          <td class="text-center">{{ b.jawaban }}</td>
+          <td class="text-end">
+            <span class="d-inline-flex gap-1">
+              {% if b.terbuka %}
+                <a href="{% url 'panel:live_monitor' b.obj.id %}" class="btn btn-sm btn-outline-danger"><span class="panel-icon icon-eye" aria-hidden="true"></span> Pantau</a>
+                <form method="post" action="{% url 'panel:live_close' b.obj.id %}"
+                      onsubmit="return confirm('Tutup sesi ini? Tugasnya hilang dari LMS murid dan semua jawaban dikunci — murid tidak bisa membukanya lagi.');">
+                  {% csrf_token %}
+                  <button class="btn btn-sm btn-dark"><span class="panel-icon icon-stop" aria-hidden="true"></span> Tutup sesi</button>
+                </form>
+              {% else %}
+                <form method="post" action="{% url 'panel:live_open' b.obj.id %}">
+                  {% csrf_token %}
+                  <button class="btn btn-sm btn-danger"><span class="panel-icon icon-live" aria-hidden="true"></span> Buka sesi</button>
+                </form>
+                <a href="{% url 'panel:live_monitor' b.obj.id %}" class="btn btn-sm btn-outline-secondary"><span class="panel-icon icon-file" aria-hidden="true"></span> Histori</a>
+                <form method="post" action="{% url 'panel:live_mark' b.obj.id %}"
+                      onsubmit="return confirm('Kembalikan jadi tugas biasa?');">
+                  {% csrf_token %}
+                  <button class="btn btn-sm btn-outline-secondary"><span class="panel-icon icon-refresh" aria-hidden="true"></span> Jadi biasa</button>
+                </form>
+              {% endif %}
+            </span>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% else %}
+<div class="alert alert-success border">
+  <strong><span class="panel-icon icon-check" aria-hidden="true"></span> Belum ada tugas Live.</strong>
+  Seluruh tugas masih <strong>tugas biasa</strong> dan tayang seperti biasa — tidak ada yang berubah.
+  Tugas baru menjadi Live hanya kalau Anda menekan tombolnya sendiri, satu per satu.
+</div>
+{% endif %}
+
+<details class="card shadow-sm">
+  <summary class="card-header bg-white" style="cursor:pointer;list-style:revert;">
+    <strong>Pilih tugas yang mau dijadikan Live</strong>
+    <span class="text-secondary small">— {{ lain.paginator.count }} tugas biasa, klik untuk membuka</span>
+  </summary>
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-light">
+        <tr><th>Judul</th><th>Sasaran</th><th class="text-center">Status</th><th class="text-end">Aksi</th></tr>
+      </thead>
+      <tbody>
+        {% for b in lain %}
+        <tr>
+          <td>
+            {{ b.obj.title }}
+            <div class="text-secondary small">{{ b.obj.assignment_type }}</div>
+          </td>
+          <td>
+            {% if b.kelompok %}<span class="badge text-bg-primary"><span class="panel-icon icon-users" aria-hidden="true"></span></span>{% else %}<span class="badge text-bg-secondary"><span class="panel-icon icon-user" aria-hidden="true"></span></span>{% endif %}
+            {{ b.sasaran }}
+          </td>
+          <td class="text-center"><span class="badge text-bg-light">{{ b.obj.status }}</span></td>
+          <td class="text-end">
+            <form method="post" action="{% url 'panel:live_mark' b.obj.id %}">
+              {% csrf_token %}
+              <button class="btn btn-sm btn-outline-secondary">Jadikan Live</button>
+            </form>
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4" class="text-secondary text-center py-4">Belum ada tugas.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</details>
+{% include 'panel/_pagination.html' %}
+{% endblock %}

@@ -1,0 +1,39 @@
+{% load static %}
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login · Grovehill Panel</title>
+<link href="{% static 'panel/vendor/bootstrap-5.3.3.min.css' %}" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'panel/icons-v1.css' %}">
+<script src="{% static 'panel/icons-v1.js' %}"></script>
+{% include 'panel/_pwa_head.html' %}
+</head>
+<body class="bg-dark d-flex align-items-center justify-content-center" style="min-height:100vh">
+<div class="card shadow" style="width:min(92vw,380px)">
+  <div class="card-body p-4">
+    <h1 class="h4 mb-1"><span class="panel-icon icon-brand" aria-hidden="true"></span> Grovehill Panel</h1>
+    <p class="text-secondary small mb-3">Sign in to manage the LMS database</p>
+    {% if form.errors %}<div class="alert alert-danger py-2 small">Invalid username or password.</div>{% endif %}
+    <div id="login-connection-error" class="alert alert-warning py-2 small" role="alert" hidden>Koneksi belum siap. Coba tekan Login lagi.</div>
+    <form method="post" data-panel-login data-token-url="{% url 'panel_login_token' %}">
+      {% csrf_token %}
+      <div class="mb-3">
+        <label class="form-label">Username</label>
+        <input type="text" name="username" class="form-control" autofocus required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Password</label>
+        <input type="password" name="password" class="form-control" required>
+      </div>
+      <input type="hidden" name="next" value="{{ next|default:'/' }}">
+      <button type="submit" class="btn btn-primary w-100">Login</button>
+    </form>
+    <div class="text-center mt-2"><button type="button" class="panel-install-link" data-panel-install aria-haspopup="dialog" aria-controls="panel-install-dialog"><span class="panel-icon icon-phone" aria-hidden="true"></span>Pasang aplikasi</button></div>
+  </div>
+</div>
+{% include 'panel/_pwa_install.html' %}
+<script src="{% static 'panel/login-v2.js' %}" defer></script>
+</body>
+</html>

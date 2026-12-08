@@ -1,0 +1,168 @@
+{% extends "panel/base.html" %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-1">
+  <h1 class="h4 mb-0"><span class="panel-icon icon-folder" aria-hidden="true"></span> Susunan Pustaka</h1>
+  <a href="{% url 'panel:library_board' %}" class="btn btn-sm btn-outline-secondary">← Kembali ke konten</a>
+</div>
+<p class="text-secondary small mb-4">
+  Urutan di halaman ini <strong>persis</strong> urutan yang dilihat murid: rak dari angka terkecil ke terbesar,
+  lalu topik di dalamnya. Topik boleh dibuat lebih dulu meski isinya belum ada — di LMS topik itu tampil
+  bertanda <em>Segera hadir</em>. Rak menampilkan submenu kalau isinya sudah terbagi ke <strong>2 topik atau lebih</strong>.
+</p>
+
+{% if rak %}
+<form method="post" action="{% url 'panel:library_topic_reorder' %}">
+  {% csrf_token %}
+  <div class="d-flex justify-content-end mb-2">
+    <button class="btn btn-sm btn-success"><span class="panel-icon icon-save" aria-hidden="true"></span> Simpan semua urutan</button>
+  </div>
+
+  {% for r in rak %}
+  <div class="card shadow-sm mb-3">
+    <div class="card-header bg-white d-flex flex-wrap align-items-center gap-2">
+      <span class="fw-bold">{{ r.nama }}</span>
+      <span class="text-secondary small">{{ r.topik|length }} topik</span>
+      <span class="ms-auto d-inline-flex align-items-center gap-1">
+        <label class="text-secondary small mb-0" for="rak_{{ r.nama }}">urutan rak</label>
+        <input type="number" id="rak_{{ r.nama }}" name="rak_{{ r.nama }}" value="{{ r.urut }}"
+               class="form-control form-control-sm" style="width:5.5rem">
+      </span>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-sm table-hover align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th style="width:7rem">Urutan</th><th>Topik</th>
+            <th class="text-center" style="width:9rem">Isi</th><th class="text-end" style="width:12rem">Aksi</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for t in r.topik %}
+          <tr>
+            <td><input type="number" name="topik_{{ t.obj.id }}" value="{{ t.obj.sort_order }}"
+                       class="form-control form-control-sm" style="width:5.5rem"></td>
+            <td>
+              <span class="fs-5 me-1">{% include 'panel/_nav_icon.html' with icon='folder' %}</span>
+              <strong>{{ t.obj.name }}</strong>
+            </td>
+            <td class="text-center">
+              {% if t.isi %}
+                <span class="badge text-bg-success">{{ t.tayang }} tayang</span>
+                {% if t.draft %}<span class="badge text-bg-secondary">{{ t.draft }} draft</span>{% endif %}
+              {% else %}
+                <span class="badge text-bg-light text-secondary">masih kosong</span>
+              {% endif %}
+            </td>
+            <td class="text-end">
+              <span class="d-inline-flex gap-1">
+                <button type="button" class="btn btn-sm btn-outline-primary py-0"
+                        data-ubah data-pk="{{ t.obj.id }}" data-cat="{{ t.obj.category }}"
+                        data-nama="{{ t.obj.name }}" data-urut="{{ t.obj.sort_order }}"
+                        data-emoji="{{ t.obj.cover_emoji }}">ubah</button>
+              </span>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  {% endfor %}
+
+  <div class="d-flex justify-content-end mb-4">
+    <button class="btn btn-sm btn-success"><span class="panel-icon icon-save" aria-hidden="true"></span> Simpan semua urutan</button>
+  </div>
+</form>
+{% else %}
+<div class="card shadow-sm mb-4"><div class="card-body text-center text-secondary">
+  Belum ada topik. Tambahkan yang pertama di bawah.
+</div></div>
+{% endif %}
+
+{% if liar %}
+<div class="alert alert-warning">
+  <strong>Topik yang belum tertata.</strong> Konten di bawah memakai nama topik yang belum terdaftar,
+  jadi di LMS tampil di urutan belakang rak. Tambahkan namanya persis seperti tertulis supaya bisa diurutkan:
+  <ul class="mb-0 mt-1">
+    {% for c, s in liar %}<li><code>{{ c }}</code> &rsaquo; <code>{{ s }}</code></li>{% endfor %}
+  </ul>
+</div>
+{% endif %}
+
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h2 class="h6 mb-3" id="form-judul"><span class="panel-icon icon-plus" aria-hidden="true"></span> Tambah topik</h2>
+    <form method="post" action="{% url 'panel:library_topic_save' %}" class="row g-2 align-items-end" id="form-topik">
+      {% csrf_token %}
+      <input type="hidden" name="pk" id="f-pk" value="">
+      <div class="col-12 col-md-3">
+        <label class="form-label small fw-semibold mb-1">Rak *</label>
+        <input name="category" id="f-cat" class="form-control form-control-sm" list="topik-cats" required>
+        <datalist id="topik-cats">{% for c in categories %}<option value="{{ c }}">{% endfor %}</datalist>
+      </div>
+      <div class="col-12 col-md-4">
+        <label class="form-label small fw-semibold mb-1">Nama topik *</label>
+        <input name="name" id="f-nama" class="form-control form-control-sm" list="topik-subs" maxlength="80" required
+               placeholder="mis. Tenses">
+        <datalist id="topik-subs"></datalist>
+      </div>
+      <div class="col-6 col-md-2">
+        <label class="form-label small fw-semibold mb-1">Urutan</label>
+        <input type="number" name="sort_order" id="f-urut" class="form-control form-control-sm" placeholder="otomatis">
+      </div>
+      <div class="col-6 col-md-1">
+        <label class="form-label small fw-semibold mb-1">Ikon</label><div class="form-control form-control-sm bg-body-tertiary">{% include 'panel/_nav_icon.html' with icon='folder' %}</div><input type="hidden" name="cover_emoji" id="f-emoji">
+      </div>
+      <div class="col-12 col-md-2 d-flex gap-1">
+        <button class="btn btn-sm btn-success flex-grow-1" id="f-simpan">Tambah</button>
+        <button type="button" class="btn btn-sm btn-outline-secondary d-none" id="f-batal">batal</button>
+      </div>
+    </form>
+    <form method="post" id="form-hapus" class="d-none">{% csrf_token %}</form>
+  </div>
+</div>
+
+{{ subcategories|json_script:"topik-submap" }}
+<script>
+  (function () {
+      var peta = JSON.parse(document.getElementById('topik-submap').textContent),
+          cat = document.getElementById('f-cat'), subs = document.getElementById('topik-subs'),
+          judul = document.getElementById('form-judul'), simpan = document.getElementById('f-simpan'),
+          batal = document.getElementById('f-batal'), form = document.getElementById('form-topik');
+
+      function isiSaran() {
+          subs.innerHTML = '';
+          (peta[cat.value.trim()] || []).forEach(function (t) {
+              var o = document.createElement('option'); o.value = t; subs.appendChild(o);
+          });
+      }
+      cat.addEventListener('input', isiSaran);
+      isiSaran();
+
+      // tombol "ubah" mengisi form yang sama, jadi tak perlu halaman terpisah
+      document.querySelectorAll('[data-ubah]').forEach(function (b) {
+          b.addEventListener('click', function () {
+              document.getElementById('f-pk').value = b.dataset.pk;
+              cat.value = b.dataset.cat;
+              document.getElementById('f-nama').value = b.dataset.nama;
+              document.getElementById('f-urut').value = b.dataset.urut;
+              document.getElementById('f-emoji').value = b.dataset.emoji;
+              isiSaran();
+              PanelIcons.label(judul, 'edit', 'Ubah topik');
+              simpan.textContent = 'Simpan';
+              batal.classList.remove('d-none');
+              form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          });
+      });
+      batal.addEventListener('click', function () {
+          form.reset();
+          document.getElementById('f-pk').value = '';
+          PanelIcons.label(judul, 'plus', 'Tambah topik');
+          simpan.textContent = 'Tambah';
+          batal.classList.add('d-none');
+          isiSaran();
+      });
+  })();
+</script>
+{% include 'panel/_pagination.html' %}
+{% endblock %}

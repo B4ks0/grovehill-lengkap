@@ -1,0 +1,9 @@
+{% extends 'panel/base.html' %}
+{% block content %}
+<h1 class="h4 mb-3">Hapus pendaftaran</h1>
+<div class="card shadow-sm" style="max-width:640px"><div class="card-body">
+<p>Hapus data pendaftaran <strong>{{ obj.student_name }}</strong> ({{ obj.email }})?</p>
+<p class="text-secondary small">Data pendaftaran akan dihapus permanen. Akun siswa, sesi belajar, dan pembayaran yang sudah dibuat tetap tersimpan.</p>
+<form method="post">{% csrf_token %}<div class="d-flex gap-2"><button type="submit" class="btn btn-danger">Hapus pendaftaran</button><a href="{% url 'panel:registration' %}" class="btn btn-outline-secondary">Batal</a></div></form>
+</div></div>
+{% endblock %}

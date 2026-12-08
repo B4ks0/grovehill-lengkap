@@ -1,0 +1,68 @@
+{% extends "panel/base.html" %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <h1 class="h4 mb-0"><span class="panel-icon icon-box" aria-hidden="true"></span> Paket Board</h1>
+  <a href="{% url 'panel:list' 'assignments' %}?f_assignment_type=paket" class="btn btn-outline-secondary btn-sm">Semua paket</a>
+</div>
+
+<form class="d-flex flex-wrap gap-2 align-items-end mb-4" method="get">
+  <div>
+    <label class="form-label small text-secondary mb-0">Student</label>
+    <select name="student" class="form-select form-select-sm" onchange="this.form.submit()">
+      {% for st in students %}
+      <option value="{{ st.pk }}" {% if student and st.pk == student.pk %}selected{% endif %}>{{ st.nama_lengkap }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div>
+    <label class="form-label small text-secondary mb-0">Bulan</label>
+    <input type="month" name="month" value="{{ month }}" class="form-control form-control-sm" onchange="this.form.submit()">
+  </div>
+  <span class="badge text-bg-{% if pakets %}success{% else %}secondary{% endif %} ms-2 mb-1">{{ pakets|length }} paket</span>
+</form>
+
+{% if student %}
+<p class="text-secondary small mb-3">Paket untuk <strong>{{ student.nama_lengkap }}</strong> — {{ month }}.
+Satu bulan bisa berisi beberapa paket; tiap paket berisi variasi tugas yang dikerjakan sekali sesi.</p>
+
+<div class="row g-3">
+  {% for p in pakets %}
+  <div class="col-12 col-md-6 col-xl-4">
+    <div class="card h-100 shadow-sm border-success-subtle">
+      <div class="card-body py-3">
+        <div class="d-flex justify-content-between align-items-start gap-2">
+          <span class="badge text-bg-{% if p.obj.status == 'published' %}success{% else %}secondary{% endif %} mb-2">{{ p.obj.status }}</span>
+          <span class="text-secondary small">{{ p.obj.published_at|date:"d M" }}</span>
+        </div>
+        <div class="fw-semibold mb-1" style="min-height:2.4em">{{ p.obj.title|default:"(tanpa judul)"|truncatechars:60 }}</div>
+        <div class="text-secondary small mb-2">
+          {{ p.count }} tugas{% if p.kinds %} ·
+            {% for k, c in p.kinds.items %}{{ c }} {{ k }}{% if not forloop.last %}, {% endif %}{% endfor %}
+          {% endif %}
+        </div>
+        <a href="{% url 'panel:edit' 'assignments' p.obj.pk %}" class="btn btn-sm btn-primary"><span class="panel-icon icon-edit" aria-hidden="true"></span> Susun paket</a>
+        <a href="{% url 'panel:paket_images' p.obj.pk %}" class="btn btn-sm btn-outline-primary"><span class="panel-icon icon-image" aria-hidden="true"></span> Gambar</a>
+        <a href="{% url 'panel:detail' 'assignments' p.obj.pk %}" class="btn btn-sm btn-outline-secondary">View</a>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <div class="col-12"><div class="alert alert-light border">Belum ada paket untuk bulan ini.</div></div>
+  {% endfor %}
+
+  {# Kartu tambah paket baru #}
+  <div class="col-12 col-md-6 col-xl-4">
+    <a href="{% url 'panel:add' 'assignments' %}?i_student={{ student.pk }}&i_assignment_type=paket&i_published_at={{ suggest_date }}&i_skill_focus=Integrated skills"
+       class="card h-100 text-decoration-none border-2" style="border-style:dashed">
+      <div class="card-body py-4 text-center text-secondary d-flex flex-column justify-content-center">
+        <div class="fs-3">＋</div>
+        <div class="small fw-semibold">Buat paket baru<br>untuk {{ month }}</div>
+      </div>
+    </a>
+  </div>
+</div>
+{% else %}
+<div class="alert alert-info">No students yet.</div>
+{% endif %}
+{% include 'panel/_pagination.html' %}
+{% endblock %}

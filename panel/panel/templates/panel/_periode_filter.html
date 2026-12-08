@@ -1,0 +1,14 @@
+{% load dash %}
+<div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+  <div class="btn-group btn-group-sm flex-wrap" role="group" aria-label="Pilih periode">
+    {% for k,l in "bulan:Bulan_ini,bulan_lalu:Bulan_lalu,tahun:Tahun_ini,12:12_bulan_terakhir,tahun_lalu:Tahun_lalu,semua:Semua"|split_pairs %}
+    <a href="?p={{ k }}" class="btn {% if per.preset == k %}btn-primary{% else %}btn-outline-secondary{% endif %}">{{ l }}</a>
+    {% endfor %}
+  </div>
+  <form method="get" class="d-flex flex-wrap align-items-center gap-1">
+    <input type="month" name="dari" value="{{ per.dari_val }}" class="form-control form-control-sm" style="width:auto" aria-label="Dari bulan">
+    <span class="small text-secondary">s/d</span>
+    <input type="month" name="sampai" value="{{ per.sampai_val }}" class="form-control form-control-sm" style="width:auto" aria-label="Sampai bulan">
+    <button class="btn btn-sm btn-outline-primary">Terapkan</button>
+  </form>
+</div>

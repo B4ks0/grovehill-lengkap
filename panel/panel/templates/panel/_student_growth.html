@@ -1,0 +1,64 @@
+{% load l10n %}
+<section class="sec growth" aria-labelledby="h-growth" data-dashboard-key="growth">
+  <div class="sec-head"><h2 id="h-growth"><span class="panel-icon icon-users" aria-hidden="true"></span> Pertumbuhan murid</h2><a href="{% url 'panel:list' 'students' %}">Data pelajar →</a></div>
+  <form id="dashboard-growth-filter" method="get" action="#h-growth" class="growth-filter" aria-label="Filter pertumbuhan murid">
+    {% for key,value in growth_finance_query %}<input type="hidden" name="{{ key }}" value="{{ value }}">{% endfor %}
+    <input type="hidden" name="growth_filter" value="1">
+    <div class="growth-class-list">
+      <label><input type="checkbox" data-growth-all {% if growth.all %}checked{% endif %}> Semua</label>
+      {% for item in growth.choices %}<label><input type="checkbox" name="growth_class" value="{{ item.value }}" {% if item.checked %}checked{% endif %}> {{ item.label }}</label>{% endfor %}
+    </div>
+    <div class="growth-period">
+      <label for="growth-period">Periode</label>
+      <select id="growth-period" name="growth_period" class="form-select form-select-sm">
+        {% for value,label in growth.periods %}<option value="{{ value }}" {% if growth.period == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
+      </select>
+      <div data-growth-dates {% if growth.period != 'custom' %}hidden{% endif %}>
+        <label class="visually-hidden" for="growth-from">Dari tanggal</label><input type="date" id="growth-from" name="growth_from" value="{{ growth.from }}" class="form-control form-control-sm">
+        <span>–</span><label class="visually-hidden" for="growth-to">Sampai tanggal</label><input type="date" id="growth-to" name="growth_to" value="{{ growth.to }}" class="form-control form-control-sm">
+      </div>
+      <button type="submit" class="btn btn-sm btn-outline-secondary">Tampilkan</button>
+    </div>
+  </form>
+  {% if growth.warning %}<p class="small text-secondary" role="status">{{ growth.warning }}</p>{% endif %}
+  <div class="growth-numbers" aria-label="Ringkasan pertumbuhan">
+    <div><span>Sebelum periode</span><strong>{{ growth.before }}</strong></div>
+    <div class="growth-added"><span>Murid baru</span><strong>+{{ growth.added }}</strong></div>
+    <div><span>Sampai akhir periode</span><strong>{{ growth.total }}</strong></div>
+  </div>
+  <p class="growth-caption">
+    {{ growth.from_label }} sampai {{ growth.to_label }}{% if growth.percent != None %} · <strong>Naik {{ growth.percent|floatformat:1 }}%</strong>{% elif growth.added %} · Awal pencatatan pada periode ini{% endif %}.
+    Gratis maupun berbayar, setiap murid dihitung satu kali.
+  </p>
+  {% if growth.has_data %}
+  <svg class="growth-chart" viewBox="0 0 780 235" role="group" aria-labelledby="growth-chart-title growth-chart-desc">
+    <title id="growth-chart-title">Jumlah kumulatif murid tercatat</title>
+    <desc id="growth-chart-desc">Grafik {{ growth.resolution }} dari {{ growth.from_label }} sampai {{ growth.to_label }}. Total {{ growth.total }} murid, termasuk {{ growth.added }} murid baru pada periode ini. Rincian tersedia pada tabel.</desc>
+    <g stroke="#dce3ec" stroke-width="1"><path d="M45 35H745 M45 112H745 M45 190H745"/></g>
+    <g font-size="12" fill="#60718a"><text x="32" y="39" text-anchor="end">{{ growth.ceiling }}</text><text x="32" y="116" text-anchor="end">{{ growth.mid }}</text><text x="32" y="194" text-anchor="end">0</text></g>
+    <polyline points="{{ growth.points }}" fill="none" stroke="#1b6fb8" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    {% for row in growth.rows %}
+    <g class="growth-point" role="button" tabindex="0" aria-pressed="false"
+       aria-label="{{ row.detail_label }}: {{ row.added }} murid baru, {{ row.total }} total kumulatif"
+       data-growth-key="{{ row.from|date:'Y-m-d' }}:{{ row.to|date:'Y-m-d' }}"
+       data-growth-members="{{ row.members_id }}" data-growth-label="{{ row.detail_label }}" data-growth-added="{{ row.added }}" data-growth-total="{{ row.total }}">
+      <circle class="growth-hit" cx="{{ row.x|unlocalize }}" cy="{{ row.y|unlocalize }}" r="18" fill="transparent"/>
+      <circle class="growth-dot" cx="{{ row.x|unlocalize }}" cy="{{ row.y|unlocalize }}" r="4" fill="#1b6fb8"/>
+    </g>
+    {% if row.label_visible %}<text x="{{ row.x|unlocalize }}" y="218" text-anchor="middle" font-size="11" fill="#60718a">{{ row.label }}</text>{% endif %}
+    {% endfor %}
+  </svg>
+  {% for row in growth.rows %}{{ row.members|json_script:row.members_id }}{% endfor %}
+  <p class="growth-chart-help">Ketuk titik grafik untuk melihat tanggal, nama murid baru, dan kelasnya.</p>
+  <details class="growth-detail"><summary>Rincian penambahan · {{ growth.resolution }}</summary>
+    <div class="table-wrap growth-table"><table class="table table-sm mt-2 mb-0">
+      <thead><tr><th>Periode</th><th class="num">Murid baru</th><th class="num">Kumulatif</th></tr></thead>
+      <tbody>{% for row in growth.rows %}<tr><td>{{ row.label }}</td><td class="num">+{{ row.added }}</td><td class="num">{{ row.total }}</td></tr>{% endfor %}</tbody>
+    </table></div>
+  </details>
+  {% else %}<p class="small text-secondary">Belum ada murid bertanggal pencatatan untuk pilihan ini.</p>{% endif %}
+  <div class="growth-footnote">
+    <strong>{{ growth.active_now }} murid masih aktif sekarang</strong> dalam pilihan ini.{% if growth.latest %} Pencatatan terakhir {{ growth.latest|date:"d M Y" }}.{% endif %}
+    <details><summary>Tentang hitungan ini</summary><p>Tanggal mengikuti saat data murid dibuat di database, bukan otomatis hari pertama les. Murid yang berhenti tetap ada dalam angka kumulatif selama datanya belum dihapus. Filter kelas mengikuti keanggotaan saat ini; perpindahan kelas bukan murid baru. Riwayat perpindahan kelas dan data murid yang sudah dihapus tidak direka ulang.</p>{% if growth.missing %}<p>{{ growth.missing }} murid belum memiliki tanggal dan belum masuk grafik.</p>{% endif %}{% if growth.future %}<p>{{ growth.future }} murid bertanggal masa depan belum masuk grafik hari ini.</p>{% endif %}</details>
+  </div>
+</section>

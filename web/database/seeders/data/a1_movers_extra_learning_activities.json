@@ -1,0 +1,338 @@
+[
+  {
+    "title": "Bulan, Tanggal, dan Ulang Tahun",
+    "summary": "Mengatakan bulan, tanggal, dan informasi ulang tahun.",
+    "minutes": 17,
+    "pairs": {
+      "Januari": "January",
+      "ulang tahun": "birthday",
+      "tanggal": "date",
+      "bulan depan": "next month"
+    },
+    "mcqs": [
+      {
+        "prompt": "My birthday is _____ May.",
+        "choices": [
+          "in",
+          "on",
+          "at"
+        ],
+        "answer": "in",
+        "explanation": "Bulan memakai preposisi in."
+      },
+      {
+        "prompt": "Padanan bahasa Inggris yang paling tepat untuk “Januari” adalah ...",
+        "choices": [
+          "January",
+          "birthday",
+          "date"
+        ],
+        "answer": "January",
+        "explanation": "“Januari” dalam konteks ini berarti “January”."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Tanggal tertentu memakai on, misalnya on 12 May.",
+        "answer": true,
+        "explanation": "On digunakan untuk hari dan tanggal."
+      }
+    ],
+    "writing": "Tulis tanggal ulang tahunmu dan tiga tanggal penting lain.",
+    "hint": "Gunakan My birthday is on ... dan ... is in ...."
+  },
+  {
+    "title": "Pekerjaan dan Tempat Kerja",
+    "summary": "Menghubungkan pekerjaan umum dengan tempat dan tugasnya.",
+    "minutes": 18,
+    "pairs": {
+      "dokter": "doctor",
+      "petani": "farmer",
+      "kantor": "office",
+      "toko": "shop"
+    },
+    "mcqs": [
+      {
+        "prompt": "A chef works in a _____.",
+        "choices": [
+          "kitchen",
+          "hospital bed",
+          "school bus"
+        ],
+        "answer": "kitchen",
+        "explanation": "Chef menyiapkan makanan di dapur."
+      },
+      {
+        "prompt": "Padanan bahasa Inggris yang paling tepat untuk “dokter” adalah ...",
+        "choices": [
+          "doctor",
+          "farmer",
+          "office"
+        ],
+        "answer": "doctor",
+        "explanation": "“dokter” dalam konteks ini berarti “doctor”."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "“What does your father do?” dapat menanyakan pekerjaan.",
+        "answer": true,
+        "explanation": "Pertanyaan ini lazim untuk profesi."
+      }
+    ],
+    "writing": "Tulis empat pekerjaan dan satu tugas untuk tiap pekerjaan.",
+    "hint": "Pakai A ... works ... dan He/She ...."
+  },
+  {
+    "title": "Mata Pelajaran dan Perlengkapan Sekolah",
+    "summary": "Membicarakan jadwal sekolah dan pelajaran kesukaan.",
+    "minutes": 18,
+    "pairs": {
+      "matematika": "maths",
+      "sejarah": "history",
+      "penggaris": "ruler",
+      "pekerjaan rumah": "homework"
+    },
+    "mcqs": [
+      {
+        "prompt": "We learn about the past in _____.",
+        "choices": [
+          "history",
+          "art paper",
+          "lunch"
+        ],
+        "answer": "history",
+        "explanation": "History mempelajari kejadian masa lalu."
+      },
+      {
+        "prompt": "Padanan bahasa Inggris yang paling tepat untuk “matematika” adalah ...",
+        "choices": [
+          "maths",
+          "history",
+          "ruler"
+        ],
+        "answer": "maths",
+        "explanation": "“matematika” dalam konteks ini berarti “maths”."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Homework biasanya tidak memakai bentuk jamak homeworks.",
+        "answer": true,
+        "explanation": "Homework adalah uncountable noun."
+      }
+    ],
+    "writing": "Tulis jadwal satu hari dan pelajaran yang paling kamu sukai.",
+    "hint": "Gunakan We have ... at ... dan My favourite subject is ...."
+  },
+  {
+    "title": "Pertanyaan What, Where, When, Who, dan Why",
+    "summary": "Memilih question word berdasarkan informasi yang dibutuhkan.",
+    "minutes": 18,
+    "pairs": {
+      "siapa": "who",
+      "di mana": "where",
+      "kapan": "when",
+      "mengapa": "why"
+    },
+    "mcqs": [
+      {
+        "prompt": "_____ do you go to school? — By bus.",
+        "choices": [
+          "How",
+          "Who",
+          "Why name"
+        ],
+        "answer": "How",
+        "explanation": "How menanyakan cara."
+      },
+      {
+        "prompt": "Padanan bahasa Inggris yang paling tepat untuk “siapa” adalah ...",
+        "choices": [
+          "who",
+          "where",
+          "when"
+        ],
+        "answer": "who",
+        "explanation": "“siapa” dalam konteks ini berarti “who”."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Why biasanya dijawab dengan alasan memakai because.",
+        "answer": true,
+        "explanation": "Because memperkenalkan alasan."
+      }
+    ],
+    "writing": "Buat enam pertanyaan berbeda dan jawaban singkatnya.",
+    "hint": "Gunakan What, Where, When, Who, Why, dan How."
+  },
+  {
+    "title": "And, But, Because, dan Then",
+    "summary": "Menghubungkan ide sederhana menjadi kalimat atau cerita pendek.",
+    "minutes": 19,
+    "pairs": {
+      "dan": "and",
+      "tetapi": "but",
+      "karena": "because",
+      "kemudian": "then"
+    },
+    "mcqs": [
+      {
+        "prompt": "I stayed home _____ it was raining.",
+        "choices": [
+          "because",
+          "but reason",
+          "then why"
+        ],
+        "answer": "because",
+        "explanation": "Because memperkenalkan penyebab."
+      },
+      {
+        "prompt": "Padanan bahasa Inggris yang paling tepat untuk “dan” adalah ...",
+        "choices": [
+          "and",
+          "but",
+          "because"
+        ],
+        "answer": "and",
+        "explanation": "“dan” dalam konteks ini berarti “and”."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "But menunjukkan perbedaan atau kontras.",
+        "answer": true,
+        "explanation": "Contoh: It is small but comfortable."
+      }
+    ],
+    "writing": "Gabungkan delapan kalimat pendek memakai empat connector ini.",
+    "hint": "Periksa apakah hubungan antargagasan masuk akal."
+  },
+  {
+    "title": "Deskripsi Gambar A1 Movers",
+    "summary": "Mengamati orang, benda, posisi, dan kegiatan dalam satu gambar.",
+    "minutes": 20,
+    "pairs": {
+      "di latar belakang": "in the background",
+      "di depan": "in front of",
+      "memegang": "holding",
+      "tersenyum": "smiling"
+    },
+    "mcqs": [
+      {
+        "prompt": "The boy has a ball in his hands. He is _____ it.",
+        "choices": [
+          "holding",
+          "building",
+          "hearing"
+        ],
+        "answer": "holding",
+        "explanation": "Holding berarti memegang."
+      },
+      {
+        "prompt": "Padanan bahasa Inggris yang paling tepat untuk “di latar belakang” adalah ...",
+        "choices": [
+          "in the background",
+          "in front of",
+          "holding"
+        ],
+        "answer": "in the background",
+        "explanation": "“di latar belakang” dalam konteks ini berarti “in the background”."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Present continuous cocok untuk mendeskripsikan tindakan dalam gambar.",
+        "answer": true,
+        "explanation": "Gambar biasanya menunjukkan tindakan yang sedang berlangsung."
+      }
+    ],
+    "writing": "Bayangkan gambar taman dan tulis delapan detail tentang orang, benda, posisi, dan tindakan.",
+    "hint": "Mulai dari gambaran umum lalu tambahkan detail."
+  },
+  {
+    "title": "Membaca Dialog dan Memilih Respons",
+    "summary": "Memahami fungsi ujaran dalam percakapan sehari-hari yang pendek.",
+    "minutes": 20,
+    "pairs": {
+      "tentu": "sure",
+      "maaf": "sorry",
+      "terima kasih": "thank you",
+      "sama-sama": "you’re welcome"
+    },
+    "mcqs": [
+      {
+        "prompt": "A: “Could you help me?” B: “_____”",
+        "choices": [
+          "Sure.",
+          "It is help.",
+          "Yesterday welcome."
+        ],
+        "answer": "Sure.",
+        "explanation": "Sure menyatakan kesediaan membantu."
+      },
+      {
+        "prompt": "Padanan bahasa Inggris yang paling tepat untuk “tentu” adalah ...",
+        "choices": [
+          "sure",
+          "sorry",
+          "thank you"
+        ],
+        "answer": "sure",
+        "explanation": "“tentu” dalam konteks ini berarti “sure”."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "“You’re welcome” adalah respons alami setelah thank you.",
+        "answer": true,
+        "explanation": "Ungkapan itu berarti sama-sama."
+      }
+    ],
+    "writing": "Buat empat dialog mini, masing-masing terdiri dari pertanyaan dan respons yang sesuai.",
+    "hint": "Gunakan salam, permintaan, permintaan maaf, dan ucapan terima kasih."
+  },
+  {
+    "title": "Membaca Cerita Bergambar Berurutan",
+    "summary": "Menyusun awal, tengah, dan akhir cerita sederhana.",
+    "minutes": 22,
+    "pairs": {
+      "pada awalnya": "at first",
+      "selanjutnya": "next",
+      "setelah itu": "after that",
+      "akhirnya": "finally"
+    },
+    "mcqs": [
+      {
+        "prompt": "Which word best introduces the last event?",
+        "choices": [
+          "Finally",
+          "First again",
+          "Because start"
+        ],
+        "answer": "Finally",
+        "explanation": "Finally memperkenalkan bagian akhir."
+      },
+      {
+        "prompt": "Padanan bahasa Inggris yang paling tepat untuk “pada awalnya” adalah ...",
+        "choices": [
+          "at first",
+          "next",
+          "after that"
+        ],
+        "answer": "at first",
+        "explanation": "“pada awalnya” dalam konteks ini berarti “at first”."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Cerita yang jelas mengikuti urutan kejadian.",
+        "answer": true,
+        "explanation": "Penanda urutan membantu pembaca mengikuti cerita."
+      }
+    ],
+    "writing": "Tulis cerita delapan kalimat dari tiga gambar imajiner: menemukan anak kucing, menolongnya, lalu menemukan pemiliknya.",
+    "hint": "Gunakan at first, next, after that, dan finally."
+  }
+]

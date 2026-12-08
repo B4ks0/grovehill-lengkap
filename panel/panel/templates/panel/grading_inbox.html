@@ -1,0 +1,92 @@
+{% extends "panel/base.html" %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+  <h1 class="h4 mb-0"><span class="panel-icon icon-inbox" aria-hidden="true"></span> Kotak Koreksi
+    <span class="badge {% if total %}text-bg-danger{% else %}text-bg-secondary{% endif %} align-middle">{{ total }} belum dinilai</span>
+  </h1>
+</div>
+<p class="text-secondary small mb-3" style="max-width:52rem">
+  Antrian tugas <strong>manual</strong> (essay · editorial · audio) yang sudah dikumpulkan murid tapi belum dinilai.
+  Beri nilai + feedback langsung di sini — begitu tersimpan, tugas keluar dari antrian dan murid dapat notifikasi.
+  <em>Quiz &amp; flashcard sudah otomatis dinilai, jadi tak muncul di sini.</em>
+</p>
+
+{% if students or classgroups %}
+<form method="get" class="row g-2 align-items-end mb-3">
+  <div class="col-6 col-md-3">
+    <label class="form-label small mb-0">Murid</label>
+    <select name="student" class="form-select form-select-sm" onchange="this.form.submit()">
+      <option value="">— semua —</option>
+      {% for s in students %}<option value="{{ s.id }}" {% if f_student == s.id|stringformat:"s" %}selected{% endif %}>{{ s.name }}</option>{% endfor %}
+    </select>
+  </div>
+  {% if classgroups %}
+  <div class="col-6 col-md-3">
+    <label class="form-label small mb-0">Kelompok</label>
+    <select name="cg" class="form-select form-select-sm" onchange="this.form.submit()">
+      <option value="">— semua —</option>
+      {% for c in classgroups %}<option value="{{ c.id }}" {% if f_cg == c.id|stringformat:"s" %}selected{% endif %}>{{ c.name }}</option>{% endfor %}
+    </select>
+  </div>
+  {% endif %}
+  {% if f_student or f_cg %}
+  <div class="col-auto"><a href="{% url 'panel:grading_inbox' %}" class="btn btn-sm btn-outline-secondary">Reset filter</a></div>
+  {% endif %}
+</form>
+{% endif %}
+
+{% for it in items %}
+<div class="card shadow-sm mb-3">
+  <div class="card-body">
+    <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+      <div>
+        <span class="fw-semibold">{{ it.student }}</span>
+        <span class="text-secondary">· {{ it.title }}</span>
+        <span class="badge text-bg-light">{{ it.type }}</span>
+        {% if it.cg_name %}<span class="badge text-bg-light"><span class="panel-icon icon-users" aria-hidden="true"></span> {{ it.cg_name }}</span>{% endif %}
+      </div>
+      <span class="text-secondary small">dikumpulkan {{ it.submitted_at|date:"d M Y H:i" }}</span>
+    </div>
+
+    {# Jawaban murid #}
+    {% if it.audio_url %}
+      <div class="mb-2">
+        <audio controls preload="none" src="{{ it.audio_url }}" style="width:100%">Browser tak mendukung audio.</audio>
+        <div class="small"><a href="{{ it.audio_url }}" target="_blank" rel="noopener">buka rekaman <span class="panel-icon icon-external" aria-hidden="true"></span></a></div>
+      </div>
+    {% endif %}
+    {% if it.response %}
+      <div class="border rounded bg-body-tertiary p-2 mb-3" style="white-space:pre-wrap;word-break:break-word;max-height:280px;overflow:auto">{{ it.response }}</div>
+    {% elif not it.audio_url %}
+      <div class="text-secondary small mb-3"><em>(Tanpa teks jawaban{% if it.file_path %} · lampiran: {{ it.file_path }}{% endif %})</em></div>
+    {% endif %}
+
+    {# Form nilai #}
+    <form method="post" action="{% url 'panel:grading_save' it.id %}" class="row g-2 align-items-end">
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{% url 'panel:grading_inbox' %}?{{ qs }}">
+      <div class="col-auto">
+        <label class="form-label small mb-0">Nilai</label>
+        <div class="input-group input-group-sm" style="width:9rem">
+          <input type="number" name="score" class="form-control" min="0" max="{{ it.points }}" required placeholder="0">
+          <span class="input-group-text">/ {{ it.points }}</span>
+        </div>
+      </div>
+      <div class="col">
+        <label class="form-label small mb-0">Feedback</label>
+        <input type="text" name="feedback" class="form-control form-control-sm" placeholder="Catatan untuk murid (opsional)">
+      </div>
+      <div class="col-auto">
+        <button class="btn btn-sm btn-success">Simpan nilai</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% empty %}
+<div class="alert {% if total %}alert-secondary{% else %}alert-success{% endif %}">
+  {% if total %}Tak ada yang cocok dengan filter ini. <a href="{% url 'panel:grading_inbox' %}">Reset filter</a>.
+  {% else %}<span class="panel-icon icon-check" aria-hidden="true"></span> Semua tugas manual sudah dinilai. Antrian kosong.{% endif %}
+</div>
+{% endfor %}
+{% include 'panel/_pagination.html' %}
+{% endblock %}

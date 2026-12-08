@@ -1,0 +1,20 @@
+[data-panel-install][hidden],.panel-install [hidden]{display:none!important}
+.panel-install{box-sizing:border-box;width:min(380px,calc(100vw - 32px));max-height:calc(100dvh - 48px);overflow:auto;margin:auto;padding:28px;border:1px solid #dbe2ed;border-radius:16px;background:#fff;color:#182740;box-shadow:0 20px 70px #111f3726;font-family:system-ui,sans-serif}
+.panel-install::backdrop{background:#111f3766}
+.panel-install[open]{animation:panel-install-in .2s ease-out}
+.panel-install-brand{display:grid;place-items:center;width:52px;height:52px;border-radius:12px;background:#111f37;color:#d1dced;margin-bottom:18px}
+.panel-install-brand .panel-icon{width:28px;height:28px}
+.panel-install h2{font-size:21px;font-weight:700;line-height:1.3;margin:0 0 10px;color:#173157}
+.panel-install p{font-size:14px;line-height:1.6;margin:0 0 14px;color:#586a84}
+.panel-install .panel-install-guide{background:#f3f5f9;border-radius:8px;padding:12px;color:#334760}
+.panel-install .panel-install-status:empty{display:none}
+.panel-install-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:8px;margin-top:20px}
+.panel-install button{font:600 13px/1.3 system-ui,sans-serif;cursor:pointer;border:1px solid #dbe2ed;border-radius:8px;padding:11px 14px}
+.panel-install-later{color:#334760;background:#fff}
+.panel-install-confirm{background:#173157;color:#fff;border-color:#173157!important}
+.panel-install-confirm:disabled{opacity:.65;cursor:wait}
+.panel-install button:focus-visible,.panel-install-link:focus-visible{outline:2px solid #728fb4;outline-offset:3px}
+.panel-install-link{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;background:none;color:#173157;cursor:pointer;padding:10px;font:500 13px/1.4 system-ui,sans-serif;text-decoration:none}
+.panel-install-link .panel-icon{width:17px;height:17px}
+@keyframes panel-install-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.panel-install[open]{animation:none}}

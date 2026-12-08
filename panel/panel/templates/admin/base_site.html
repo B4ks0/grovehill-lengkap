@@ -1,0 +1,5 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'panel/navy-admin.css' %}?v=20261015-scroll"><link rel="stylesheet" href="{% static 'panel/icons-v1.css' %}"><script src="{% static 'panel/viewport-v1.js' %}" defer></script>{% include 'panel/_pwa_head.html' %}{% endblock %}
+
+{% block footer %}{{ block.super }}<div style="padding:12px 20px"><button type="button" class="panel-install-link" data-panel-install aria-haspopup="dialog" aria-controls="panel-install-dialog"><span class="panel-icon icon-phone" aria-hidden="true"></span>Pasang aplikasi</button></div>{% include 'panel/_pwa_install.html' %}{% endblock %}

@@ -1,0 +1,96 @@
+{% extends "panel/base.html" %}
+{% load dash %}
+{% block content %}
+<div class="mb-3"><a href="{% url 'panel:classgroup' %}" class="text-decoration-none">&larr; Kelompok Kelas</a></div>
+<h1 class="h4 mb-3">{% if mode == 'edit' %}<span class="panel-icon icon-edit" aria-hidden="true"></span> Edit Kelompok{% else %}<span class="panel-icon icon-users" aria-hidden="true"></span> Buat Kelompok Kelas{% endif %}</h1>
+
+<form method="post" style="max-width:40rem">
+  {% csrf_token %}
+  <div class="mb-3">
+    <label class="form-label fw-semibold">Nama kelompok <span class="text-danger">*</span></label>
+    <input type="text" name="name" class="form-control" required maxlength="150"
+           value="{{ form.name|default:'' }}" placeholder="mis. Classroom A - [Kecamatan]">
+  </div>
+  <div class="mb-3">
+    <label class="form-label fw-semibold">Deskripsi <span class="text-secondary fw-normal">(opsional)</span></label>
+    <textarea name="description" class="form-control" rows="2" placeholder="Jadwal, catatan, dsb.">{{ form.description|default:'' }}</textarea>
+  </div>
+  <div class="mb-3">
+    <label class="form-label fw-semibold">Tutor / Instruktur <span class="text-secondary fw-normal">(opsional)</span></label>
+    <select name="instructor_id" class="form-select">
+      <option value="">— Belum ditentukan —</option>
+      {% for i in instructors %}
+        <option value="{{ i.id }}" {% if form.instructor_id == i.id %}selected{% endif %}>{{ i.nama_lengkap }}{% if i.panggilan %} ({{ i.panggilan }}){% endif %}</option>
+      {% endfor %}
+    </select>
+  </div>
+  {% include "panel/_class_schedule_fields.html" %}
+
+  <fieldset class="mb-3">
+    <legend class="form-label fw-semibold fs-6 mb-2">Jenis kelas <span class="text-danger">*</span></legend>
+    <div class="row g-2">
+      <div class="col-sm-6">
+        <input class="btn-check" type="radio" name="jenis" id="jenis-reguler" value="reguler" {% if form.jenis != 'mitra' %}checked{% endif %}>
+        <label class="card h-100 p-3 jenis-card" for="jenis-reguler">
+          <span class="fw-semibold">Kelas Reguler</span>
+          <span class="small text-secondary">Kelas Grovehill sendiri. Tiap anak didaftarkan &amp; ditagih sendiri oleh orang tuanya.</span>
+        </label>
+      </div>
+      <div class="col-sm-6">
+        <input class="btn-check" type="radio" name="jenis" id="jenis-mitra" value="mitra" {% if form.jenis == 'mitra' %}checked{% endif %}>
+        <label class="card h-100 p-3 jenis-card" for="jenis-mitra">
+          <span class="fw-semibold">Kelas Mitra</span>
+          <span class="small text-secondary">Dibiayai satu pihak (lembaga atau perorangan) untuk sekelompok anak.</span>
+        </label>
+      </div>
+    </div>
+  </fieldset>
+
+  <div class="card card-body mb-3" data-jenis="reguler" style="background:#f6f8fb">
+    <div class="small fw-semibold mb-1">Konfigurasi bawaan Kelas Reguler</div>
+    <ul class="small mb-1 ps-3">
+      <li>Tarif seragam <strong>{{ reguler.tarif|rp }}</strong> per anak per paket, ditagih ke tiap anak (muncul di halaman pembayaran wali)</li>
+      <li>Kuota <strong>{{ reguler.pertemuan }} pertemuan</strong> per paket</li>
+      <li>Kapasitas maksimal <strong>{{ kap_maks }} anak</strong> per kelas</li>
+      <li>Jumlah anak boleh berubah kapan saja tanpa mengubah tarif</li>
+    </ul>
+    <div class="form-text mt-0">Tidak perlu diatur per kelas.</div>
+  </div>
+
+  <div class="card card-body mb-3" data-jenis="mitra" style="background:#f3f6fd">
+    <label class="form-label fw-semibold" for="mitra">Mitra pembiaya <span class="text-danger">*</span></label>
+    <select id="mitra" name="partner_id" class="form-select">
+      <option value="">— pilih mitra —</option>
+      {% for p in partners %}<option value="{{ p.id }}" data-teks="{{ p.teks }}" {% if form.partner_id == p.id %}selected{% endif %}>{{ p.nama }}</option>{% endfor %}
+    </select>
+    <div class="small mt-2" id="mitra-teks"></div>
+    <div class="form-text">Konfigurasi Kelas Mitra (nilai, jumlah pertemuan, siklus tagih) <strong>mengikuti kesepakatan mitra</strong> dan diubah di menu <a href="{% url 'panel:mitra' %}" target="_blank">Mitra</a>. Mitra baru? <a href="{% url 'panel:mitra_add' %}" target="_blank">Tambah mitra</a>, lalu muat ulang halaman ini.</div>
+  </div>
+  <style>.jenis-card{cursor:pointer;border:2px solid var(--bs-border-color)}.btn-check:checked+.jenis-card{border-color:#173157;background:#eef3fb}.btn-check:focus-visible+.jenis-card{outline:2px solid #728fb4;outline-offset:2px}</style>
+  <script>
+  (function(){
+    const radios=document.querySelectorAll('input[name=jenis]'), sel=document.getElementById('mitra'), teks=document.getElementById('mitra-teks');
+    function sync(){
+      const v=document.querySelector('input[name=jenis]:checked').value;
+      document.querySelectorAll('[data-jenis]').forEach(el=>el.style.display=el.dataset.jenis===v?'':'none');
+      document.querySelectorAll('[data-jenis-kap]').forEach(el=>el.style.display=el.dataset.jenisKap===v?'':'none');
+      const kap=document.getElementById('kap'); if(kap) kap.disabled = v==='mitra';
+      sel.required = v==='mitra';
+      const o=sel.selectedOptions[0]; teks.textContent = o && o.dataset.teks ? 'Kesepakatan: '+o.dataset.teks : '';
+    }
+    radios.forEach(r=>r.addEventListener('change',sync)); sel.addEventListener('change',sync); sync();
+  })();
+  </script>
+  {% if mode == 'edit' %}
+  <div class="form-check mb-3">
+    <input type="checkbox" name="is_active" value="1" class="form-check-input" id="isact" {% if form.is_active %}checked{% endif %}>
+    <label class="form-check-label" for="isact">Kelompok aktif</label>
+  </div>
+  {% endif %}
+  <button class="btn btn-success">{% if mode == 'edit' %}Simpan Perubahan{% else %}Buat Kelompok{% endif %}</button>
+  {% if mode == 'edit' %}
+    <a href="{% url 'panel:classgroup_delete' g.id %}" class="btn btn-outline-danger float-end">Hapus Kelompok</a>
+  {% endif %}
+</form>
+{% if mode == 'edit' %}{% include 'panel/_class_free_months.html' %}{% endif %}
+{% endblock %}

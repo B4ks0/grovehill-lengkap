@@ -1,0 +1,34 @@
+{% extends "panel/base.html" %}
+{% load dash %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+  <div>
+    <h1 class="h3 mb-1">Mitra</h1>
+    <p class="text-secondary mb-0" style="max-width:52rem">Pihak yang membiayai <strong>Kelas Mitra</strong> — lembaga atau perorangan. Kesepakatan (nilai, jumlah pertemuan, siklus tagih) melekat pada mitra; satu mitra boleh punya beberapa kelas. <strong>Kelas Reguler</strong> tetap ditagih per siswa.</p>
+  </div>
+  <a href="{% url 'panel:mitra_add' %}" class="btn btn-success">+ Tambah mitra</a>
+</div>
+<div class="row g-3">
+{% for p in partners %}
+  <div class="col-lg-6">
+    <div class="card h-100 {% if not p.is_active %}opacity-75{% endif %}">
+      <div class="card-body">
+        <div class="d-flex justify-content-between gap-2">
+          <div>
+            <h2 class="h5 mb-1"><a href="{% url 'panel:mitra_detail' p.id %}" class="text-decoration-none">{{ p.nama }}</a></h2>
+            <span class="badge text-bg-light border">{% if p.jenis == 'perorangan' %}Perorangan{% else %}Lembaga{% endif %}</span>
+            {% if p.is_active %}<span class="badge text-bg-success">Aktif</span>{% else %}<span class="badge text-bg-secondary">Selesai</span>{% endif %}
+          </div>
+          <div class="text-end small">
+            <div>Diterima <strong>{{ p.diterima|rp }}</strong></div>
+            <div>Belum dibayar <strong class="{% if p.sisa %}text-danger{% endif %}">{{ p.sisa|rp }}</strong></div>
+          </div>
+        </div>
+        <div class="mt-2 small"><strong>Kesepakatan:</strong> {{ p.teks }}</div>
+        <div class="small text-secondary mt-1">Kelas: {% for g in p.kelas %}<a href="{% url 'panel:classgroup_detail' g.id %}">{{ g.name }}</a>{% if not forloop.last %}, {% endif %}{% empty %}belum ada kelas{% endfor %}{% if p.kelas %} · {{ p.n_anak }} anak{% endif %} · tagihan {{ p.n_lunas }}/{{ p.n_bill }} lunas</div>
+      </div>
+    </div>
+  </div>
+{% empty %}<div class="col-12 text-secondary">Belum ada mitra.</div>{% endfor %}
+</div>
+{% endblock %}

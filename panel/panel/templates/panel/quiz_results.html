@@ -1,0 +1,45 @@
+{% extends "panel/base.html" %}
+{% block content %}
+<h1 class="h4 mb-1"><span class="panel-icon icon-bolt" aria-hidden="true"></span> Hasil Live Quiz</h1>
+<p class="text-secondary small mb-4">Kuis interaktif di halaman sesi LMS. Skor dihitung ulang di server dari kunci jawaban. Yang tercatat: skor terbaik, skor terakhir, dan berapa kali mencoba.</p>
+{% if not ready %}
+  <div class="alert alert-warning">Tabel hasil kuis belum dibuat. Jalankan <code>bash /root/apply_quizresult.sh</code> — sampai itu, hasil murid belum bisa tercatat.</div>
+{% endif %}
+{% for k in kuis %}
+<div class="card shadow-sm mb-4">
+  <div class="card-header bg-white">
+    <div class="fw-semibold">{{ k.judul }}</div>
+    <div class="small text-secondary">{{ k.session.topik }} · {{ k.session.tanggal|date:"d M Y" }} · {{ k.sasaran }} · {{ k.total }} soal</div>
+    <div class="mt-2 d-flex flex-wrap gap-2">
+      <span class="badge text-bg-success"><span class="panel-icon icon-check" aria-hidden="true"></span> Sudah ikut {{ k.n_sudah }} / {{ k.n_murid }}</span>
+      <span class="badge text-bg-secondary"><span class="panel-icon icon-clock" aria-hidden="true"></span> Belum ikut {{ k.n_belum }}</span>
+      {% if k.rata is not None %}<span class="badge text-bg-primary">Rata-rata skor terbaik {{ k.rata }} / {{ k.total }}</span>{% endif %}
+    </div>
+  </div>
+  <div class="table-responsive">
+    <table class="table table-sm align-middle mb-0">
+      <thead class="table-light"><tr><th>Murid</th><th>Status</th><th>Skor terbaik</th><th>Skor terakhir</th><th>Percobaan</th><th>Pertama ikut</th><th>Terakhir</th></tr></thead>
+      <tbody>
+      {% for r in k.baris %}
+        <tr{% if not r.h %} class="text-secondary"{% endif %}>
+          <td title="{{ r.lengkap }}">{{ r.nama }}</td>
+          {% if r.h %}
+            <td><span class="badge text-bg-success">Sudah ikut</span></td>
+            <td class="fw-semibold">{{ r.h.best }} / {{ k.total }} <span class="text-secondary small">({{ r.pct }}%)</span></td>
+            <td>{{ r.h.score }} / {{ k.total }}</td>
+            <td>{{ r.h.attempts }}×</td>
+            <td class="small">{{ r.h.first|date:"d M H:i" }}</td>
+            <td class="small">{{ r.h.last|date:"d M H:i" }}</td>
+          {% else %}
+            <td><span class="badge text-bg-light border">Belum</span></td><td>—</td><td>—</td><td>—</td><td>—</td><td>—</td>
+          {% endif %}
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% empty %}
+  <p class="text-secondary">Belum ada pertemuan yang berisi kuis.</p>
+{% endfor %}
+{% endblock %}

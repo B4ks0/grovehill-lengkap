@@ -1,0 +1,19 @@
+{% extends "panel/base.html" %}
+{% block content %}
+<div class="mb-2"><a href="{% url 'panel:pengeluaran' %}" class="text-decoration-none">&larr; Pengeluaran</a></div>
+<h1 class="h4 mb-3">{{ title }}</h1>
+<form method="post" class="card card-body" style="max-width:40rem">{% csrf_token %}
+  <div class="row g-3">
+    <div class="col-sm-5"><label class="form-label fw-semibold" for="tgl">Tanggal</label><input id="tgl" type="date" name="tanggal" value="{{ val.tanggal }}" class="form-control {% if err.tanggal %}is-invalid{% endif %}" required>{% if err.tanggal %}<div class="invalid-feedback">{{ err.tanggal }}</div>{% endif %}</div>
+    <div class="col-sm-7"><label class="form-label fw-semibold" for="kat">Kategori</label>
+      <select id="kat" name="kategori" class="form-select {% if err.kategori %}is-invalid{% endif %}" required><option value="">— pilih —</option>{% for k,l in kategori %}<option value="{{ k }}" {% if val.kategori == k %}selected{% endif %}>{{ l }}</option>{% endfor %}</select>{% if err.kategori %}<div class="invalid-feedback">{{ err.kategori }}</div>{% endif %}</div>
+    <div class="col-12"><label class="form-label fw-semibold" for="ket">Keterangan</label><input id="ket" name="keterangan" maxlength="255" value="{{ val.keterangan|default:'' }}" class="form-control {% if err.keterangan %}is-invalid{% endif %}" placeholder="mis. Honor tutor Oktober 2026" required>{% if err.keterangan %}<div class="invalid-feedback">{{ err.keterangan }}</div>{% endif %}</div>
+    <div class="col-sm-6"><label class="form-label fw-semibold" for="jml">Jumlah</label><div class="input-group"><span class="input-group-text">Rp</span><input id="jml" type="number" min="1" step="1" name="jumlah" value="{{ val.jumlah|default:'' }}" class="form-control {% if err.jumlah %}is-invalid{% endif %}" required>{% if err.jumlah %}<div class="invalid-feedback">{{ err.jumlah }}</div>{% endif %}</div></div>
+    <div class="col-sm-6"><label class="form-label fw-semibold" for="via">Cara bayar</label><select id="via" name="via" class="form-select"><option value="">— tidak dicatat —</option>{% for k,l in via %}<option value="{{ k }}" {% if val.via == k %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+    <div class="col-sm-6"><label class="form-label fw-semibold" for="pen">Dibayar ke <span class="text-secondary fw-normal">(opsional)</span></label><input id="pen" name="penerima" maxlength="200" value="{{ val.penerima|default:'' }}" class="form-control" placeholder="mis. nama tutor / toko"></div>
+    <div class="col-sm-6"><label class="form-label fw-semibold" for="bukti">Link bukti <span class="text-secondary fw-normal">(opsional)</span></label><input id="bukti" name="bukti_url" maxlength="500" value="{{ val.bukti_url|default:'' }}" class="form-control {% if err.bukti_url %}is-invalid{% endif %}" placeholder="https://…">{% if err.bukti_url %}<div class="invalid-feedback">{{ err.bukti_url }}</div>{% endif %}</div>
+    <div class="col-12"><label class="form-label fw-semibold" for="cat">Catatan <span class="text-secondary fw-normal">(opsional)</span></label><textarea id="cat" name="catatan" rows="2" class="form-control">{{ val.catatan|default:'' }}</textarea></div>
+  </div>
+  <div class="mt-3"><button class="btn btn-success">Simpan</button> <a href="{% url 'panel:pengeluaran' %}" class="btn btn-link">Batal</a></div>
+</form>
+{% endblock %}

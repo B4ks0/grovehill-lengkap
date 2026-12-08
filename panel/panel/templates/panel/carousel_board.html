@@ -1,0 +1,51 @@
+{% extends 'panel/base.html' %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <div>
+    <h1 class="h3 mb-1">Carousel beranda LMS</h1>
+    <p class="text-secondary mb-0">Slide bergulir di beranda murid setelah login. <strong>{{ tampil|length }}</strong> slide sedang tampil.</p>
+  </div>
+  <a href="{{ situs }}/portal" target="_blank" rel="noopener" class="btn btn-outline-secondary">Buka LMS <span class="panel-icon icon-external" aria-hidden="true"></span></a>
+</div>
+
+<h2 class="h5 mb-2">Yang dilihat murid sekarang</h2>
+<div class="row g-3 mb-4">
+{% for t in tampil %}
+  <div class="col-sm-6 col-lg-4 col-xl-3">
+    <div class="card h-100">
+      <img src="{{ situs }}/storage/carousel/{{ t.file }}" alt="{{ t.label }}" class="card-img-top" style="aspect-ratio:16/9;object-fit:cover;background:#eef2f7" loading="lazy">
+      <div class="card-body py-2">
+        <div class="fw-semibold small">{{ forloop.counter }}. {{ t.label|default:"(tanpa label)" }}</div>
+        <div class="small text-secondary">{% if t.link %}<span class="panel-icon icon-link" aria-hidden="true"></span> {{ t.link }}{% else %}tanpa link{% endif %}</div>
+        <span class="badge {% if t.sumber == 'panel' %}text-bg-primary{% else %}text-bg-light border{% endif %} mt-1">{% if t.sumber == 'panel' %}diatur di panel{% else %}file server (slides.json){% endif %}</span>
+      </div>
+    </div>
+  </div>
+{% empty %}<div class="col-12 text-secondary">Tidak ada slide yang tampil.</div>{% endfor %}
+</div>
+
+<h2 class="h5 mb-2">Slide yang diatur di panel</h2>
+<p class="small text-secondary">Slide di sini tampil di LMS hanya kalau <strong>aktif</strong> dan punya <strong>link</strong> (mis. <code>/portal/perpustakaan/307</code>). Slide "file server" di atas berasal dari slides.json dan diubah lewat server.</p>
+<div class="card"><div class="table-responsive">
+<table class="table table-sm align-middle mb-0">
+  <thead><tr><th>Gambar</th><th>Label · link · urutan</th><th>Status</th><th></th></tr></thead>
+  <tbody>
+  {% for s in db_rows %}
+    <tr>
+      <td><img src="{{ situs }}/storage/{{ s.image }}" alt="" style="width:120px;aspect-ratio:16/9;object-fit:cover;border-radius:6px;background:#eef2f7"></td>
+      <td style="max-width:none">
+        <form method="post" action="{% url 'panel:carousel_save' s.id %}" class="d-flex flex-wrap gap-1">{% csrf_token %}
+          <input name="label" value="{{ s.label }}" maxlength="120" class="form-control form-control-sm" style="width:14rem" aria-label="Label">
+          <input name="link_url" value="{{ s.link_url }}" maxlength="500" class="form-control form-control-sm" style="width:16rem" placeholder="/portal/…" aria-label="Link">
+          <input name="order" type="number" min="0" max="999" value="{{ s.order }}" class="form-control form-control-sm" style="width:5rem" aria-label="Urutan">
+          <button class="btn btn-sm btn-outline-primary">Simpan</button>
+        </form>
+      </td>
+      <td>{% if s.is_active and s.link_url %}<span class="badge text-bg-success">Tampil</span>{% elif s.is_active %}<span class="badge text-bg-warning">Aktif tanpa link (tidak tampil)</span>{% else %}<span class="badge text-bg-secondary">Disembunyikan</span>{% endif %}</td>
+      <td><form method="post" action="{% url 'panel:carousel_save' s.id %}">{% csrf_token %}<input type="hidden" name="aksi" value="toggle"><button class="btn btn-sm {% if s.is_active %}btn-outline-secondary{% else %}btn-outline-success{% endif %}">{% if s.is_active %}Sembunyikan{% else %}Tampilkan{% endif %}</button></form></td>
+    </tr>
+  {% empty %}<tr><td colspan="4" class="text-secondary">Belum ada slide di panel.</td></tr>{% endfor %}
+  </tbody>
+</table>
+</div></div>
+{% endblock %}

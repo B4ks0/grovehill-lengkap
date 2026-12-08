@@ -1,0 +1,26 @@
+{% extends 'panel/base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2"><h1 class="h4 mb-0">Gratis bulanan</h1><a class="btn btn-primary btn-sm" href="{% url 'panel:free_month_add' %}?program={{ selected_program }}{% if selected_cg %}&amp;cg={{ selected_cg }}{% endif %}{% if selected_student %}&amp;student={{ selected_student }}{% endif %}">+ Atur gratis</a></div>
+<p class="small text-secondary mb-3">Gratis berlaku per anak dan per bulan, maksimal bulan berjalan dan bulan depan. Akun dan pembelajarannya tetap aktif.</p>
+<form method="get" class="d-flex flex-wrap gap-2 align-items-end mb-3">
+  {% if selected_student %}<input type="hidden" name="student" value="{{ selected_student }}">{% endif %}
+  <div><label for="free-program" class="form-label small mb-1">Program</label><select id="free-program" name="program" class="form-select form-select-sm"><option value="">Semua program</option><option value="classroom" {% if selected_program == 'classroom' %}selected{% endif %}>Classroom</option><option value="privat" {% if selected_program == 'privat' %}selected{% endif %}>Privat</option></select></div>
+  <div id="free-class-filter" {% if selected_program != 'classroom' %}hidden{% endif %}><label for="free-class" class="form-label small mb-1">Classroom</label><select id="free-class" name="cg" class="form-select form-select-sm" {% if selected_program != 'classroom' %}disabled{% endif %}><option value="">Semua kelas reguler</option>{% for group in groups_list %}<option value="{{ group.id }}" {% if selected_cg == group.id|stringformat:'s' %}selected{% endif %}>{{ group.name }}</option>{% endfor %}</select></div>
+  <div><label for="free-month" class="form-label small mb-1">Bulan</label><select id="free-month" name="bulan" class="form-select form-select-sm"><option value="">Semua bulan</option>{% for v,l in month_options %}<option value="{{ v }}" {% if selected_month == v %}selected{% endif %}>{{ l }}</option>{% endfor %}</select></div>
+  <div><label for="free-search" class="form-label small mb-1">Nama pelajar</label><input id="free-search" name="q" value="{{ q }}" class="form-control form-control-sm" placeholder="Cari nama"></div>
+  <button class="btn btn-primary btn-sm">Terapkan</button>
+  <a href="{% url 'panel:free_months' %}" class="btn btn-outline-secondary btn-sm">Reset</a>
+</form>
+<p class="small text-secondary mb-2">{% if selected_month %}Menampilkan bulan terpilih{% else %}Menampilkan semua bulan{% endif %} · {{ total }} data gratis.</p>
+<div class="table-wrap"><table class="table table-sm align-middle">
+  <thead><tr><th>Pelajar</th><th>Kelas</th><th>Bulan gratis</th><th>Status</th><th class="text-end">Pengaturan</th></tr></thead>
+  <tbody>{% for row in page %}<tr>
+    <td style="white-space:normal;min-width:180px"><a href="{% url 'panel:detail' 'students' row.student_id %}" class="text-decoration-none">{{ row.student.nama_lengkap }}</a></td>
+    <td>{{ row.group_name }}</td><td>{{ row.month_label }}<small class="d-block text-secondary">Sampai {{ row.ends_on|date:'d/m/Y' }}</small></td>
+    <td><span class="badge {% if row.enabled %}text-bg-primary{% else %}text-bg-light border{% endif %}">{{ row.state }}</span></td>
+    <td class="text-end"><a class="btn btn-sm btn-outline-primary py-0" href="{% url 'panel:free_month_edit' row.pk %}">Edit</a>{% if row.can_delete %} <a class="btn btn-sm btn-outline-secondary py-0" href="{% url 'panel:free_month_delete' row.pk %}">Hapus</a>{% endif %}</td>
+  </tr>{% empty %}<tr><td colspan="5" class="text-secondary py-4">Belum ada pengaturan gratis pada pilihan ini.</td></tr>{% endfor %}</tbody>
+</table></div>
+{% if page.paginator.num_pages > 1 %}<nav class="d-flex justify-content-between align-items-center mt-3" aria-label="Pagination gratis bulanan"><span class="small text-secondary">{{ page.number }} / {{ page.paginator.num_pages }}</span><div class="d-flex gap-2">{% if page.has_previous %}<a class="btn btn-sm btn-outline-primary" href="?{{ query }}&page={{ page.previous_page_number }}">Sebelumnya</a>{% endif %}{% if page.has_next %}<a class="btn btn-sm btn-outline-primary" href="?{{ query }}&page={{ page.next_page_number }}">Berikutnya</a>{% endif %}</div></nav>{% endif %}
+<script>(()=>{const program=document.getElementById('free-program'),group=document.getElementById('free-class'),wrap=document.getElementById('free-class-filter');program.addEventListener('change',()=>{wrap.hidden=program.value!=='classroom';group.disabled=wrap.hidden;group.value='';const student=document.querySelector('input[name="student"]');if(student)student.remove();});})();</script>
+{% endblock %}

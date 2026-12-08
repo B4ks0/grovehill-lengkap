@@ -1,0 +1,741 @@
+[
+  {
+    "legacy_title": "Alphabet dan Mengeja Nama",
+    "title": "Nama dan Ejaan untuk Pendaftaran",
+    "summary": "Mengenali kolom nama dan menyalin ejaan pada formulir sederhana.",
+    "minutes": 10,
+    "pairs": {
+      "nama": "name",
+      "huruf": "letter",
+      "mengeja": "spell",
+      "formulir": "form"
+    },
+    "mcqs": [
+      {
+        "prompt": "Formulir: Name: ____. Data peserta: Rani. Apa yang diisi di kolom Name?",
+        "choices": [
+          "Rani",
+          "Jakarta",
+          "16"
+        ],
+        "answer": "Rani",
+        "explanation": "Name meminta nama. Jakarta adalah kota, sedangkan 16 adalah angka umur."
+      },
+      {
+        "prompt": "Petugas: “How do you spell Dita?” Pilih responsnya.",
+        "choices": [
+          "I am Dita.",
+          "D-I-T-A.",
+          "Hello, Dita."
+        ],
+        "answer": "D-I-T-A.",
+        "explanation": "How do you spell ...? meminta huruf satu per satu, bukan salam atau perkenalan."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Kartu peserta: Name: Rina. Ejaan R-I-N-A sesuai dengan nama di kartu.",
+        "answer": true,
+        "explanation": "Urutannya R, I, N, A; semua huruf sesuai."
+      }
+    ],
+    "writing": "Lengkapi dua kolom dengan nama rekaan: Name: ____. Spelling: ____.",
+    "hint": "Contoh pola: Name: Sari. Spelling: S-A-R-I. Gunakan nama berbeda.",
+    "instructions": "Baca situasi pendeknya. Pilih jawaban sesuai informasi yang tersedia. Untuk bagian menulis, ikuti pola bantuan; boleh memakai identitas rekaan."
+  },
+  {
+    "legacy_title": "Salam dan Perkenalan",
+    "title": "Salam dan Teman Baru",
+    "summary": "Memilih salam dan respons singkat saat bertemu teman kelas.",
+    "minutes": 10,
+    "pairs": {
+      "halo": "hello",
+      "selamat pagi": "good morning",
+      "sampai jumpa": "see you",
+      "terima kasih": "thank you"
+    },
+    "mcqs": [
+      {
+        "prompt": "Pukul 08.00, kamu baru masuk kelas. Pilih salamnya.",
+        "choices": [
+          "Good night.",
+          "Goodbye.",
+          "Good morning."
+        ],
+        "answer": "Good morning.",
+        "explanation": "Pukul 08.00 adalah pagi. Good night biasanya untuk berpisah malam hari atau sebelum tidur."
+      },
+      {
+        "prompt": "A: “Hi, I am Nisa.” Kamu bernama Bima. Pilih balasan perkenalan.",
+        "choices": [
+          "Hi, I am Bima.",
+          "Goodbye, Bima.",
+          "Thank you, Nisa."
+        ],
+        "answer": "Hi, I am Bima.",
+        "explanation": "Balasan ini memberi salam sekaligus menyebut nama diri sendiri."
+      },
+      {
+        "prompt": "Kelas selesai dan temanmu pulang. Mana ungkapan berpisah?",
+        "choices": [
+          "Hello.",
+          "See you.",
+          "Good morning."
+        ],
+        "answer": "See you.",
+        "explanation": "See you dipakai ketika berpisah dan berharap bertemu lagi."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Chat: “Hi, I am Edo.” Nama pengirim adalah Nisa.",
+        "answer": false,
+        "explanation": "Pengirim menyebut I am Edo, jadi namanya Edo."
+      }
+    ],
+    "writing": "Lengkapi perkenalan satu baris: Hi, I am ____.",
+    "hint": "Isi dengan nama rekaan. I am dipakai untuk memperkenalkan nama.",
+    "instructions": "Baca situasi pendeknya. Pilih jawaban sesuai informasi yang tersedia. Untuk bagian menulis, ikuti pola bantuan; boleh memakai identitas rekaan."
+  },
+  {
+    "legacy_title": "Angka, Umur, dan Nomor Telepon",
+    "title": "Angka pada Profil dan Nomor Kelas",
+    "summary": "Membaca umur dan angka singkat dalam profil atau nomor ruangan.",
+    "minutes": 10,
+    "pairs": {
+      "dua belas": "twelve",
+      "lima belas": "fifteen",
+      "enam belas": "sixteen",
+      "dua puluh": "twenty"
+    },
+    "mcqs": [
+      {
+        "prompt": "Profil: “I am fifteen.” Berapa umurnya?",
+        "choices": [
+          "12",
+          "15",
+          "20"
+        ],
+        "answer": "15",
+        "explanation": "Fifteen berarti 15. Twelve adalah 12 dan twenty adalah 20."
+      },
+      {
+        "prompt": "Pesan: “Room twelve.” Kamu menuju ruangan nomor ....",
+        "choices": [
+          "20",
+          "15",
+          "12"
+        ],
+        "answer": "12",
+        "explanation": "Room berarti ruangan dan twelve adalah 12."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Kartu: Age: 16. Kalimat “I am sixteen” sesuai dengan kartu.",
+        "answer": true,
+        "explanation": "Age adalah umur. Sixteen menyatakan angka 16."
+      },
+      {
+        "prompt": "Kode: 20. Bentuk tulisannya adalah twelve.",
+        "answer": false,
+        "explanation": "20 adalah twenty; twelve adalah 12."
+      }
+    ],
+    "writing": "Data rekaan: umur 15. Lengkapi: I am ____.",
+    "hint": "Gunakan kata fifteen, bukan angka. Tidak perlu memberikan nomor telepon pribadi.",
+    "instructions": "Baca situasi pendeknya. Pilih jawaban sesuai informasi yang tersedia. Untuk bagian menulis, ikuti pola bantuan; boleh memakai identitas rekaan."
+  },
+  {
+    "legacy_title": "Keluarga dan Kata Kepunyaan",
+    "title": "Orang Terdekat dan Kata My",
+    "summary": "Mengenali hubungan sederhana dari perkenalan pendek.",
+    "minutes": 10,
+    "pairs": {
+      "ibu": "mother",
+      "ayah": "father",
+      "saudara perempuan": "sister",
+      "teman": "friend"
+    },
+    "mcqs": [
+      {
+        "prompt": "“This is my friend, Raka.” Siapa Raka bagi pembicara?",
+        "choices": [
+          "Teman",
+          "Ayah",
+          "Saudara perempuan"
+        ],
+        "answer": "Teman",
+        "explanation": "My friend berarti teman saya. Informasi hubungan disebut langsung dalam kalimat."
+      },
+      {
+        "prompt": "“This is my sister.” Pilih arti sister.",
+        "choices": [
+          "ibu",
+          "saudara perempuan",
+          "ayah"
+        ],
+        "answer": "saudara perempuan",
+        "explanation": "Sister berarti saudara perempuan; mother adalah ibu dan father adalah ayah."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "“My name is Tia” menyebut nama orang yang sedang berbicara.",
+        "answer": true,
+        "explanation": "My berarti milik saya. My name adalah nama saya."
+      }
+    ],
+    "writing": "Lengkapi dengan nama rekaan: This is my friend, ____.",
+    "hint": "This is berarti ini adalah. Kamu cukup mengisi satu nama.",
+    "instructions": "Baca situasi pendeknya. Pilih jawaban sesuai informasi yang tersedia. Untuk bagian menulis, ikuti pola bantuan; boleh memakai identitas rekaan."
+  },
+  {
+    "legacy_title": "Benda Sekitar, A/An, dan Bentuk Jamak",
+    "title": "Barang di Tas Belajar",
+    "summary": "Mengenali benda sehari-hari dan menyebut satu benda dengan pola bantuan.",
+    "minutes": 10,
+    "pairs": {
+      "buku": "book",
+      "tas": "bag",
+      "pena": "pen",
+      "ponsel": "phone"
+    },
+    "mcqs": [
+      {
+        "prompt": "Daftar barang: “a book, a pen”. Barang mana yang ada di daftar?",
+        "choices": [
+          "phone",
+          "bag",
+          "pen"
+        ],
+        "answer": "pen",
+        "explanation": "Pen ada dalam daftar. Phone dan bag tidak disebut."
+      },
+      {
+        "prompt": "Kamu menunjuk sebuah buku. Pilih kalimat yang sesuai.",
+        "choices": [
+          "This is a book.",
+          "This is a phone.",
+          "This is a bag."
+        ],
+        "answer": "This is a book.",
+        "explanation": "Book adalah buku. Pola This is a ... digunakan untuk menyebut satu benda."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Daftar: “a phone, a bag”. Buku tercantum dalam daftar.",
+        "answer": false,
+        "explanation": "Daftar hanya menyebut phone dan bag. Book tidak ada."
+      }
+    ],
+    "writing": "Pilih book atau pen. Lengkapi satu kalimat: This is a ____.",
+    "hint": "Untuk menyebut pena, pakai pen. Isi hanya satu kata.",
+    "instructions": "Baca situasi pendeknya. Pilih jawaban sesuai informasi yang tersedia. Untuk bagian menulis, ikuti pola bantuan; boleh memakai identitas rekaan."
+  },
+  {
+    "legacy_title": "Warna, Bentuk, dan Deskripsi",
+    "title": "Warna untuk Mengenali Barang",
+    "summary": "Membaca warna barang pada pesan kehilangan sederhana.",
+    "minutes": 10,
+    "pairs": {
+      "hitam": "black",
+      "biru": "blue",
+      "merah": "red",
+      "putih": "white"
+    },
+    "mcqs": [
+      {
+        "prompt": "Pesan: “My bag is black.” Tas mana yang dicari?",
+        "choices": [
+          "Tas biru",
+          "Tas hitam",
+          "Tas putih"
+        ],
+        "answer": "Tas hitam",
+        "explanation": "Black berarti hitam. Warna itulah yang disebut dalam pesan."
+      },
+      {
+        "prompt": "Label: “a blue pen”. Apa warna penanya?",
+        "choices": [
+          "red",
+          "white",
+          "blue"
+        ],
+        "answer": "blue",
+        "explanation": "Blue berarti biru; label menyebut warna sebelum nama benda."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "“My phone is white.” Ponsel pembicara berwarna merah.",
+        "answer": false,
+        "explanation": "White berarti putih. Merah adalah red."
+      }
+    ],
+    "writing": "Data: sebuah tas berwarna biru. Lengkapi: My bag is ____.",
+    "hint": "Gunakan blue. My bag berarti tas saya.",
+    "instructions": "Baca situasi pendeknya. Pilih jawaban sesuai informasi yang tersedia. Untuk bagian menulis, ikuti pola bantuan; boleh memakai identitas rekaan."
+  },
+  {
+    "legacy_title": "Letak Benda dan Preposisi",
+    "title": "Menemukan Barang",
+    "summary": "Memahami letak benda dengan in, on, dan under dalam kalimat pendek.",
+    "minutes": 10,
+    "pairs": {
+      "di dalam": "in",
+      "di atas permukaan": "on",
+      "di bawah": "under",
+      "meja": "desk"
+    },
+    "mcqs": [
+      {
+        "prompt": "“The pen is in the bag.” Di mana penanya?",
+        "choices": [
+          "Di bawah tas",
+          "Di dalam tas",
+          "Di atas tas"
+        ],
+        "answer": "Di dalam tas",
+        "explanation": "In menunjukkan di dalam. Kata setelah in menyebut tempatnya: the bag."
+      },
+      {
+        "prompt": "“The book is under the desk.” Pilih letak buku.",
+        "choices": [
+          "Di bawah meja",
+          "Di dalam tas",
+          "Di atas meja"
+        ],
+        "answer": "Di bawah meja",
+        "explanation": "Under berarti di bawah, dan desk berarti meja."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "“The phone is on the desk.” Ponsel ada di atas meja.",
+        "answer": true,
+        "explanation": "On the desk berarti di atas permukaan meja."
+      }
+    ],
+    "writing": "Data: buku ada di dalam tas. Lengkapi: The book is ____ the bag.",
+    "hint": "Pilih in, on, atau under. Kamu cukup mengisi satu kata.",
+    "instructions": "Baca situasi pendeknya. Pilih jawaban sesuai informasi yang tersedia. Untuk bagian menulis, ikuti pola bantuan; boleh memakai identitas rekaan."
+  },
+  {
+    "legacy_title": "Imperatives dan Instruksi Kelas",
+    "title": "Instruksi Pendek Saat Belajar",
+    "summary": "Memahami instruksi yang dipakai dalam kelas dan latihan online.",
+    "minutes": 10,
+    "pairs": {
+      "buka": "open",
+      "tutup": "close",
+      "baca": "read",
+      "tulis": "write"
+    },
+    "mcqs": [
+      {
+        "prompt": "Instruksi: “Write your name.” Apa yang diminta?",
+        "choices": [
+          "Membaca nama teman",
+          "Menutup buku",
+          "Menulis nama sendiri"
+        ],
+        "answer": "Menulis nama sendiri",
+        "explanation": "Write berarti tulis dan your name berarti nama kamu."
+      },
+      {
+        "prompt": "Instruksi: “Open your book.” Pilih tindakan yang sesuai.",
+        "choices": [
+          "Membuka buku",
+          "Menutup buku",
+          "Menulis nama"
+        ],
+        "answer": "Membuka buku",
+        "explanation": "Open berarti buka. Book adalah benda yang perlu dibuka."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "“Read the message” meminta kamu menutup pesan.",
+        "answer": false,
+        "explanation": "Read berarti baca. Close berarti tutup."
+      }
+    ],
+    "writing": "Kamu ingin meminta teman membaca pesan. Lengkapi: ____ the message.",
+    "hint": "Gunakan Read. Tidak perlu menulis kalimat tambahan.",
+    "instructions": "Baca situasi pendeknya. Pilih jawaban sesuai informasi yang tersedia. Untuk bagian menulis, ikuti pola bantuan; boleh memakai identitas rekaan."
+  },
+  {
+    "legacy_title": "Pakaian, Cuaca, dan Present Continuous",
+    "title": "Pakaian untuk Hari Ini",
+    "summary": "Menghubungkan kata cuaca dan pakaian dalam pesan yang sangat pendek.",
+    "minutes": 10,
+    "pairs": {
+      "jaket": "jacket",
+      "kaus": "T-shirt",
+      "hujan": "rain",
+      "dingin": "cold"
+    },
+    "mcqs": [
+      {
+        "prompt": "Pesan: “It is cold. Bring a jacket.” Apa yang perlu dibawa?",
+        "choices": [
+          "A book.",
+          "A jacket.",
+          "A pen."
+        ],
+        "answer": "A jacket.",
+        "explanation": "Bring a jacket meminta membawa jaket. Cold memberi konteks cuaca dingin."
+      },
+      {
+        "prompt": "Label barang: “a black T-shirt”. Barang apa ini?",
+        "choices": [
+          "Jaket putih",
+          "Tas hitam",
+          "Kaus hitam"
+        ],
+        "answer": "Kaus hitam",
+        "explanation": "T-shirt berarti kaus dan black berarti hitam."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "“It is cold” berarti cuacanya dingin.",
+        "answer": true,
+        "explanation": "Cold berarti dingin; kalimat ini memberi informasi cuaca."
+      }
+    ],
+    "writing": "Data: jaketmu hitam. Lengkapi: My jacket is ____.",
+    "hint": "Isi black. Fokus pada kata pakaian dan warna, belum perlu membuat kalimat tentang kegiatan yang sedang berlangsung.",
+    "instructions": "Baca situasi pendeknya. Pilih jawaban sesuai informasi yang tersedia. Untuk bagian menulis, ikuti pola bantuan; boleh memakai identitas rekaan."
+  },
+  {
+    "legacy_title": "Benda dan Bahasa di Kelas",
+    "title": "Meminta Bantuan di Kelas",
+    "summary": "Mengenali ungkapan pendek untuk meminta pengulangan atau bantuan.",
+    "minutes": 10,
+    "pairs": {
+      "tolong": "please",
+      "bantuan": "help",
+      "lagi": "again",
+      "pelan-pelan": "slowly"
+    },
+    "mcqs": [
+      {
+        "prompt": "Ucapan teman terlalu cepat. Pilih permintaan yang sesuai.",
+        "choices": [
+          "Slowly, please.",
+          "Goodbye.",
+          "My name is Nita."
+        ],
+        "answer": "Slowly, please.",
+        "explanation": "Slowly, please meminta lawan bicara berbicara lebih pelan."
+      },
+      {
+        "prompt": "Kamu belum mendengar sebuah kata. Pilih permintaan agar diulangi.",
+        "choices": [
+          "Thank you.",
+          "Again, please.",
+          "Good night."
+        ],
+        "answer": "Again, please.",
+        "explanation": "Again berarti lagi. Ditambah please, ungkapan ini menjadi permintaan singkat yang sopan."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "“Help, please” berarti pembicara sedang memperkenalkan nama.",
+        "answer": false,
+        "explanation": "Ungkapan ini meminta bantuan, bukan menyebut nama."
+      }
+    ],
+    "writing": "Lengkapi permintaan agar diulangi: Again, ____.",
+    "hint": "Gunakan please untuk membuat permintaan lebih sopan.",
+    "instructions": "Baca situasi pendeknya. Pilih jawaban sesuai informasi yang tersedia. Untuk bagian menulis, ikuti pola bantuan; boleh memakai identitas rekaan."
+  },
+  {
+    "legacy_title": "Tubuh dan Wajah",
+    "title": "Mengatakan Kondisi Sederhana",
+    "summary": "Memahami dan memakai ungkapan singkat tentang kondisi diri.",
+    "minutes": 10,
+    "pairs": {
+      "lelah": "tired",
+      "lapar": "hungry",
+      "haus": "thirsty",
+      "baik-baik saja": "fine"
+    },
+    "mcqs": [
+      {
+        "prompt": "“I am thirsty. Water, please.” Apa kondisi pembicara?",
+        "choices": [
+          "Lapar",
+          "Lelah",
+          "Haus"
+        ],
+        "answer": "Haus",
+        "explanation": "Thirsty berarti haus. Permintaan water mendukung informasi itu."
+      },
+      {
+        "prompt": "A: “How are you?” B: “I am fine.” Apa arti fine di sini?",
+        "choices": [
+          "Baik-baik saja",
+          "Lapar",
+          "Haus"
+        ],
+        "answer": "Baik-baik saja",
+        "explanation": "Fine dalam jawaban tentang kabar berarti baik-baik saja."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "“I am hungry” menyatakan bahwa pembicara lelah.",
+        "answer": false,
+        "explanation": "Hungry berarti lapar. Lelah adalah tired."
+      }
+    ],
+    "writing": "Data: kamu lelah. Lengkapi: I am ____.",
+    "hint": "Pakai tired. Satu kata sudah cukup.",
+    "instructions": "Baca situasi pendeknya. Pilih jawaban sesuai informasi yang tersedia. Untuk bagian menulis, ikuti pola bantuan; boleh memakai identitas rekaan."
+  },
+  {
+    "legacy_title": "Hewan Peliharaan dan Hewan Kebun",
+    "title": "Informasi pada Profil Singkat",
+    "summary": "Menemukan nama, kota, dan umur dari profil dua atau tiga baris.",
+    "minutes": 10,
+    "pairs": {
+      "kota": "city",
+      "umur": "age",
+      "siswa": "student",
+      "dari": "from"
+    },
+    "mcqs": [
+      {
+        "prompt": "Profil: “Name: Deni. City: Solo.” Di kota mana Deni tinggal menurut profil?",
+        "choices": [
+          "Solo",
+          "Deni",
+          "City"
+        ],
+        "answer": "Solo",
+        "explanation": "City adalah label kota. Isi setelahnya adalah Solo."
+      },
+      {
+        "prompt": "Profil: “I am Lala. I am sixteen.” Berapa umur Lala?",
+        "choices": [
+          "12",
+          "16",
+          "20"
+        ],
+        "answer": "16",
+        "explanation": "Sixteen menyatakan angka 16. Nama dan umur ada di dua kalimat berbeda."
+      },
+      {
+        "prompt": "Formulir meminta “City”. Data mana yang sesuai?",
+        "choices": [
+          "Fifteen",
+          "Nadia",
+          "Bandung"
+        ],
+        "answer": "Bandung",
+        "explanation": "Bandung adalah nama kota. Fifteen adalah angka dan Nadia adalah nama orang."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Profil: “Name: Sinta. Age: 15.” Nama peserta adalah Sinta.",
+        "answer": true,
+        "explanation": "Label Name diikuti Sinta; Age memberikan informasi umur."
+      }
+    ],
+    "writing": "Buat profil rekaan dengan dua kolom: Name: ____. City: ____.",
+    "hint": "Contoh pola: Name: Ardi. City: Malang. Tidak perlu memakai identitas asli.",
+    "instructions": "Baca situasi pendeknya. Pilih jawaban sesuai informasi yang tersedia. Untuk bagian menulis, ikuti pola bantuan; boleh memakai identitas rekaan."
+  },
+  {
+    "legacy_title": "Mainan, Permainan, dan Aktivitas",
+    "title": "Minat dan Waktu Luang",
+    "summary": "Mengenali kata minat dan memakai pola I like dengan bantuan.",
+    "minutes": 10,
+    "pairs": {
+      "musik": "music",
+      "film": "films",
+      "olahraga": "sports",
+      "permainan digital": "video games"
+    },
+    "mcqs": [
+      {
+        "prompt": "“I like music.” Apa yang disukai pembicara?",
+        "choices": [
+          "Film",
+          "Musik",
+          "Olahraga"
+        ],
+        "answer": "Musik",
+        "explanation": "Music berarti musik. I like menyatakan hal yang disukai."
+      },
+      {
+        "prompt": "Pesan: “I like films.” Pilih balasan yang menyatakan minat yang sama.",
+        "choices": [
+          "I like sports.",
+          "I like music.",
+          "I like films too."
+        ],
+        "answer": "I like films too.",
+        "explanation": "Too berarti juga. Balasan terakhir menyatakan bahwa kamu juga menyukai film."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "“I like sports” menyatakan pembicara menyukai olahraga.",
+        "answer": true,
+        "explanation": "Sports berarti olahraga; I like berarti saya suka."
+      }
+    ],
+    "writing": "Pilih satu minat dan lengkapi: I like ____.",
+    "hint": "Pilihan: music, films, sports, video games. Tulis satu kalimat.",
+    "instructions": "Baca situasi pendeknya. Pilih jawaban sesuai informasi yang tersedia. Untuk bagian menulis, ikuti pola bantuan; boleh memakai identitas rekaan."
+  },
+  {
+    "legacy_title": "Makanan dan Minuman Pertama",
+    "title": "Pesanan Singkat di Kantin",
+    "summary": "Membaca menu pendek dan meminta satu makanan atau minuman.",
+    "minutes": 10,
+    "pairs": {
+      "air": "water",
+      "teh": "tea",
+      "nasi": "rice",
+      "roti": "bread"
+    },
+    "mcqs": [
+      {
+        "prompt": "Menu: “Tea — Rp5.000. Water — Rp3.000.” Apa harga water?",
+        "choices": [
+          "Rp3.000",
+          "Rp5.000",
+          "Rp8.000"
+        ],
+        "answer": "Rp3.000",
+        "explanation": "Cari baris Water. Harga setelahnya Rp3.000; Tea memiliki harga berbeda."
+      },
+      {
+        "prompt": "Kamu ingin meminta teh. Pilih pesanan singkatnya.",
+        "choices": [
+          "Rice, please.",
+          "Tea, please.",
+          "Water, please."
+        ],
+        "answer": "Tea, please.",
+        "explanation": "Tea berarti teh. Nama minuman diikuti please cukup untuk latihan permintaan singkat ini."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Pesanan “Rice, please” meminta roti.",
+        "answer": false,
+        "explanation": "Rice berarti nasi. Bread berarti roti."
+      }
+    ],
+    "writing": "Kamu ingin air. Lengkapi pesanan: ____, please.",
+    "hint": "Isi Water. Tidak perlu membahas istilah countable atau uncountable untuk menjawab pesanan ini.",
+    "instructions": "Baca situasi pendeknya. Pilih jawaban sesuai informasi yang tersedia. Untuk bagian menulis, ikuti pola bantuan; boleh memakai identitas rekaan."
+  },
+  {
+    "legacy_title": "Kegiatan Rumah dan Taman",
+    "title": "Hari dan Jadwal Belajar",
+    "summary": "Mengambil informasi hari dari jadwal yang sangat pendek.",
+    "minutes": 10,
+    "pairs": {
+      "Senin": "Monday",
+      "Rabu": "Wednesday",
+      "Sabtu": "Saturday",
+      "Minggu": "Sunday"
+    },
+    "mcqs": [
+      {
+        "prompt": "Jadwal: “English — Saturday.” Hari apa kelas bahasa Inggris?",
+        "choices": [
+          "Minggu",
+          "Senin",
+          "Sabtu"
+        ],
+        "answer": "Sabtu",
+        "explanation": "Saturday berarti Sabtu; nama hari langsung mengikuti nama kelas."
+      },
+      {
+        "prompt": "Pesan: “See you on Monday.” Kapan kalian bertemu?",
+        "choices": [
+          "Senin",
+          "Rabu",
+          "Minggu"
+        ],
+        "answer": "Senin",
+        "explanation": "Monday adalah Senin. On dipakai sebelum nama hari."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Jadwal: “English — Wednesday.” Kelas bahasa Inggris ada pada Minggu.",
+        "answer": false,
+        "explanation": "Wednesday adalah Rabu, sedangkan Minggu adalah Sunday."
+      }
+    ],
+    "writing": "Data: kelas bahasa Inggris pada Sabtu. Lengkapi: English: ____.",
+    "hint": "Isi Saturday. Perhatikan huruf kapital pada awal nama hari.",
+    "instructions": "Baca situasi pendeknya. Pilih jawaban sesuai informasi yang tersedia. Untuk bagian menulis, ikuti pola bantuan; boleh memakai identitas rekaan."
+  },
+  {
+    "legacy_title": "Review Terpadu Pre-A1 Starters",
+    "title": "Review: Bergabung dengan Kelas Baru",
+    "summary": "Memakai nama, angka, instruksi, dan pesan pendek dalam satu situasi kelas baru.",
+    "minutes": 10,
+    "pairs": {
+      "nama": "name",
+      "kelas": "class",
+      "buku": "book",
+      "Sabtu": "Saturday"
+    },
+    "mcqs": [
+      {
+        "prompt": "Pesan: “Hi, I am Maya. English class: Saturday. Bring a book.” Siapa pengirim pesan?",
+        "choices": [
+          "Maya",
+          "Saturday",
+          "English"
+        ],
+        "answer": "Maya",
+        "explanation": "I am Maya memperkenalkan nama. Saturday adalah hari dan English adalah bahasa/mata pelajaran."
+      },
+      {
+        "prompt": "Pesan: “English class: Saturday. Bring a book.” Apa yang perlu dibawa?",
+        "choices": [
+          "A phone.",
+          "A book.",
+          "A jacket."
+        ],
+        "answer": "A book.",
+        "explanation": "Bring a book meminta membawa buku. Barang lain tidak disebut."
+      },
+      {
+        "prompt": "Kartu: “Name: Rafi. Age: 16.” Pilih perkenalan yang sesuai.",
+        "choices": [
+          "I am Rafi. I am fifteen.",
+          "I am Maya. I am sixteen.",
+          "I am Rafi. I am sixteen."
+        ],
+        "answer": "I am Rafi. I am sixteen.",
+        "explanation": "Nama dan umur harus sama-sama sesuai: Rafi dan sixteen (16)."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Pesan: “English class: Saturday.” Kelas berlangsung pada Minggu.",
+        "answer": false,
+        "explanation": "Saturday adalah Sabtu. Sunday baru berarti Minggu."
+      }
+    ],
+    "writing": "Isi balasan pendek dengan bantuan ini: Hi, I am ____. See you on Saturday.",
+    "hint": "Isi satu nama rekaan. Setelah itu baca dua kalimatmu; kalimat kedua menyatakan akan bertemu pada Sabtu.",
+    "instructions": "Baca situasi pendeknya. Pilih jawaban sesuai informasi yang tersedia. Untuk bagian menulis, ikuti pola bantuan; boleh memakai identitas rekaan."
+  }
+]

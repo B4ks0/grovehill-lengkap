@@ -1,0 +1,99 @@
+{% extends "panel/base.html" %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <h1 class="h4 mb-0">{% include 'panel/_nav_icon.html' with icon=icon|default:'file' %} {{ title }}</h1>
+  <div>
+    {% if slug == 'publications' %}<a href="{% url 'panel:read' slug obj.pk %}" class="btn btn-success btn-sm"><span class="panel-icon icon-book" aria-hidden="true"></span> Read</a>{% endif %}
+    {% if slug == 'students' %}<button type="button" class="btn btn-warning btn-sm" data-bs-toggle="collapse" data-bs-target="#reset-pass"><span class="panel-icon icon-key" aria-hidden="true"></span> Reset password</button>{% endif %}
+    <a href="{% url 'panel:edit' slug obj.pk %}" class="btn btn-primary btn-sm">Edit</a>
+    <a href="{% url 'panel:delete' slug obj.pk %}" class="btn btn-outline-danger btn-sm">Delete</a>
+    <a href="{% url 'panel:list' slug %}" class="btn btn-outline-secondary btn-sm">← List</a>
+  </div>
+</div>
+
+{% if slug == 'students' %}
+<div class="collapse mb-3" id="reset-pass">
+  <div class="card card-body border-warning-subtle shadow-sm">
+    <form method="post" action="{% url 'panel:student_reset_password' obj.pk %}"
+          onsubmit="return confirm('Reset password login LMS murid ini? Password lama tidak bisa dipakai lagi setelah ini.');">
+      {% csrf_token %}
+      <p class="small text-secondary mb-2">
+        Reset password login murid ke LMS. Kosongkan untuk pakai <strong>default konvensi</strong>
+        (panggilan + <code>123</code>). Berlaku langsung + tersinkron ke sistem.
+      </p>
+      <div class="d-flex flex-wrap gap-2 align-items-center">
+        <input type="text" name="new_password" class="form-control form-control-sm" style="max-width:16rem"
+               placeholder="Password baru (kosong = default)" autocomplete="off">
+        <button class="btn btn-sm btn-warning"><span class="panel-icon icon-key" aria-hidden="true"></span> Reset sekarang</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endif %}
+
+{% if slug == 'students' %}{% include 'panel/_student_free_months.html' %}{% endif %}
+<div class="row g-3">
+  <div class="col-lg-7">
+    <div class="card shadow-sm">
+      <div class="card-header bg-body fw-semibold">Detail</div>
+      <div class="table-wrap">
+        <table class="table table-sm mb-0">
+          {% for d in details %}
+          <tr>
+            <th class="text-secondary" style="width:34%">{{ d.label }}</th>
+            <td style="white-space:normal">
+              {% if d.article %}
+                <a href="{% url 'panel:read' slug obj.pk %}" class="btn btn-sm btn-success">
+                  <span class="panel-icon icon-book" aria-hidden="true"></span> Open article ({{ d.article|length }} block{{ d.article|length|pluralize }})</a>
+              {% elif d.json %}
+                <div class="json-box border rounded bg-body-tertiary">
+                  <div class="d-flex justify-content-between align-items-center px-2 py-1 border-bottom">
+                    <span class="text-secondary" style="font-size:.72rem">JSON · read-only</span>
+                    <button type="button" class="btn btn-sm btn-outline-secondary py-0 copy-json" style="font-size:.72rem">Copy</button>
+                  </div>
+                  <pre class="small mb-0 p-2" style="white-space:pre-wrap;word-break:break-word;max-height:300px;overflow:auto">{{ d.json }}</pre>
+                </div>
+              {% elif d.finance_student_id %}
+                <a href="{% url 'panel:keuangan_murid_detail' d.finance_student_id %}">{{ d.text }}</a>
+              {% elif d.link %}
+                <a href="{% url 'panel:detail' d.link.0 d.link.1 %}">{{ d.text }}</a>
+              {% elif d.badge %}
+                <span class="badge text-bg-{{ d.badge }}">{{ d.text }}</span>
+              {% else %}{{ d.text|linebreaksbr }}{% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-5">
+    {% for c in children %}
+    <div class="card shadow-sm mb-3">
+      <div class="card-header bg-body d-flex justify-content-between align-items-center">
+        <span class="fw-semibold">{{ c.title }} <span class="badge text-bg-secondary">{{ c.count }}</span></span>
+        {% if c.count %}<a class="small" href="{% url 'panel:list' c.slug %}?{{ c.filter }}">view all</a>{% endif %}
+      </div>
+      {% if c.items %}
+      <ul class="list-group list-group-flush">
+        {% for item in c.items %}
+        <li class="list-group-item py-2">
+          <a href="{% url 'panel:detail' c.slug item.pk %}" class="text-decoration-none">#{{ item.pk }} · {{ item|truncatechars:60 }}</a>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}<div class="card-body text-secondary small py-2">Empty.</div>{% endif %}
+    </div>
+    {% empty %}
+    <div class="text-secondary small">No related data.</div>
+    {% endfor %}
+  </div>
+</div>
+<script>
+  document.querySelectorAll('.copy-json').forEach(btn => {
+    btn.onclick = () => navigator.clipboard.writeText(btn.closest('.json-box').querySelector('pre').textContent)
+      .then(() => { PanelIcons.label(btn, 'check', 'Copied'); setTimeout(() => btn.textContent = 'Copy', 1500); });
+  });
+</script>
+{% endblock %}

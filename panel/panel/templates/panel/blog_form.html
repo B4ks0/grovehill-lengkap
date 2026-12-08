@@ -1,0 +1,12 @@
+{% extends 'panel/base.html' %}
+{% block content %}
+<a href="{% url 'panel:blog_board' %}" class="text-decoration-none">← Daftar blog</a>
+<h1 class="h3 mt-3">{{ title }}</h1>
+<p class="text-secondary">Tulis ringkasan dengan kata sendiri. Pisahkan fakta dari sumber dan penjelasan Grovehill. Isi draf aman disimpan sebelum dipublikasikan.</p>
+{% if article.pk and article.status == 'published' %}<a href="https://grovehill.co.id/blog/{{ article.slug }}" target="_blank" rel="noopener" class="btn btn-sm btn-outline-secondary mb-3">Buka alamat publik <span class="panel-icon icon-external" aria-hidden="true"></span></a>{% endif %}
+<form method="post">{% csrf_token %}{{ form.non_field_errors }}
+<div class="card p-3 p-md-4 mb-3">{% for field in form %}<div class="mb-3">{% if field.name == 'is_featured' %}<div class="form-check">{{ field }}<label class="form-check-label" for="{{ field.id_for_label }}">{{ field.label }}</label></div>{% else %}<label class="form-label fw-semibold" for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% endif %}{% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}<div class="text-danger small">{{ field.errors }}</div></div>{% endfor %}</div>
+<div class="card p-3 p-md-4 mb-3"><h2 class="h5">Rujukan sumber</h2><p class="small text-secondary">Minimal satu sumber untuk terbit. Setelah menyimpan, satu baris baru tersedia untuk menambah sumber berikutnya. Tanggal terbit sumber boleh kosong jika tidak diketahui.</p>{{ sources.management_form }}<div class="text-danger">{{ sources.non_form_errors }}</div>{% for source in sources %}<fieldset class="border rounded p-3 mb-3"><legend class="float-none w-auto fs-6 px-2">Sumber {{ forloop.counter }}</legend>{{ source.non_field_errors }}{% for hidden in source.hidden_fields %}{{ hidden }}{% endfor %}<div class="row g-3">{% for field in source.visible_fields %}<div class="col-md-6"><label class="form-label small" for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}<div class="text-danger small">{{ field.errors }}</div></div>{% endfor %}</div></fieldset>{% endfor %}</div>
+<button class="btn btn-success px-4" type="submit">Simpan artikel</button>
+</form>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% for pagination in pagination_sections %}
+{% if pagination.page.paginator.num_pages > 1 %}
+<nav class="d-flex align-items-center justify-content-between flex-wrap gap-2 mt-3 mb-3" aria-label="Pagination {{ pagination.label }}">
+  <small class="text-secondary">{{ pagination.label }} · {{ pagination.page.start_index }}–{{ pagination.page.end_index }} dari {{ pagination.page.paginator.count }}</small>
+  <div class="d-flex align-items-center flex-wrap gap-1">
+    {% if pagination.previous %}<a class="btn btn-sm btn-outline-secondary" href="{{ pagination.previous }}" aria-label="Halaman sebelumnya {{ pagination.label }}">‹</a>{% endif %}
+    {% for n in pagination.numbers %}<a class="btn btn-sm {% if n.active %}btn-success{% else %}btn-outline-secondary{% endif %}" href="{{ n.url }}" {% if n.active %}aria-current="page"{% endif %}>{{ n.number }}</a>{% endfor %}
+    {% if pagination.next %}<a class="btn btn-sm btn-outline-secondary" href="{{ pagination.next }}" aria-label="Halaman berikutnya {{ pagination.label }}">›</a>{% endif %}
+  </div>
+</nav>
+{% endif %}
+{% endfor %}

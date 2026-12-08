@@ -1,0 +1,111 @@
+{% extends "panel/base.html" %}
+{% block content %}
+<div class="mb-2"><a href="{% url 'panel:classgroup' %}" class="text-decoration-none">&larr; Kelompok Kelas</a></div>
+<h1 class="h4 mb-1"><span class="panel-icon icon-layers" aria-hidden="true"></span> Perpustakaan Template</h1>
+<p class="text-secondary small mb-4">
+  "Resep" tugas &amp; materi yang bisa dipakai berulang ke kelompok mana pun.
+  Template hanya <strong>sumber salinan awal</strong> — begitu diberikan ke kelompok, ia jadi tugas/materi milik-kelompok biasa dan tak terhubung lagi ke template ini (aman, tak mengubah yang sudah dibuat).
+</p>
+
+<div class="row g-4">
+  <!-- ===== Template TUGAS ===== -->
+  <div class="col-12 col-lg-6">
+    <div class="card shadow-sm">
+      <div class="card-header bg-white fw-semibold"><span class="panel-icon icon-edit" aria-hidden="true"></span> Template Tugas ({{ tugas.paginator.count }})</div>
+      <div class="card-body">
+        <form method="post" action="{% url 'panel:template_add' %}">
+          {% csrf_token %}
+          <input type="hidden" name="kind" value="tugas">
+          <div class="row g-2">
+            <div class="col-12"><input name="title" class="form-control form-control-sm" placeholder="Judul template tugas *" required maxlength="300"></div>
+            <div class="col-6">
+              <select name="assignment_type" class="form-select form-select-sm">
+                {% for t in task_types %}<option value="{{ t }}">{{ t }}</option>{% endfor %}
+              </select>
+            </div>
+            <div class="col-6"><input name="skill_focus" class="form-control form-control-sm" placeholder="Skill focus (mis. Writing)"></div>
+            <div class="col-12"><textarea name="brief" class="form-control form-control-sm" rows="2" placeholder="Instruksi / brief tugas"></textarea></div>
+            <div class="col-6"><label class="form-label small mb-0">Poin</label><input type="number" name="points" class="form-control form-control-sm" value="10" min="0"></div>
+            <div class="col-6"><label class="form-label small mb-0">Estimasi menit</label><input type="number" name="estimated_minutes" class="form-control form-control-sm" value="15" min="1"></div>
+          </div>
+          <button class="btn btn-sm btn-primary mt-3">+ Simpan template tugas</button>
+        </form>
+
+        {% if tugas %}
+        <hr>
+        <ul class="list-group list-group-flush">
+          {% for t in tugas %}
+          <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+            <span>{{ t.title }} <span class="badge text-bg-light">{{ t.assignment_type }}</span>
+              {% if t.skill_focus %}<span class="text-secondary small">· {{ t.skill_focus }}</span>{% endif %}
+              <span class="text-secondary small">· {{ t.points }} poin</span></span>
+            <span class="d-flex gap-1">
+              <a href="{% url 'panel:template_edit' t.id %}" class="btn btn-sm btn-outline-secondary py-0">edit</a>
+              <form method="post" action="{% url 'panel:template_delete' t.id %}"
+                    onsubmit="return confirm('Hapus template &quot;{{ t.title }}&quot;? Tugas yang sudah terlanjur dibuat TIDAK terpengaruh.');">
+                {% csrf_token %}<button class="btn btn-sm btn-outline-danger py-0">hapus</button>
+              </form>
+            </span>
+          </li>
+          {% endfor %}
+        </ul>
+        {% else %}
+        <p class="text-secondary small mt-3 mb-0">Belum ada template tugas. Buat di atas, atau klik "<span class="panel-icon icon-star" aria-hidden="true"></span> jadikan template" pada tugas kelompok yang sudah ada.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Template MATERI ===== -->
+  <div class="col-12 col-lg-6">
+    <div class="card shadow-sm">
+      <div class="card-header bg-white fw-semibold"><span class="panel-icon icon-book" aria-hidden="true"></span> Template Materi / Pertemuan ({{ materi.paginator.count }})</div>
+      <div class="card-body">
+        <form method="post" action="{% url 'panel:template_add' %}">
+          {% csrf_token %}
+          <input type="hidden" name="kind" value="materi">
+          <div class="row g-2">
+            <div class="col-12"><input name="title" class="form-control form-control-sm" placeholder="Judul pertemuan/materi *" required maxlength="300"></div>
+            <div class="col-12">
+              <label class="form-label small mb-0">Isi materi — <span class="text-success">JSON blok (format resmi)</span></label>
+              <textarea id="tpl_materi_content" name="content_text" class="form-control form-control-sm" rows="6" style="font-family:monospace" spellcheck="false" placeholder='[&#10;  {"type":"paragraph","text":"Paragraf pembuka."},&#10;  {"type":"subheading","text":"Subjudul"},&#10;  {"type":"image","url":"(pakai tombol upload di bawah)","size":"medium"},&#10;  {"type":"list","items":["poin satu","poin dua"]},&#10;  {"type":"quote","text":"Kutipan","source":"Sumber"},&#10;  {"type":"question","text":"Pertanyaan refleksi"}&#10;]'></textarea>
+              <div class="form-text">
+                Wajib <strong>JSON blok resmi</strong> (sama seperti materi/tugas). Tipe blok: <code>heading</code>, <code>subheading</code>, <code>paragraph</code>, <code>list</code> (pakai <code>items</code>), <code>quote</code> (opsional <code>source</code>), <code>question</code>, <code>image</code> (pakai <code>url</code>).
+                Dilarang format markdown (<code>##</code>, <code>-</code>, <code>**</code>). Kalau ditulis teks polos, tiap paragraf (dipisah baris kosong) otomatis jadi 1 blok paragraph.
+              </div>
+              {% include 'panel/_materi_image_widget.html' with widget_target='tpl_materi_content' %}
+            </div>
+            <div class="col-12"><input name="aktivitas" class="form-control form-control-sm" placeholder="Aktivitas / latihan (opsional)"></div>
+            <div class="col-12"><textarea name="pr" class="form-control form-control-sm" rows="2" placeholder="PR / homework (opsional)"></textarea></div>
+            <div class="col-12"><input name="rencana_berikutnya" class="form-control form-control-sm" placeholder="Rencana berikutnya (opsional)"></div>
+            <div class="col-6"><label class="form-label small mb-0">Estimasi menit</label><input type="number" name="estimated_minutes" class="form-control form-control-sm" value="45" min="1"></div>
+          </div>
+          <button class="btn btn-sm btn-primary mt-3">+ Simpan template materi</button>
+        </form>
+
+        {% if materi %}
+        <hr>
+        <ul class="list-group list-group-flush">
+          {% for t in materi %}
+          <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+            <span>{{ t.title }} <span class="badge text-bg-light">materi</span>
+              <span class="text-secondary small">· {{ t.estimated_minutes }} mnt</span></span>
+            <span class="d-flex gap-1">
+              <a href="{% url 'panel:template_edit' t.id %}" class="btn btn-sm btn-outline-secondary py-0">edit</a>
+              <form method="post" action="{% url 'panel:template_delete' t.id %}"
+                    onsubmit="return confirm('Hapus template &quot;{{ t.title }}&quot;? Materi yang sudah terlanjur dibuat TIDAK terpengaruh.');">
+                {% csrf_token %}<button class="btn btn-sm btn-outline-danger py-0">hapus</button>
+              </form>
+            </span>
+          </li>
+          {% endfor %}
+        </ul>
+        {% else %}
+        <p class="text-secondary small mt-3 mb-0">Belum ada template materi. Buat di atas, atau klik "<span class="panel-icon icon-star" aria-hidden="true"></span> jadikan template" pada pertemuan kelompok yang sudah ada.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% include 'panel/_pagination.html' %}
+{% endblock %}

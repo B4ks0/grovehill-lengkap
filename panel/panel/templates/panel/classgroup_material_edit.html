@@ -1,0 +1,31 @@
+{% extends "panel/base.html" %}
+{% block content %}
+<div class="mb-3"><a href="{% url 'panel:classgroup_detail' g.id %}" class="text-decoration-none">&larr; {{ g.name }}</a></div>
+<h1 class="h4 mb-1"><span class="panel-icon icon-edit" aria-hidden="true"></span> Edit Pertemuan (Materi)</h1>
+<p class="text-secondary small mb-3">Perubahan otomatis berlaku untuk <strong>{{ count }} murid</strong> di kelompok ini.</p>
+<form method="post" style="max-width:44rem">
+  {% csrf_token %}
+  <input type="hidden" name="old_title" value="{{ old_title }}">
+  <div class="row g-2">
+    <div class="col-8"><label class="form-label small mb-0">Judul pertemuan *</label>
+      <input name="title" class="form-control form-control-sm" required maxlength="300" value="{{ form.title }}"></div>
+    <div class="col-4"><label class="form-label small mb-0">Tanggal</label>
+      <input type="date" name="tanggal" class="form-control form-control-sm" value="{{ form.tanggal }}"></div>
+    <div class="col-12">{% include 'panel/_session_library_picker.html' %}</div>
+    {% if legacy_material %}
+    <div class="col-12"><div class="alert alert-warning mb-0">Pertemuan ini masih memakai materi lama yang belum ada di Pustaka.
+      <button class="btn btn-sm btn-warning ms-2" type="submit" form="promote-legacy-form">Pindahkan ke Pustaka</button>
+    </div></div>
+    {% endif %}
+    <div class="col-12"><label class="form-label small mb-0">Aktivitas</label>
+      <input name="aktivitas" class="form-control form-control-sm" value="{{ form.aktivitas }}"></div>
+    <div class="col-12"><label class="form-label small mb-0">PR / homework</label>
+      <textarea name="pr" class="form-control form-control-sm" rows="2">{{ form.pr }}</textarea></div>
+    <div class="col-12"><label class="form-label small mb-0">Rencana pertemuan berikutnya</label>
+      <input name="rencana_berikutnya" class="form-control form-control-sm" value="{{ form.rencana_berikutnya }}"></div>
+  </div>
+  <button class="btn btn-primary btn-sm mt-3">Simpan ke {{ count }} murid</button>
+  <a href="{% url 'panel:classgroup_detail' g.id %}" class="btn btn-secondary btn-sm mt-3">Batal</a>
+</form>
+{% if legacy_material %}<form id="promote-legacy-form" method="post" action="{% url 'panel:session_promote_legacy' session.id %}" onsubmit="return confirm('Buat materi Pustaka dari isi lama, tautkan, lalu kosongkan salinan lama?');">{% csrf_token %}</form>{% endif %}
+{% endblock %}

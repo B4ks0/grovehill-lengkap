@@ -1,0 +1,142 @@
+{% extends "panel/base.html" %}
+{% load dash %}
+{% block content %}
+<style>
+  .fin{--c-in:#2a78d6;--c-sisa:#eb6834;--c-out:#6250d6;--c-line:#dbe2ed;--c-muted:#5b6b82}
+  .fin .kpi{background:#fff;border:1px solid var(--c-line);border-radius:14px;padding:14px 16px;height:100%}
+  .fin .kpi-label{font-size:12px;color:var(--c-muted);font-weight:600}
+  .fin .kpi-num{font-size:22px;font-weight:700;color:#173157;line-height:1.25;margin-top:4px;font-variant-numeric:tabular-nums}
+  .fin .kpi-sub{font-size:12px;color:var(--c-muted);margin-top:2px}
+  .fin .sec{background:#fff;border:1px solid var(--c-line);border-radius:16px;padding:18px;margin-bottom:20px}
+  .fin .sec h2{font-size:16px;margin:0 0 12px}
+  .fin .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .fin table{font-size:13px}.fin td,.fin th{max-width:none}
+  .fin .wrap td:first-child{white-space:normal}
+  .fin .chart{display:flex;align-items:flex-end;gap:8px;height:200px;border-bottom:1px solid var(--c-line);padding:0 4px}
+  .fin .grp{flex:1 1 0;min-width:0;height:100%;display:flex;align-items:flex-end;justify-content:center;gap:3px;position:relative;outline:none}
+  .fin .bar{width:16px;max-width:42%;display:flex;flex-direction:column-reverse;gap:2px;height:100%;justify-content:flex-start}
+  .fin .bar>div:last-child{border-radius:4px 4px 0 0}
+  .fin .xl{display:flex;gap:8px;padding:4px 4px 0;overflow:hidden}.fin .xl span{flex:1 1 0;min-width:0;overflow:hidden;text-align:center;font-size:10.5px;color:var(--c-muted);white-space:nowrap}
+  .fin .tip{display:none;position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);z-index:5;background:#182740;color:#fff;font-size:12px;line-height:1.5;border-radius:8px;padding:8px 10px;white-space:nowrap;pointer-events:none}
+  .fin .grp:hover .tip,.fin .grp:focus .tip{display:block}
+  .fin .grp:first-child .tip{left:0;transform:none}.fin .grp:last-child .tip{left:auto;right:0;transform:none}
+  .fin .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--c-muted);margin-bottom:8px}
+  .fin .sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+  .fin .prog{height:8px;background:#fbe3d8;border-radius:4px;overflow:hidden;min-width:80px}.fin .prog>div{height:100%;background:var(--c-in)}
+  .fin .hb{height:8px;background:#ece9fb;border-radius:4px;overflow:hidden;min-width:80px}.fin .hb>div{height:100%;background:var(--c-out)}
+  .fin .tag{display:inline-block;font-size:11px;border-radius:10px;padding:1px 8px;background:#edf1f7;color:#41526b}
+  .fin .tag.warn{background:#fdecd0;color:#8a5300}.fin .tag.bad{background:#fbe0de;color:#9c2b26}
+  .fin .scroll{max-height:360px;overflow-y:auto}
+  @media(max-width:575px){.fin .kpi-num{font-size:18px}.fin .sec{padding:14px}.fin .chart,.fin .xl{gap:3px}.fin .xl span{font-size:9px}.fin .grp{gap:1px}}
+</style>
+<div class="fin">
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-2">
+  <div>
+    <h1 class="h3 mb-1">💰 Keuangan</h1>
+    <div class="text-secondary small">Periode: <strong>{{ per.label }}</strong> · data langsung dari database Hostinger saat halaman dibuka</div>
+  </div>
+  <div class="d-flex flex-wrap gap-2">
+    <a href="{% url 'panel:keuangan_murid' %}" class="btn btn-sm btn-light border">👤 Per murid</a>
+    <a href="{% url 'panel:pengeluaran' %}?{{ qs }}" class="btn btn-sm btn-light border">🧾 Pengeluaran</a>
+    <a href="{% url 'panel:pengeluaran_add' %}" class="btn btn-sm btn-light border">➕ Catat pengeluaran</a>
+    <a href="{% url 'panel:keuangan_unduh' %}?{{ qs }}" class="btn btn-sm btn-outline-primary">⬇ Unduh Excel (CSV)</a>
+    <a href="{% url 'panel:keuangan_cetak' %}?{{ qs }}" target="_blank" class="btn btn-sm btn-outline-primary">🖨 Cetak / PDF</a>
+  </div>
+</div>
+{% include 'panel/_periode_filter.html' %}
+
+<div class="row g-3 mb-4">
+  <div class="col-6 col-lg-4 col-xxl-2"><div class="kpi"><div class="kpi-label">Ditagih</div><div class="kpi-num">{{ total.ditagih|rp }}</div><div class="kpi-sub">{{ total.n }} tagihan</div></div></div>
+  <div class="col-6 col-lg-4 col-xxl-2"><div class="kpi"><div class="kpi-label">Diterima</div><div class="kpi-num" style="color:#1c5cab">{{ total.diterima|rp }}</div><div class="kpi-sub">{{ total.pct }}% dari yang ditagih · {{ total.lunas }}/{{ total.n }} lunas{% if total.gratis %} (termasuk {{ total.gratis }} gratis){% endif %}</div></div></div>
+  <div class="col-6 col-lg-4 col-xxl-2"><div class="kpi"><div class="kpi-label">Belum dibayar</div><div class="kpi-num" style="color:#b4461a">{{ total.sisa|rp }}</div><div class="kpi-sub">dalam periode ini</div></div></div>
+  <div class="col-6 col-lg-4 col-xxl-2"><div class="kpi"><div class="kpi-label">Pengeluaran</div><div class="kpi-num" style="color:#4a3aa7">{{ total.keluar|rp }}</div><div class="kpi-sub">{{ keluar|length }} catatan</div></div></div>
+  <div class="col-12 col-lg-8 col-xxl-4"><div class="kpi" style="{% if total.laba < 0 %}border-color:#f2b8b5{% else %}border-color:#b9d6f5{% endif %}"><div class="kpi-label">Laba bersih (diterima − pengeluaran)</div><div class="kpi-num" style="font-size:28px;{% if total.laba < 0 %}color:#9c2b26{% endif %}">{% if total.laba < 0 %}−{% endif %}{{ total.laba|rp_abs }}</div><div class="kpi-sub">{% if not keluar %}Belum ada pengeluaran tercatat di periode ini — laba = pemasukan.{% else %}Margin {{ total.laba|persen:total.diterima }} dari pemasukan.{% endif %}</div></div></div>
+</div>
+
+<section class="sec">
+  <h2>Arus kas per bulan</h2>
+  <div class="legend"><span><span class="sw" style="background:var(--c-in)"></span>Diterima</span><span><span class="sw" style="background:var(--c-sisa)"></span>Belum dibayar</span><span><span class="sw" style="background:var(--c-out)"></span>Pengeluaran</span></div>
+  {% if per_bulan %}
+  <div class="chart" role="img" aria-label="Grafik pemasukan dan pengeluaran per bulan">
+    {% for b in per_bulan %}
+    <div class="grp" tabindex="0">
+      <div class="bar"><div style="height:{{ b.h_terima }}%;background:var(--c-in)"></div>{% if b.sisa %}<div style="height:{{ b.h_sisa }}%;background:var(--c-sisa)"></div>{% endif %}</div>
+      <div class="bar"><div style="height:{{ b.h_keluar }}%;background:var(--c-out)"></div></div>
+      <div class="tip"><b>{{ b.nama }}</b><br>Diterima {{ b.diterima|rp }}<br>Belum dibayar {{ b.sisa|rp }}<br>Pengeluaran {{ b.keluar|rp }}<br>Laba {{ b.laba|rp_signed }}</div>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="xl">{% for b in per_bulan %}<span>{{ b.pendek }}</span>{% endfor %}</div>
+  {% endif %}
+  <div class="table-responsive mt-3">
+  <table class="table table-sm align-middle mb-0">
+    <thead><tr><th>Bulan</th><th class="num">Ditagih</th><th class="num">Diterima</th><th class="num">Belum dibayar</th><th class="num">Lunas</th><th class="num">Pengeluaran</th><th class="num">Laba</th></tr></thead>
+    <tbody>
+    {% for b in per_bulan %}
+      <tr><td>{{ b.nama }}</td><td class="num">{{ b.ditagih|rp }}</td><td class="num">{{ b.diterima|rp }}</td><td class="num">{% if b.sisa %}<span class="text-danger">{{ b.sisa|rp }}</span>{% else %}—{% endif %}</td><td class="num">{{ b.lunas }}/{{ b.n }}</td><td class="num">{{ b.keluar|rp }}</td><td class="num fw-semibold{% if b.laba < 0 %} text-danger{% endif %}">{{ b.laba|rp_signed }}</td></tr>
+    {% empty %}<tr><td colspan="7" class="text-secondary">Tidak ada data di periode ini.</td></tr>{% endfor %}
+    </tbody>
+    {% if per_bulan %}<tfoot class="fw-semibold"><tr><td>Total</td><td class="num">{{ total.ditagih|rp }}</td><td class="num">{{ total.diterima|rp }}</td><td class="num">{{ total.sisa|rp }}</td><td class="num">{{ total.lunas }}/{{ total.n }}</td><td class="num">{{ total.keluar|rp }}</td><td class="num">{{ total.laba|rp_signed }}</td></tr></tfoot>{% endif %}
+  </table>
+  </div>
+</section>
+
+<div class="row g-3">
+  <div class="col-xl-6">
+    <section class="sec h-100">
+      <h2>Per program</h2>
+      <div class="table-responsive"><table class="table table-sm align-middle mb-0">
+        <thead><tr><th>Program</th><th class="num">Ditagih</th><th class="num">Diterima</th><th class="num">Sisa</th><th style="width:28%">Terkumpul</th></tr></thead>
+        <tbody>{% for p in per_program %}<tr><td>{{ p.nama }}</td><td class="num">{{ p.ditagih|rp }}</td><td class="num">{{ p.diterima|rp }}</td><td class="num">{{ p.sisa|rp }}</td><td><div class="prog"><div style="width:{{ p.pct }}%"></div></div><span class="small text-secondary">{{ p.pct }}%</span></td></tr>{% empty %}<tr><td colspan="5" class="text-secondary">—</td></tr>{% endfor %}</tbody>
+      </table></div>
+      <h2 class="mt-4">Per kelas / paket</h2>
+      <div class="table-responsive"><table class="table table-sm align-middle mb-0 wrap">
+        <thead><tr><th>Kelas</th><th class="num">Tagihan</th><th class="num">Diterima</th><th class="num">Sisa</th></tr></thead>
+        <tbody>{% for k in per_kelas %}<tr><td>{{ k.nama }}</td><td class="num">{{ k.lunas }}/{{ k.n }}</td><td class="num">{{ k.diterima|rp }}</td><td class="num">{% if k.sisa %}<span class="text-danger">{{ k.sisa|rp }}</span>{% else %}—{% endif %}</td></tr>{% empty %}<tr><td colspan="4" class="text-secondary">—</td></tr>{% endfor %}</tbody>
+      </table></div>
+    </section>
+  </div>
+  <div class="col-xl-6">
+    <section class="sec h-100">
+      <h2>Cara bayar (uang yang diterima)</h2>
+      <div class="table-responsive"><table class="table table-sm align-middle mb-0">
+        <thead><tr><th>Cara bayar</th><th class="num">Tagihan</th><th class="num">Diterima</th></tr></thead>
+        <tbody>{% for v in per_via %}<tr><td>{{ v.nama }}{% if v.nama == 'Belum dicatat' %} <span class="tag warn">lengkapi di Pembayaran</span>{% endif %}</td><td class="num">{{ v.n }}</td><td class="num">{{ v.diterima|rp }}</td></tr>{% empty %}<tr><td colspan="3" class="text-secondary">Belum ada uang diterima di periode ini.</td></tr>{% endfor %}</tbody>
+      </table></div>
+      <h2 class="mt-4">Pengeluaran per kategori</h2>
+      {% for k in kategori %}
+        <div class="d-flex align-items-center gap-2 small mb-2"><span style="width:42%">{{ k.nama }}</span><span class="hb flex-grow-1"><div style="width:{{ k.pct }}%"></div></span><span class="num" style="min-width:110px">{{ k.jumlah|rp }}</span></div>
+      {% empty %}<p class="small text-secondary mb-0">Belum ada pengeluaran di periode ini. <a href="{% url 'panel:pengeluaran_add' %}">Catat pengeluaran pertama →</a></p>{% endfor %}
+    </section>
+  </div>
+</div>
+
+<section class="sec mt-3">
+  <h2>Belum dibayar — semua bulan <span class="text-secondary fw-normal">({{ tunggakan|length }})</span></h2>
+  <div class="scroll"><table class="table table-sm table-hover align-middle mb-0 wrap">
+    <thead><tr><th>Nama</th><th>Kelas</th><th>Bulan</th><th class="num">Sisa</th><th></th></tr></thead>
+    <tbody>
+    {% for t in tunggakan %}
+      <tr>
+        <td>{% if t.jenis == 'lembaga' %}<a href="{% url 'panel:mitra_detail' t.pid %}">{{ t.nama }}</a> <span class="tag">mitra</span>{% else %}<a href="{% url 'panel:keuangan_murid_detail' t.sid %}">{{ t.nama }}</a>{% if t.nonaktif %} <span class="tag bad" title="Akun sudah nonaktif — cek apakah tagihan ini memang masih berlaku">murid nonaktif</span>{% endif %}{% endif %}</td>
+        <td class="small text-secondary">{{ t.grup }}</td>
+        <td>{{ t.periode }} {% if t.lama >= 2 %}<span class="tag bad">telat {{ t.lama }} bln</span>{% elif t.lama == 1 %}<span class="tag warn">bulan lalu</span>{% elif t.lama == 0 %}<span class="tag">bulan ini</span>{% endif %}</td>
+        <td class="num">{{ t.sisa|rp }}</td>
+        <td class="text-end">{% if t.jenis == 'lembaga' %}<a class="btn btn-sm btn-outline-success py-0" href="{% url 'panel:mitra_detail' t.pid %}">Tandai lunas</a>{% else %}<a class="btn btn-sm btn-outline-success py-0" href="{% url 'panel:edit' 'payments' t.id %}">Catat bayar</a>{% endif %}</td>
+      </tr>
+    {% empty %}<tr><td colspan="5" class="text-secondary">Semua tagihan lunas 🎉</td></tr>{% endfor %}
+    </tbody>
+  </table></div>
+</section>
+
+{% if keluar %}
+<section class="sec">
+  <div class="d-flex justify-content-between align-items-baseline"><h2>Pengeluaran terbaru di periode ini</h2><a class="small" href="{% url 'panel:pengeluaran' %}?{{ qs }}">Semua pengeluaran →</a></div>
+  <div class="table-responsive"><table class="table table-sm align-middle mb-0 wrap">
+    <tbody>{% for e in keluar|slice:":8" %}<tr><td>{{ e.keterangan }}<div class="small text-secondary">{{ e.kategori_label }}{% if e.penerima %} · {{ e.penerima }}{% endif %}</div></td><td class="small text-secondary">{{ e.tanggal|date:"d/m/Y" }}</td><td class="num">{{ e.jumlah|rp }}</td></tr>{% endfor %}</tbody>
+  </table></div>
+</section>
+{% endif %}
+<p class="small text-secondary">Catatan: pemasukan dihitung menurut <strong>bulan tagihan</strong> (mis. "Oktober 2026"), karena tanggal bayar belum selalu dicatat. Pengeluaran dihitung menurut tanggal pengeluaran.</p>
+</div>
+{% endblock %}

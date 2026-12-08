@@ -1,0 +1,37 @@
+{% load dash %}<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laporan Keuangan Grovehill · {{ per.label }}</title>
+<style>
+  body{font:13px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;color:#111;background:#fff;margin:0;padding:24px}
+  h1{font-size:20px;margin:0}h2{font-size:14px;margin:22px 0 6px;border-bottom:2px solid #173157;padding-bottom:3px;color:#173157}
+  .meta{color:#555;font-size:12px;margin:4px 0 14px}
+  table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:4px 6px;border-bottom:1px solid #ddd;text-align:left;vertical-align:top}
+  th{background:#f1f4f8}.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .kpi{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.kpi div{border:1px solid #ccd;border-radius:8px;padding:8px}.kpi b{display:block;font-size:15px}
+  tfoot td{font-weight:700}.bar{position:sticky;top:0;background:#fff;padding:8px 0;margin-bottom:8px}
+  @media print{.bar{display:none}body{padding:0}h2{break-after:avoid}tr{break-inside:avoid}}
+  @media(max-width:600px){.kpi{grid-template-columns:repeat(2,1fr)}}
+</style></head><body>
+<div class="bar"><button onclick="window.print()">🖨 Cetak / Simpan PDF</button></div>
+<h1>Laporan Keuangan Grovehill English</h1>
+<div class="meta">Periode {{ per.label }} · dibuat {{ dibuat|date:"d/m/Y H:i" }}</div>
+<div class="kpi">
+  <div>Ditagih<b>{{ total.ditagih|rp }}</b></div><div>Diterima<b>{{ total.diterima|rp }}</b></div>
+  <div>Belum dibayar<b>{{ total.sisa|rp }}</b></div><div>Pengeluaran<b>{{ total.keluar|rp }}</b></div>
+  <div>Laba bersih<b>{{ total.laba|rp_signed }}</b></div>
+</div>
+<h2>Ringkasan per bulan</h2>
+<table><thead><tr><th>Bulan</th><th class="n">Ditagih</th><th class="n">Diterima</th><th class="n">Belum dibayar</th><th class="n">Pengeluaran</th><th class="n">Laba</th></tr></thead>
+<tbody>{% for b in per_bulan %}<tr><td>{{ b.nama }}</td><td class="n">{{ b.ditagih|rp }}</td><td class="n">{{ b.diterima|rp }}</td><td class="n">{{ b.sisa|rp }}</td><td class="n">{{ b.keluar|rp }}</td><td class="n">{{ b.laba|rp_signed }}</td></tr>{% endfor %}</tbody>
+<tfoot><tr><td>Total</td><td class="n">{{ total.ditagih|rp }}</td><td class="n">{{ total.diterima|rp }}</td><td class="n">{{ total.sisa|rp }}</td><td class="n">{{ total.keluar|rp }}</td><td class="n">{{ total.laba|rp_signed }}</td></tr></tfoot></table>
+<h2>Per program</h2>
+<table><thead><tr><th>Program</th><th class="n">Tagihan</th><th class="n">Ditagih</th><th class="n">Diterima</th><th class="n">Belum dibayar</th></tr></thead>
+<tbody>{% for p in per_program %}<tr><td>{{ p.nama }}</td><td class="n">{{ p.lunas }}/{{ p.n }}</td><td class="n">{{ p.ditagih|rp }}</td><td class="n">{{ p.diterima|rp }}</td><td class="n">{{ p.sisa|rp }}</td></tr>{% endfor %}</tbody></table>
+<h2>Rincian pemasukan</h2>
+<table><thead><tr><th>Bulan</th><th>Nama</th><th>Kelas</th><th class="n">Ditagih</th><th class="n">Dibayar</th><th>Status</th><th>Cara bayar</th></tr></thead>
+<tbody>{% for r in rows|dictsort:"ym" %}<tr><td>{{ r.periode }}</td><td>{{ r.nama }}</td><td>{{ r.grup }}</td><td class="n">{{ r.jumlah|rp }}</td><td class="n">{{ r.dibayar|rp }}</td><td>{{ r.status }}</td><td>{{ r.via_label }}</td></tr>{% empty %}<tr><td colspan="7">—</td></tr>{% endfor %}</tbody></table>
+<h2>Rincian pengeluaran</h2>
+<table><thead><tr><th>Tanggal</th><th>Kategori</th><th>Keterangan</th><th>Dibayar ke</th><th class="n">Jumlah</th></tr></thead>
+<tbody>{% for e in keluar %}<tr><td>{{ e.tanggal|date:"d/m/Y" }}</td><td>{{ e.kategori_label }}</td><td>{{ e.keterangan }}</td><td>{{ e.penerima }}</td><td class="n">{{ e.jumlah|rp }}</td></tr>{% empty %}<tr><td colspan="5">Belum ada pengeluaran tercatat.</td></tr>{% endfor %}</tbody></table>
+<p class="meta">Pemasukan dihitung menurut bulan tagihan; pengeluaran menurut tanggal pengeluaran.</p>
+</body></html>

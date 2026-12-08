@@ -1,0 +1,58 @@
+{% extends "panel/base.html" %}
+{% load dash %}
+{% block content %}
+<div class="mb-2"><a href="{% url 'panel:mitra' %}" class="text-decoration-none">&larr; Mitra</a></div>
+<div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-3">
+  <div>
+    <h1 class="h4 mb-1">{{ p.nama }} <span class="badge text-bg-light border align-middle">{% if p.jenis == 'perorangan' %}Perorangan{% else %}Lembaga{% endif %}</span>{% if not p.is_active %} <span class="badge text-bg-secondary align-middle">Selesai</span>{% endif %}</h1>
+    <div class="small text-secondary">{% if p.kontak_nama %}{{ p.kontak_nama }} · {% endif %}{% if p.telp %}{{ p.telp }} · {% endif %}{% if p.email %}{{ p.email }} · {% endif %}{% if p.mulai %}mitra sejak {{ p.mulai|date:"m/Y" }}{% endif %}</div>
+  </div>
+  <a href="{% url 'panel:mitra_edit' p.id %}" class="btn btn-sm btn-outline-secondary">Edit mitra & kesepakatan</a>
+</div>
+<div class="row g-3 mb-3">
+  <div class="col-lg-6"><div class="card card-body h-100"><div class="small text-secondary fw-semibold">Kesepakatan</div><div class="fw-semibold">{{ teks }}</div>{% if p.catatan %}<div class="small text-secondary mt-1">{{ p.catatan }}</div>{% endif %}</div></div>
+  <div class="col-6 col-lg-3"><div class="card card-body h-100"><div class="small text-secondary fw-semibold">Diterima</div><div class="fs-5 fw-bold text-primary">{{ diterima|rp }}</div></div></div>
+  <div class="col-6 col-lg-3"><div class="card card-body h-100"><div class="small text-secondary fw-semibold">Belum dibayar</div><div class="fs-5 fw-bold {% if sisa %}text-danger{% endif %}">{{ sisa|rp }}</div></div></div>
+</div>
+<div class="card mb-3"><div class="card-body">
+  <h2 class="h6 mb-2">Kelas yang dibiayai</h2>
+  {% for g in kelas %}<a href="{% url 'panel:classgroup_detail' g.id %}" class="btn btn-sm btn-light border me-1 mb-1">{{ g.name }} · {{ g.n_anak }} anak</a>{% empty %}<p class="small text-secondary mb-0">Belum ada kelas. Kaitkan kelas di Kelompok kelas → Edit → Pengaturan lanjutan → Kelas Mitra.</p>{% endfor %}
+</div></div>
+<div class="card">
+  <div class="card-header bg-white d-flex flex-wrap justify-content-between align-items-center gap-2">
+    <span class="fw-semibold">Tagihan ke mitra ({{ rows|length }})</span>
+    {% if p.is_active %}
+    <form method="post" action="{% url 'panel:mitra_bill_create' p.id %}" class="d-flex flex-wrap align-items-center gap-2">{% csrf_token %}
+      {% if kelas|length > 1 %}<select name="class_group_id" class="form-select form-select-sm" style="width:auto" aria-label="Kelas">{% for g in kelas %}<option value="{{ g.id }}">{{ g.name }}</option>{% endfor %}</select>{% endif %}
+      <button class="btn btn-sm btn-success">{% if p.siklus == 'kalender' %}Perbarui tagihan bulanan{% else %}Sinkronkan tagihan paket{% endif %}</button>
+    </form>
+    {% endif %}
+  </div>
+  <div class="table-responsive">
+  <table class="table table-sm align-middle mb-0" style="font-size:13px">
+    <thead><tr><th>Paket / periode</th>{% if kelas|length > 1 %}<th>Kelas</th>{% endif %}<th class="text-end">Pertemuan</th><th class="text-end">Tagihan</th><th>Status</th><th>Dibayar</th><th class="text-end">Aksi</th></tr></thead>
+    <tbody>
+    {% for b in rows %}
+      <tr>
+        <td class="fw-semibold">{{ b.periode }}</td>{% if kelas|length > 1 %}<td class="small">{{ b.kelas }}</td>{% endif %}
+        <td class="text-end">{{ b.pertemuan }}</td>
+        <td class="text-end">{{ b.jumlah|rp }}</td>
+        <td>{% if b.status == 'lunas' %}<span class="badge text-bg-success">Lunas</span>{% else %}<span class="badge text-bg-warning">Belum</span>{% endif %}</td>
+        <td class="small text-secondary">{% if b.status == 'lunas' %}{{ b.tanggal_bayar|date:"d/m/Y"|default:"—" }}{% if b.via %} · {{ b.via_label }}{% endif %}{% else %}—{% endif %}</td>
+        <td class="text-end">
+          {% if b.status == 'lunas' %}
+            <form method="post" action="{% url 'panel:mitra_bill_mark' p.id b.id %}" class="d-inline" onsubmit="return confirm('Kembalikan tagihan {{ b.periode }} ke BELUM lunas?')">{% csrf_token %}<input type="hidden" name="aksi" value="belum"><button class="btn btn-sm btn-link text-secondary p-0">batalkan lunas</button></form>
+          {% else %}
+            <form method="post" action="{% url 'panel:mitra_bill_mark' p.id b.id %}" class="d-inline-flex flex-wrap gap-1 justify-content-end">{% csrf_token %}<input type="hidden" name="aksi" value="lunas">
+              <input type="date" name="tanggal_bayar" value="{{ today }}" class="form-control form-control-sm" style="width:auto" aria-label="Tanggal bayar">
+              <select name="via" class="form-select form-select-sm" style="width:auto" aria-label="Cara bayar"><option value="">Cara bayar…</option>{% for v,l in via_choices %}<option value="{{ v }}">{{ l }}</option>{% endfor %}</select>
+              <button class="btn btn-sm btn-success">Tandai lunas</button></form>
+          {% endif %}
+        </td>
+      </tr>
+    {% empty %}<tr><td colspan="7" class="text-secondary">Belum ada tagihan.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+  </div>
+</div>
+{% endblock %}

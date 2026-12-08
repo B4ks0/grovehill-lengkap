@@ -1,0 +1,195 @@
+{% extends "panel/base.html" %}
+{% block content %}
+<style>
+.dk{max-width:720px;margin:0 auto}
+.dk-top{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between;margin-bottom:.8rem}
+.dk-levels{display:flex;gap:.45rem;overflow-x:auto;padding:.2rem 0 .8rem}
+.dk-levels a{flex:none;min-width:84px;text-align:center;text-decoration:none;border:1px solid #dbe2ed;border-radius:14px;padding:.55rem .7rem;background:#fff;color:#182740;font-weight:800}
+.dk-levels a.active{background:#173157;border-color:#173157;color:#fff}
+.dk-levels small{display:block;font-size:.7rem;font-weight:700;opacity:.8}
+.dk-bar{height:8px;border-radius:99px;background:#e6ecf5;overflow:hidden;margin:.3rem 0 .4rem}
+.dk-bar span{display:block;height:100%;background:#173157;transition:width .35s ease}
+.dk-meta{display:flex;justify-content:space-between;font-size:.8rem;font-weight:700;color:#586a84}
+.dk-stage{position:relative;margin-top:.9rem;min-height:440px}
+.dk-card{background:#fff;border:1px solid #dbe2ed;border-radius:22px;padding:clamp(1.1rem,4vw,1.8rem);box-shadow:0 10px 30px rgba(23,49,87,.08)}
+.dk-card.keluar{animation:dk-keluar .28s ease-in forwards}
+.dk-card.masuk{animation:dk-masuk .3s ease-out}
+.dk-card.mundur.masuk{animation-name:dk-masuk-kiri}
+@keyframes dk-keluar{to{opacity:0;transform:translateX(-46px) rotate(-2deg)}}
+@keyframes dk-masuk{from{opacity:0;transform:translateX(46px)}to{opacity:1;transform:none}}
+@keyframes dk-masuk-kiri{from{opacity:0;transform:translateX(-46px)}to{opacity:1;transform:none}}
+.dk-tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.7rem}
+.dk-tags span{border-radius:99px;padding:.22rem .6rem;font-size:.72rem;font-weight:800;background:#e8f2ff;color:#24577c}
+.dk-tags span:first-child{background:#e8eef7;color:#173157}
+.dk-card h2{font-size:clamp(1.25rem,3.6vw,1.6rem);font-weight:800;line-height:1.25;margin:0 0 .5rem;color:#173157}
+.dk-card p{color:#586a84;line-height:1.6;margin:0 0 .8rem}
+.dk-card ol{padding-left:1.2rem;color:#334760;margin:0 0 1rem}
+.dk-card ol li{margin:.3rem 0}
+.dk-contoh{background:#f1f7ff;border-left:4px solid #29a9df;border-radius:10px;padding:.65rem .8rem;margin:0 0 1rem;color:#1f3f5b;font-size:.95rem;line-height:1.55}.dk-contoh b{display:block;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#24577c;margin-bottom:.2rem}.dk-sub{font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#586a84;margin:.2rem 0 .3rem}
+.dk-lama{font-size:.8rem;font-weight:700;color:#8a6a00;background:#fff7dc;border-radius:10px;padding:.4rem .65rem;display:inline-block;margin-bottom:.4rem}
+.dk-stars{display:flex;justify-content:center;gap:clamp(.25rem,2vw,.7rem);margin:.6rem 0 .3rem}
+.dk-stars button{border:0;background:none;padding:.15rem;cursor:pointer;font-size:clamp(2.6rem,10vw,3.4rem);line-height:1;color:#d9dee3;transition:transform .12s ease,color .12s ease;-webkit-tap-highlight-color:transparent}
+.dk-stars button.on{color:#f5b61e}
+.dk-stars button:active{transform:scale(1.18)}
+.dk-stars button:focus-visible{outline:3px solid #29a9df;outline-offset:3px;border-radius:10px}
+.dk-label{text-align:center;font-weight:800;color:#586a84;min-height:1.5em}
+.dk-nav{display:flex;justify-content:space-between;gap:.5rem;margin-top:1rem}
+.dk-nav button{border:1px solid #d4ded6;background:#fff;border-radius:99px;padding:.5rem 1rem;font-weight:800;color:#173157}
+.dk-nav button:disabled{opacity:.35}
+.dk-done{text-align:center;padding:2.2rem 1.2rem}
+.dk-done .big{font-size:3rem}
+.dk-done h2{font-weight:800;margin:.5rem 0}
+.dk-simpan{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:50;border-radius:99px;padding:.45rem 1rem;font-size:.8rem;font-weight:800;background:#173157;color:#fff;opacity:0;transition:opacity .2s;pointer-events:none}
+.dk-simpan.tampil{opacity:.92}
+.dk-simpan.gagal{background:#ad4136;opacity:1;pointer-events:auto;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.dk-card.keluar,.dk-card.masuk{animation:none}}
+</style>
+<div class="dk">
+  <div class="dk-top">
+    <div><div class="text-success fw-bold small">BLOOM ASSESSMENT · TAP A STAR</div><h1 class="h3 mb-0">Assess {% if student %}{{ student.nickname|default:student.name }}{% else %}student{% endif %}</h1></div>
+    <a href="{% url 'panel:bloom_board' %}?cefr={{ cefr }}{% if student %}&student={{ student.id }}{% endif %}" class="btn btn-outline-secondary btn-sm">Indicator list</a>
+  </div>
+  <form method="get" class="d-flex gap-2 mb-2"><input type="hidden" name="cefr" value="{{ cefr }}">
+    <select class="form-select" name="student" onchange="this.form.submit()" aria-label="Student being assessed">{% for item in students %}<option value="{{ item.id }}" {% if student.id == item.id %}selected{% endif %}>{{ item.nickname|default:item.name }}</option>{% endfor %}</select>
+  </form>
+  <nav class="dk-levels" aria-label="CEFR level">{% for name,done,total in levels %}<a class="{% if name == cefr %}active{% endif %}" href="?cefr={{ name }}{% if student %}&student={{ student.id }}{% endif %}">{{ name }}<small>{{ done }}/{{ total }}</small></a>{% endfor %}</nav>
+  {% if not student %}
+    <p class="text-secondary">No student accounts to assess yet.</p>
+  {% elif not cards %}
+    <p class="text-secondary">No active indicators for {{ cefr }}.</p>
+  {% else %}
+    <div class="dk-bar" aria-hidden="true"><span id="dk-bar"></span></div>
+    <div class="dk-meta"><span id="dk-posisi"></span><span id="dk-dinilai"></span></div>
+    <div class="dk-stage" id="dk-stage" aria-live="polite"></div>
+  {% endif %}
+</div>
+<div class="dk-simpan" id="dk-simpan" role="status"></div>
+{% csrf_token %}
+{{ cards|json_script:"dk-cards" }}
+{{ labels|json_script:"dk-labels" }}
+{% if student and cards %}
+<script>
+(() => {
+  const cards = JSON.parse(document.getElementById('dk-cards').textContent);
+  const labels = JSON.parse(document.getElementById('dk-labels').textContent);
+  const stage = document.getElementById('dk-stage');
+  const toast = document.getElementById('dk-simpan');
+  const csrf = document.querySelector('[name=csrfmiddlewaretoken]').value;
+  const STUDENT = {{ student.id }};
+  const CEFR = '{{ cefr|escapejs }}';
+  const NEXT = {% if next_cefr %}'{{ next_cefr|escapejs }}'{% else %}null{% endif %};
+  const SAVE_URL = '{% url "panel:bloom_deck_save" %}';
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* Mulai dari kartu pertama yang belum dinilai; kalau semua sudah, mulai dari awal
+     supaya instruktur bisa menilai ulang. */
+  let pos = cards.findIndex(c => c.bintang === null);
+  if (pos < 0) pos = 0;
+  let sibuk = false;
+
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  const dinilai = () => cards.filter(c => c.bintang !== null).length;
+  function meta() {
+    const done = dinilai();
+    document.getElementById('dk-bar').style.width = (done / cards.length * 100) + '%';
+    document.getElementById('dk-posisi').textContent = pos < cards.length ? `Card ${pos + 1} of ${cards.length}` : 'All cards done';
+    document.getElementById('dk-dinilai').textContent = `${done} assessed`;
+    const tab = document.querySelector('.dk-levels a.active small'); if (tab) tab.textContent = `${done}/${cards.length}`;
+  }
+
+  /* Antrean simpan: tap tidak menunggu jaringan (panel ke DB bisa lambat), jadi kartu
+     langsung berganti dan penyimpanan berjalan berurutan di belakang, dengan ulang
+     otomatis kalau gagal. */
+  const antre = []; let jalan = false;
+  function kabar(teks, gagal) { toast.textContent = teks; toast.classList.toggle('gagal', !!gagal); toast.classList.add('tampil'); }
+  async function proses() {
+    if (jalan) return; jalan = true;
+    while (antre.length) {
+      kabar(`Saving… (${antre.length})`);
+      const item = antre[0];
+      try {
+        const res = await fetch(SAVE_URL, {method: 'POST', headers: {'Content-Type': 'application/json', 'X-CSRFToken': csrf}, body: JSON.stringify(item)});
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) {
+          if (res.status >= 400 && res.status < 500) { antre.shift(); kabar(data.error || 'Rejected by the server.', true); await new Promise(r => setTimeout(r, 2500)); continue; }
+          throw new Error(data.error || res.status);
+        }
+        antre.shift();
+        const kartu = cards.find(c => c.key === item.key); if (kartu) kartu.tanggal = data.tanggal;
+      } catch (e) {
+        kabar('Save failed — retrying…', true);
+        await new Promise(r => setTimeout(r, 3000));
+      }
+    }
+    kabar('Saved '); setTimeout(() => { if (!antre.length) toast.classList.remove('tampil'); }, 1400);
+    jalan = false;
+  }
+  window.addEventListener('beforeunload', e => { if (antre.length) { e.preventDefault(); e.returnValue = ''; } });
+
+  function warnai(wrap, n) { [...wrap.children].forEach((b, i) => b.classList.toggle('on', i < n)); }
+
+  function kartu(c) {
+    const card = el('article', 'dk-card');
+    const tags = el('div', 'dk-tags');
+    [CEFR, c.bloom, c.area].forEach(t => tags.append(el('span', null, t)));
+    card.append(tags, el('h2', null, c.title), el('p', null, c.description));
+    if (c.criteria.length) { card.append(el('div', 'dk-sub', 'Criteria')); const ol = el('ol'); c.criteria.forEach(t => ol.append(el('li', null, t))); card.append(ol); }
+    if (c.example) { const ex = el('div', 'dk-contoh'); ex.append(el('b', null, 'Example at this level'), document.createTextNode(c.example)); card.append(ex); }
+    if (c.bintang !== null) card.append(el('div', 'dk-lama', `Last rating: ${c.bintang}/5 · ${c.tanggal || ''} — tap again to re-rate`));
+    const wrap = el('div', 'dk-stars'); wrap.setAttribute('role', 'radiogroup'); wrap.setAttribute('aria-label', 'Rate this skill');
+    const label = el('div', 'dk-label', c.bintang !== null ? labels[c.bintang] : 'Tap a star to rate');
+    for (let n = 1; n <= 5; n++) {
+      const b = el('button'); b.append(PanelIcons.create('star-filled')); b.type = 'button'; b.setAttribute('aria-label', `${n} star${n > 1 ? 's' : ''} · ${labels[n]}`);
+      b.addEventListener('pointerenter', () => { if (!sibuk) { warnai(wrap, n); label.textContent = labels[n]; } });
+      b.addEventListener('click', () => nilai(c, n, wrap, label));
+      wrap.append(b);
+    }
+    wrap.addEventListener('pointerleave', () => { if (!sibuk) { warnai(wrap, c.bintang || 0); label.textContent = c.bintang ? labels[c.bintang] : 'Tap a star to rate'; } });
+    warnai(wrap, c.bintang || 0);
+    const nav = el('div', 'dk-nav');
+    const prev = el('button', null, '‹ Previous'); prev.type = 'button'; prev.disabled = pos === 0; prev.onclick = () => pindah(pos - 1, true);
+    const skip = el('button', null, 'Skip ›'); skip.type = 'button'; skip.onclick = () => pindah(pos + 1);
+    nav.append(prev, skip);
+    card.append(wrap, label, nav);
+    return card;
+  }
+
+  function selesai() {
+    const box = el('article', 'dk-card dk-done');
+    const doneIcon=el('div', 'big'); doneIcon.append(PanelIcons.create('check'));
+    box.append(doneIcon, el('h2', null, `${CEFR} complete`), el('p', null, `${dinilai()} of ${cards.length} indicators assessed.`));
+    const aksi = el('div', 'd-flex flex-wrap gap-2 justify-content-center');
+    if (NEXT) { const a = el('a', 'btn btn-success btn-lg', `Continue to ${NEXT} →`); a.href = `?cefr=${encodeURIComponent(NEXT)}&student=${STUDENT}`; aksi.append(a); }
+    const ulang = el('button', 'btn btn-outline-success btn-lg', 'Re-rate from the start'); ulang.type = 'button'; ulang.onclick = () => pindah(0, true);
+    aksi.append(ulang); box.append(aksi);
+    return box;
+  }
+
+  function tampil(mundur) {
+    const lama = stage.firstElementChild;
+    const baru = pos < cards.length ? kartu(cards[pos]) : selesai();
+    const pasang = () => { stage.replaceChildren(baru); if (!reduced) { baru.classList.toggle('mundur', !!mundur); baru.classList.add('masuk'); } meta(); sibuk = false; };
+    if (lama && !reduced) { lama.classList.add('keluar'); setTimeout(pasang, 260); } else pasang();
+  }
+  function pindah(ke, mundur) { if (sibuk) return; pos = Math.max(0, Math.min(cards.length, ke)); sibuk = true; tampil(mundur); }
+
+  function nilai(c, n, wrap, label) {
+    if (sibuk) return; sibuk = true;
+    warnai(wrap, n); label.textContent = labels[n];
+    c.bintang = n; c.tanggal = 'today';
+    antre.push({student: STUDENT, key: c.key, stars: n}); proses();
+    /* Jeda sebentar supaya instruktur sempat melihat bintang yang ditapnya. */
+    setTimeout(() => { sibuk = false; pindah(pos + 1); }, reduced ? 120 : 380);
+    meta();
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.target.closest('input,select,textarea')) return;
+    if (/^[1-5]$/.test(e.key) && pos < cards.length) { const w = stage.querySelector('.dk-stars'), l = stage.querySelector('.dk-label'); if (w) nilai(cards[pos], +e.key, w, l); }
+    if (e.key === 'ArrowRight') pindah(pos + 1);
+    if (e.key === 'ArrowLeft') pindah(pos - 1, true);
+  });
+  tampil();
+})();
+</script>
+{% endif %}
+{% endblock %}

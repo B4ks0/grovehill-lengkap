@@ -1,0 +1,46 @@
+{% extends "panel/base.html" %}
+{% load dash %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+  <h1 class="h4 mb-0"><span class="panel-icon icon-users" aria-hidden="true"></span> Kelompok Kelas</h1>
+  <a href="{% url 'panel:classgroup_add' %}" class="btn btn-sm btn-success">+ Buat Kelompok</a>
+</div>
+<p class="text-secondary small mb-4" style="max-width:56rem">
+  Satu kelompok = satu kelas: tugas &amp; materi bisa diberikan sekaligus ke seluruh anggota.
+  <strong>Kelas Reguler</strong> memakai konfigurasi bawaan (tarif per anak); <strong>Kelas Mitra</strong>
+  mengikuti kesepakatan mitranya. Murid Les Privat tidak masuk kelompok. {% if unassigned %}<span class="badge text-bg-warning">{{ unassigned }} murid classroom belum punya kelompok</span>{% endif %}
+</p>
+
+<ul class="nav nav-pills gap-1 mb-3">
+  <li class="nav-item"><a class="nav-link {% if not jenis %}active{% else %}border{% endif %}" href="?">Semua <span class="badge text-bg-secondary">{{ hitung.semua }}</span></a></li>
+  <li class="nav-item"><a class="nav-link {% if jenis == 'reguler' %}active{% else %}border{% endif %}" href="?jenis=reguler">Kelas Reguler <span class="badge text-bg-secondary">{{ hitung.reguler }}</span></a></li>
+  <li class="nav-item"><a class="nav-link {% if jenis == 'mitra' %}active{% else %}border{% endif %}" href="?jenis=mitra">Kelas Mitra <span class="badge text-bg-secondary">{{ hitung.mitra }}</span></a></li>
+</ul>
+{% if rows %}
+<div class="row g-3">
+  {% for r in rows %}
+  <div class="col-12 col-md-6 col-xl-4">
+    <div class="card h-100 shadow-sm {% if not r.g.is_active %}opacity-75{% endif %}">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-start">
+          <h2 class="h6 mb-1">{{ r.g.name }}{% if r.g.billing_mode == 'lembaga' %} <span class="badge text-bg-primary align-middle" title="Dibiayai mitra untuk seluruh kelas"><span class="panel-icon icon-credit" aria-hidden="true"></span> Kelas Mitra</span>{% else %} <span class="badge text-bg-light border align-middle">Kelas Reguler</span>{% endif %}</h2>
+          {% if r.g.is_active %}<span class="badge text-bg-success">Aktif</span>{% else %}<span class="badge text-bg-secondary">Nonaktif</span>{% endif %}
+        </div>
+        {% if r.g.description %}<p class="text-secondary small mb-2">{{ r.g.description }}</p>{% endif %}
+        <p class="small mb-2">
+          <span class="panel-icon icon-users" aria-hidden="true"></span> <strong>{{ r.members }}</strong>{% if r.kap %}/{{ r.kap }}{% endif %} murid{% if r.kap and r.members >= r.kap %} <span class="badge text-bg-danger">penuh</span>{% elif not r.kap %} <span class="small text-secondary">· tanpa batas</span>{% endif %}
+          <br><span class="panel-icon icon-credit" aria-hidden="true"></span> {% if r.g.billing_mode == 'lembaga' %}{% if r.mitra %}Mitra <strong>{{ r.mitra.nama }}</strong> · {{ r.mitra.nilai_kesepakatan|rps }}/{% if r.mitra.siklus == 'per_sesi' %}sesi{% else %}bulan{% endif %}{% else %}<span class="text-danger">belum dikaitkan ke mitra</span>{% endif %}{% else %}{{ reguler.tarif|rps }}/anak/bulan{% endif %}
+          <br><span class="panel-icon icon-calendar" aria-hidden="true"></span> <strong>{{ r.g.meetings_per_month }}×/bulan</strong>{% if r.g.meeting_schedule %} · {{ r.g.meeting_schedule }}{% endif %}
+          {% if r.instr %}<br>Tutor: {{ r.instr.panggilan|default:r.instr.nama_lengkap }}{% endif %}
+        </p>
+        <div class="d-flex gap-2 flex-wrap"><a href="{% url 'panel:classgroup_detail' r.g.id %}" class="btn btn-sm btn-primary">Kelola →</a><a href="{% url 'panel:classgroup_schedule' r.g.id %}" class="btn btn-sm btn-outline-secondary"><span class="panel-icon icon-calendar" aria-hidden="true"></span> Jadwal</a></div>
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% else %}
+<div class="alert alert-info">Belum ada kelompok kelas. Klik <strong>Buat Kelompok</strong> untuk mulai.</div>
+{% endif %}
+{% include 'panel/_pagination.html' %}
+{% endblock %}

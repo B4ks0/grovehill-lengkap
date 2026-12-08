@@ -1,0 +1,82 @@
+{% extends "panel/base.html" %}
+{% block content %}
+<div class="mb-2"><a href="{% url 'panel:paket_board' %}" class="text-decoration-none">&larr; Paket Board</a></div>
+<h1 class="h4 mb-1"><span class="panel-icon icon-image" aria-hidden="true"></span> Kelola Gambar Paket</h1>
+<p class="text-secondary small mb-3">
+  <strong>{{ a.title }}</strong> — tiap halaman <strong>quiz</strong> &amp; <strong>essay</strong> boleh <strong>1 gambar</strong> (opsional).
+  File otomatis diunggah ke <strong>storage Hostinger</strong> dan alamatnya ditulis ke JSON <code>"gambar"</code>. Maks 4 MB.
+</p>
+{% if not has_token %}
+<div class="alert alert-warning py-2 small"><span class="panel-icon icon-warning" aria-hidden="true"></span> <code>GH_PAKET_UPLOAD_TOKEN</code> belum diset di panel — upload belum bisa jalan. Restart panel dengan token dulu.</div>
+{% endif %}
+
+{% for r in rows %}
+<div class="card shadow-sm mb-2" data-page="{{ r.i }}">
+  <div class="card-body py-2">
+    <div class="d-flex justify-content-between align-items-start gap-2">
+      <div class="flex-grow-1">
+        <span class="badge text-bg-{% if r.type == 'quiz' %}primary{% elif r.type == 'essay' %}success{% else %}light{% endif %}">{{ r.type }}</span>
+        <span class="text-secondary small">Halaman {{ r.i|add:1 }}</span>
+        <div class="small">{{ r.label|truncatechars:90 }}</div>
+      </div>
+    </div>
+    {% if r.can_image %}
+      <div class="mt-2 d-flex flex-wrap align-items-center gap-2">
+        <span class="gh-preview">{% if r.gambar %}<img src="{{ r.gambar }}" style="max-height:90px;border-radius:8px;border:1px solid #dee2e6">{% endif %}</span>
+        <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" class="form-control form-control-sm gh-file" style="max-width:280px">
+        <button type="button" class="btn btn-sm btn-primary gh-up" {% if not has_token %}disabled{% endif %}><span class="panel-icon icon-upload" aria-hidden="true"></span> Upload</button>
+        <button type="button" class="btn btn-sm btn-outline-danger gh-rm" style="{% if not r.gambar %}display:none{% endif %}"><span class="panel-icon icon-delete" aria-hidden="true"></span> Hapus gambar</button>
+        <span class="gh-msg small text-secondary"></span>
+      </div>
+    {% else %}
+      <div class="mt-1 text-secondary small">Tipe <code>{{ r.type }}</code> tidak mendukung gambar (hanya quiz &amp; essay).</div>
+    {% endif %}
+  </div>
+</div>
+{% empty %}
+<div class="alert alert-light border">Paket ini belum punya halaman. Susun dulu JSON-nya lewat "<span class="panel-icon icon-edit" aria-hidden="true"></span> Susun paket".</div>
+{% endfor %}
+
+<script>
+  (function () {
+    const CSRF = "{{ csrf_token }}";
+    const UP = "{% url 'panel:paket_image_upload' a.id %}";
+    const RM = "{% url 'panel:paket_image_remove' a.id %}";
+    function post(url, fd) {
+      return fetch(url, { method: 'POST', headers: { 'X-CSRFToken': CSRF }, body: fd })
+        .then(r => r.json().then(j => ({ ok: r.ok, j })));
+    }
+    document.querySelectorAll('[data-page]').forEach(function (card) {
+      const page = card.getAttribute('data-page');
+      const file = card.querySelector('.gh-file');
+      const msg = card.querySelector('.gh-msg');
+      const prev = card.querySelector('.gh-preview');
+      const rm = card.querySelector('.gh-rm');
+      const up = card.querySelector('.gh-up');
+      if (up) up.addEventListener('click', function () {
+        if (!file.files.length) { msg.textContent = 'Pilih file dulu.'; return; }
+        const fd = new FormData(); fd.append('page', page); fd.append('gambar', file.files[0]);
+        msg.className = 'gh-msg small text-secondary'; msg.textContent = 'Mengunggah…'; up.disabled = true;
+        post(UP, fd).then(function (res) {
+          up.disabled = false;
+          if (res.ok && res.j.url) {
+            prev.innerHTML = '<img src="' + res.j.url + '?t=' + Date.now() + '" style="max-height:90px;border-radius:8px;border:1px solid #dee2e6">';
+            rm.style.display = ''; file.value = '';
+            msg.className = 'gh-msg small text-success'; msg.textContent = ' Tersimpan di Hostinger.';
+          } else {
+            msg.className = 'gh-msg small text-danger'; msg.textContent = ' ' + (res.j.error || 'gagal');
+          }
+        }).catch(function (e) { up.disabled = false; msg.className = 'gh-msg small text-danger'; msg.textContent = ' ' + e; });
+      });
+      if (rm) rm.addEventListener('click', function () {
+        if (!confirm('Hapus gambar dari halaman ini?')) return;
+        const fd = new FormData(); fd.append('page', page);
+        post(RM, fd).then(function (res) {
+          if (res.ok) { prev.innerHTML = ''; rm.style.display = 'none';
+            msg.className = 'gh-msg small text-secondary'; msg.textContent = 'Gambar dihapus.'; }
+        });
+      });
+    });
+  })();
+</script>
+{% endblock %}

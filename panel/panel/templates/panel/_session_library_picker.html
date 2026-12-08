@@ -1,0 +1,49 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'panel/library-picker-v1.css' %}">
+<div class="session-library-picker border rounded p-3 bg-body-tertiary" data-library-picker>
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+    <div>
+      <div class="fw-semibold"><span class="panel-icon icon-book" aria-hidden="true"></span> Materi dari Pustaka</div>
+      <div class="small text-secondary">Pilih satu atau beberapa materi untuk pertemuan ini.</div>
+    </div>
+    <button type="button" class="btn btn-sm btn-outline-primary" data-library-open aria-haspopup="dialog">Pilih materi</button>
+  </div>
+  <div data-library-selected class="slp-selected small" aria-live="polite"></div>
+  {% if library_items %}
+  <dialog class="slp-dialog" data-library-dialog aria-label="Pilih materi Pustaka">
+    <div class="slp-panel">
+      <header class="slp-header">
+        <div><h2>Pilih materi Pustaka</h2><p>Cari materi, centang pilihanmu, lalu gunakan untuk sesi ini.</p></div>
+        <button type="button" class="slp-close" data-library-cancel aria-label="Tutup pemilih materi"><span class="panel-icon icon-close" aria-hidden="true"></span></button>
+      </header>
+      <div class="slp-filters">
+        <label class="slp-search"><span class="slp-label">Cari materi</span><span class="slp-search-field"><span class="slp-search-icon" aria-hidden="true"></span><input type="search" class="form-control form-control-sm" data-library-search placeholder="Judul, topik, atau kata kunci" autocomplete="off"></span></label>
+        <label><span class="slp-label">Kategori</span><select class="form-select form-select-sm" data-library-category><option value="">Semua</option></select></label>
+        <label><span class="slp-label">Jenis konten</span><select class="form-select form-select-sm" data-library-kind><option value="">Semua</option><option value="artikel">Artikel</option><option value="video">Video</option><option value="audio">Audio</option><option value="pdf">PDF</option></select></label>
+        <label><span class="slp-label">Level</span><select class="form-select form-select-sm" data-library-level><option value="">Semua</option></select></label>
+      </div>
+      <div class="slp-result-bar"><span data-library-count class="small text-secondary" role="status"></span><button type="button" class="slp-reset" data-library-reset>Reset filter</button></div>
+      <div class="slp-table-wrap" data-library-scroll>
+        <table class="table table-hover align-middle slp-table mb-0">
+          <thead><tr><th class="slp-check-col"><span class="visually-hidden">Pilih</span></th><th>Materi</th><th>Kategori</th><th class="slp-desktop">Jenis</th><th class="slp-desktop">Level</th></tr></thead>
+          <tbody>
+            {% for item in library_items %}
+            <tr data-library-row data-category="{{ item.category }}" data-kind="{{ item.kind }}" data-level="{{ item.level|default:'' }}" data-search="{{ item.title }} {{ item.title_en|default:'' }} {{ item.category }} {{ item.subcategory|default:'' }} {{ item.level|default:'' }} {{ item.kind }}">
+              <td class="slp-check-col"><input type="checkbox" class="form-check-input" name="library_items" value="{{ item.id }}" data-library-check data-title="{{ item.title }}" aria-label="Pilih {{ item.title }}" {% if item.id in selected_library_ids %}checked{% endif %}></td>
+              <td><label class="slp-title" data-library-title>{% include 'panel/_nav_icon.html' with icon=item.kind %} {{ item.title }}</label><div class="slp-mobile-meta">{% if item.kind == 'artikel' %}Artikel{% else %}{{ item.kind|upper }}{% endif %}{% if item.level %} · {{ item.level }}{% endif %}</div>{% if item.kind == 'artikel' and item.reading_minutes %}<small class="text-secondary">{{ item.reading_minutes }} menit baca</small>{% endif %}</td>
+              <td>{{ item.category }}{% if item.subcategory %}<small class="d-block text-secondary">{{ item.subcategory }}</small>{% endif %}</td>
+              <td class="slp-desktop">{% if item.kind == 'artikel' %}Artikel{% else %}{{ item.kind|upper }}{% endif %}</td>
+              <td class="slp-desktop">{{ item.level|default:'—' }}</td>
+            </tr>
+            {% endfor %}
+            <tr data-library-empty hidden><td colspan="5" class="text-center text-secondary py-4">Materi tidak ditemukan. Coba kata kunci atau filter lain.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="slp-pagination" data-library-pagination><span data-library-page class="small text-secondary"></span><div><button type="button" class="btn btn-sm btn-outline-secondary" data-library-prev>Sebelumnya</button><button type="button" class="btn btn-sm btn-outline-secondary" data-library-next>Berikutnya</button></div></div>
+      <footer class="slp-footer"><span class="small text-secondary" data-library-choice-count role="status"></span><div class="slp-actions"><a href="{% url 'panel:library_add' %}" target="_blank" rel="noopener" class="btn btn-sm btn-outline-secondary">Buat materi baru</a><button type="button" class="btn btn-sm btn-outline-secondary" data-library-cancel>Batal</button><button type="button" class="btn btn-sm btn-primary" data-library-apply>Gunakan materi</button></div></footer>
+    </div>
+  </dialog>
+  {% else %}<div class="alert alert-warning py-2 mb-0">Belum ada materi Pustaka yang dipublikasikan. <a href="{% url 'panel:library_add' %}">Buat materi baru</a>.</div>{% endif %}
+</div>
+<script src="{% static 'panel/library-picker-v1.js' %}" defer></script>

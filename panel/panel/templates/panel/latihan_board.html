@@ -1,0 +1,32 @@
+{% extends 'panel/base.html' %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <div>
+    <h1 class="h3 mb-1">Latihan mandiri LMS</h1>
+    <p class="text-secondary mb-0">Latihan yang bisa dikerjakan murid sendiri di menu <strong>Latihan</strong> LMS. <strong>{{ tayang }}</strong> dari {{ total }} latihan sedang tampil. Isi soal dikelola di LMS; di sini kamu bisa melihat dan mengatur tampil/sembunyi.</p>
+  </div>
+  <a href="{{ situs }}/portal/latihan" target="_blank" rel="noopener" class="btn btn-outline-secondary">Buka di LMS <span class="panel-icon icon-external" aria-hidden="true"></span></a>
+</div>
+<ul class="nav nav-pills mb-3 gap-1">
+  {% for l in ringkas %}
+  <li class="nav-item"><a class="nav-link {% if l.kode == level %}active{% else %}border{% endif %}" href="?level={{ l.kode }}">{{ l.nama }} <span class="badge {% if l.kode == level %}text-bg-light{% else %}text-bg-secondary{% endif %}">{{ l.tayang }}/{{ l.total }}</span></a></li>
+  {% endfor %}
+</ul>
+<div class="card"><div class="table-responsive">
+<table class="table table-sm align-middle mb-0">
+  <thead><tr><th>#</th><th>Judul</th><th class="text-end">Soal</th><th class="text-end">Menit</th><th>Status</th><th class="text-end">Aksi</th></tr></thead>
+  <tbody>
+  {% for r in rows %}
+    <tr {% if not r.is_published %}class="text-secondary"{% endif %}>
+      <td>{{ r.sort_order }}</td>
+      <td style="white-space:normal;max-width:none"><a href="{{ situs }}/portal/latihan/konten/{{ r.id }}" target="_blank" rel="noopener" class="fw-semibold text-decoration-none">{{ r.title }}</a>{% if r.summary %}<div class="small text-secondary">{{ r.summary|truncatechars:110 }}</div>{% endif %}</td>
+      <td class="text-end">{{ r.soal }}</td>
+      <td class="text-end">{{ r.estimated_minutes }}</td>
+      <td>{% if r.is_published %}<span class="badge text-bg-success">Tampil</span>{% else %}<span class="badge text-bg-secondary">Disembunyikan</span>{% endif %}</td>
+      <td class="text-end"><form method="post" action="{% url 'panel:latihan_toggle' r.id %}">{% csrf_token %}<button class="btn btn-sm {% if r.is_published %}btn-outline-secondary{% else %}btn-outline-success{% endif %}">{% if r.is_published %}Sembunyikan{% else %}Tampilkan{% endif %}</button></form></td>
+    </tr>
+  {% empty %}<tr><td colspan="6" class="text-secondary">Belum ada latihan di level ini.</td></tr>{% endfor %}
+  </tbody>
+</table>
+</div></div>
+{% endblock %}

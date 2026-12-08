@@ -1,0 +1,24 @@
+{% load dash %}
+<div class="mb-3 border rounded p-2">
+  <p class="small text-secondary my-2">{% if predicted %}Estimasi dari paket terjadwal dan tagihan bulanan berulang. Perkiraan tanggal mengikuti awal paket atau tanggal bayar terakhir.{% else %}Diterima menurut tanggal bayar · {{ cal.total|rp }}{% endif %}</p>
+  {% if predicted %}<p class="small mb-2">Total estimasi · {{ cal.total|add:cal.undated|rp }}</p>{% endif %}
+  <table class="table table-sm text-center align-middle mb-1" style="table-layout:fixed;font-size:.7rem">
+    <thead><tr><th>Sen</th><th>Sel</th><th>Rab</th><th>Kam</th><th>Jum</th><th>Sab</th><th>Min</th></tr></thead>
+    <tbody>
+      {% for week in cal.weeks %}<tr>
+        {% for slot in week %}<td class="px-0">
+          {% if slot.day %}
+            {% if slot.items %}
+              <button type="button" class="btn btn-sm btn-outline-primary p-0 w-100" style="font-size:inherit" popovertarget="finance-{{ calendar_id }}-{{ slot.day }}">{{ slot.day }}<br>{{ slot.total|rps }}</button>
+              <div popover id="finance-{{ calendar_id }}-{{ slot.day }}" class="rounded p-3 bg-body text-body border shadow text-start" style="max-width:min(90vw,25rem)">
+                <strong>{{ slot.day }} {{ cal.label }} · {{ slot.total|rp }}</strong>
+                <ul class="ps-3 mb-0 mt-2">{% for item in slot.items %}<li>{{ item.nama }} · {{ item.grup }} · {{ item.amount|rp }}</li>{% endfor %}</ul>
+              </div>
+            {% else %}{{ slot.day }}{% endif %}
+          {% endif %}
+        </td>{% endfor %}
+      </tr>{% endfor %}
+    </tbody>
+  </table>
+  {% if cal.undated %}<div class="small text-secondary">Belum ada tanggal {% if predicted %}perkiraan{% else %}bayar{% endif %} · {{ cal.undated|rp }}</div>{% endif %}
+</div>

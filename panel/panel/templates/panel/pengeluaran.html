@@ -1,0 +1,32 @@
+{% extends "panel/base.html" %}
+{% load dash %}
+{% block content %}
+<div class="mb-2"><a href="{% url 'panel:keuangan' %}?{{ qs }}" class="text-decoration-none">&larr; Keuangan</a></div>
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-2">
+  <div><h1 class="h3 mb-1">🧾 Pengeluaran</h1><div class="text-secondary small">Periode: <strong>{{ per.label }}</strong> · total <strong>{{ total|rp }}</strong> dari {{ rows|length }} catatan</div></div>
+  <a href="{% url 'panel:pengeluaran_add' %}" class="btn btn-success">➕ Catat pengeluaran</a>
+</div>
+{% include 'panel/_periode_filter.html' %}
+<div class="card"><div class="table-responsive">
+<table class="table table-sm align-middle mb-0" style="font-size:13px">
+  <thead><tr><th>Tanggal</th><th>Keterangan</th><th>Kategori</th><th>Penerima</th><th>Cara bayar</th><th class="text-end">Jumlah</th><th></th></tr></thead>
+  <tbody>
+  {% for e in rows %}
+    <tr>
+      <td class="text-nowrap">{{ e.tanggal|date:"d/m/Y" }}</td>
+      <td style="white-space:normal;max-width:none">{{ e.keterangan }}{% if e.catatan %}<div class="small text-secondary">{{ e.catatan|truncatechars:90 }}</div>{% endif %}{% if e.bukti_url %} <a href="{{ e.bukti_url }}" target="_blank" rel="noopener" class="small">bukti</a>{% endif %}</td>
+      <td class="small">{{ e.kategori_label }}</td>
+      <td class="small">{{ e.penerima|default:"—" }}</td>
+      <td class="small">{{ e.via_label }}</td>
+      <td class="text-end fw-semibold">{{ e.jumlah|rp }}</td>
+      <td class="text-end text-nowrap">
+        <a href="{% url 'panel:pengeluaran_edit' e.id %}" class="btn btn-sm btn-outline-secondary py-0">Edit</a>
+        <form method="post" action="{% url 'panel:pengeluaran_hapus' e.id %}" class="d-inline" onsubmit="return confirm('Hapus pengeluaran “{{ e.keterangan|escapejs }}”?')">{% csrf_token %}<button class="btn btn-sm btn-outline-danger py-0">Hapus</button></form>
+      </td>
+    </tr>
+  {% empty %}<tr><td colspan="7" class="text-secondary">Belum ada pengeluaran di periode ini.</td></tr>{% endfor %}
+  </tbody>
+  {% if rows %}<tfoot><tr class="fw-semibold"><td colspan="5">Total</td><td class="text-end">{{ total|rp }}</td><td></td></tr></tfoot>{% endif %}
+</table>
+</div></div>
+{% endblock %}

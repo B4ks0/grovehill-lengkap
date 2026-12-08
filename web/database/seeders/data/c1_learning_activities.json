@@ -1,0 +1,1178 @@
+[
+  {
+    "title": "Advanced Tense dan Aspect",
+    "summary": "Menggunakan aspect secara fleksibel untuk fokus, durasi, dan perubahan sudut pandang.",
+    "minutes": 38,
+    "pairs": {
+      "kilas balik": "flashback",
+      "durasi berlanjut": "ongoing duration",
+      "hasil": "result",
+      "pergeseran waktu": "time shift"
+    },
+    "mcqs": [
+      {
+        "prompt": "Lengkapi kalimat sesuai makna dan bentuk bahasanya: By the time the review is published, the team ____ for a year.",
+        "choices": [
+          "will have been working",
+          "had been working",
+          "have been working"
+        ],
+        "answer": "will have been working",
+        "explanation": "Future perfect continuous menyoroti durasi sampai titik masa depan."
+      },
+      {
+        "prompt": "Padanan bahasa Inggris yang paling tepat untuk “kilas balik” adalah ...",
+        "choices": [
+          "flashback",
+          "ongoing duration",
+          "result"
+        ],
+        "answer": "flashback",
+        "explanation": "“kilas balik” dalam konteks ini berarti “flashback”."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Pilihan aspect dapat mengubah fokus tanpa mengubah waktu dasar.",
+        "answer": true,
+        "explanation": "Perfect/continuous membawa perspektif pembicara."
+      }
+    ],
+    "writing": "Tulis analisis proses panjang dengan sekurangnya enam kombinasi tense-aspect.",
+    "hint": "Jelaskan alasan pemilihan setiap tense."
+  },
+  {
+    "title": "Inversion setelah Negative Adverbials",
+    "summary": "Memberi penekanan formal dengan rarely, not only, no sooner, dan under no circumstances.",
+    "minutes": 38,
+    "pairs": {
+      "jarang sekali": "rarely",
+      "tidak hanya": "not only",
+      "baru saja...ketika": "no sooner...than",
+      "dalam keadaan apa pun tidak": "under no circumstances"
+    },
+    "mcqs": [
+      {
+        "prompt": "Lengkapi kalimat sesuai makna dan bentuk bahasanya: Rarely ____ such rapid change.",
+        "choices": [
+          "have we witnessed",
+          "we have witnessed",
+          "we witnessed"
+        ],
+        "answer": "have we witnessed",
+        "explanation": "Negative adverbial di awal memicu auxiliary-subject inversion."
+      },
+      {
+        "prompt": "Padanan bahasa Inggris yang paling tepat untuk “jarang sekali” adalah ...",
+        "choices": [
+          "rarely",
+          "not only",
+          "no sooner...than"
+        ],
+        "answer": "rarely",
+        "explanation": "“jarang sekali” dalam konteks ini berarti “rarely”."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "No sooner biasanya berpasangan dengan than.",
+        "answer": true,
+        "explanation": "Pola baku: No sooner ... than ...."
+      }
+    ],
+    "writing": "Ubah delapan kalimat netral menjadi inversion formal.",
+    "hint": "Pilih auxiliary sesuai tense."
+  },
+  {
+    "title": "Cleft Sentences dan Emphasis",
+    "summary": "Memusatkan perhatian dengan it-cleft, what-cleft, dan emphatic do.",
+    "minutes": 37,
+    "pairs": {
+      "yang saya butuhkan": "what I need",
+      "adalah...yang": "it was...that",
+      "benar-benar": "do indeed",
+      "penekanan": "emphasis"
+    },
+    "mcqs": [
+      {
+        "prompt": "Lengkapi kalimat sesuai makna dan bentuk bahasanya: ____ concerns me most is the lack of evidence.",
+        "choices": [
+          "What",
+          "Which",
+          "That"
+        ],
+        "answer": "What",
+        "explanation": "What-clause berfungsi sebagai subject diikuti singular verb."
+      },
+      {
+        "prompt": "Padanan bahasa Inggris yang paling tepat untuk “yang saya butuhkan” adalah ...",
+        "choices": [
+          "what I need",
+          "it was...that",
+          "do indeed"
+        ],
+        "answer": "what I need",
+        "explanation": "“yang saya butuhkan” dalam konteks ini berarti “what I need”."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Cleft sentence mengubah fokus informasi, bukan fakta dasar.",
+        "answer": true,
+        "explanation": "Makna proposisional tetap; prominence berubah."
+      }
+    ],
+    "writing": "Tulis enam gagasan lalu buat versi netral dan versi emphatic.",
+    "hint": "Gunakan penekanan hanya pada informasi penting."
+  },
+  {
+    "title": "Advanced Conditionals dan Alternatives to If",
+    "summary": "Menggunakan inversion, provided, unless, otherwise, dan mixed time.",
+    "minutes": 40,
+    "pairs": {
+      "asalkan": "provided that",
+      "jika tidak": "otherwise",
+      "seandainya": "were...to",
+      "tanpa": "but for"
+    },
+    "mcqs": [
+      {
+        "prompt": "Lengkapi kalimat sesuai makna dan bentuk bahasanya: ____ for her support, the project would have failed.",
+        "choices": [
+          "Had it not been",
+          "If it has not been",
+          "Were it not be"
+        ],
+        "answer": "Had it not been",
+        "explanation": "Conditional inversion menghilangkan if dan membalik auxiliary."
+      },
+      {
+        "prompt": "Padanan bahasa Inggris yang paling tepat untuk “asalkan” adalah ...",
+        "choices": [
+          "provided that",
+          "otherwise",
+          "were...to"
+        ],
+        "answer": "provided that",
+        "explanation": "“asalkan” dalam konteks ini berarti “provided that”."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Unless umumnya bermakna if not.",
+        "answer": true,
+        "explanation": "Hindari double negative yang tidak disengaja."
+      }
+    ],
+    "writing": "Tulis delapan conditional formal dengan pola berbeda.",
+    "hint": "Sertakan past, mixed, dan future hypothetical."
+  },
+  {
+    "title": "Subjunctive dan Formal Recommendations",
+    "summary": "Mengungkapkan tuntutan, rekomendasi, dan keadaan hipotetis dalam register formal.",
+    "minutes": 40,
+    "pairs": {
+      "disarankan agar": "it is recommended that",
+      "menuntut": "demand",
+      "penting bahwa": "it is essential that",
+      "seolah-olah": "as though"
+    },
+    "mcqs": [
+      {
+        "prompt": "Lengkapi kalimat sesuai makna dan bentuk bahasanya: The committee recommended that the policy ____.",
+        "choices": [
+          "be revised",
+          "is revised",
+          "being revised"
+        ],
+        "answer": "be revised",
+        "explanation": "Mandative subjunctive memakai base form be."
+      },
+      {
+        "prompt": "Padanan bahasa Inggris yang paling tepat untuk “disarankan agar” adalah ...",
+        "choices": [
+          "it is recommended that",
+          "demand",
+          "it is essential that"
+        ],
+        "answer": "it is recommended that",
+        "explanation": "“disarankan agar” dalam konteks ini berarti “it is recommended that”."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Subjunctive lebih umum dalam register formal tertentu.",
+        "answer": true,
+        "explanation": "Alternatif British English dapat memakai should."
+      }
+    ],
+    "writing": "Tulis memo formal dengan lima rekomendasi dan alasan.",
+    "hint": "Gunakan recommend, insist, essential, dan propose."
+  },
+  {
+    "title": "Modal Nuance dan Stance",
+    "summary": "Membedakan obligation, willingness, likelihood, criticism, dan counterfactual.",
+    "minutes": 39,
+    "pairs": {
+      "seharusnya telah": "should have",
+      "mungkin saja": "may well",
+      "tidak perlu telah": "needn’t have",
+      "bersedia": "be willing to"
+    },
+    "mcqs": [
+      {
+        "prompt": "They printed every document, then discovered that digital copies were enough. Choose the sentence that expresses this unnecessary completed action: They ____ all the documents.",
+        "choices": [
+          "needn’t have printed",
+          "must not print",
+          "did not need to print"
+        ],
+        "answer": "needn’t have printed",
+        "explanation": "Needn’t have + participle berarti tindakan terjadi tetapi tidak perlu."
+      },
+      {
+        "prompt": "Padanan bahasa Inggris yang paling tepat untuk “seharusnya telah” adalah ...",
+        "choices": [
+          "should have",
+          "may well",
+          "needn’t have"
+        ],
+        "answer": "should have",
+        "explanation": "“seharusnya telah” dalam konteks ini berarti “should have”."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "May well menyatakan kemungkinan yang cukup kuat.",
+        "answer": true,
+        "explanation": "Nuansanya lebih kuat daripada may biasa."
+      }
+    ],
+    "writing": "Analisis delapan situasi dan pilih modal paling presisi.",
+    "hint": "Jelaskan tingkat kepastian atau sikap."
+  },
+  {
+    "title": "Participle, Verbless, dan Reduced Clauses",
+    "summary": "Memadatkan tulisan tanpa kehilangan hubungan logis.",
+    "minutes": 40,
+    "pairs": {
+      "dengan mempertimbangkan": "given",
+      "meskipun sulit": "although difficult",
+      "setelah diberi tahu": "having been told",
+      "jika perlu": "if necessary"
+    },
+    "mcqs": [
+      {
+        "prompt": "Lengkapi kalimat sesuai makna dan bentuk bahasanya: ____ in advance, they took extra precautions.",
+        "choices": [
+          "Having been warned",
+          "Having warned",
+          "Have been warned"
+        ],
+        "answer": "Having been warned",
+        "explanation": "Perfect passive participle menunjukkan tindakan pasif lebih awal."
+      },
+      {
+        "prompt": "Padanan bahasa Inggris yang paling tepat untuk “dengan mempertimbangkan” adalah ...",
+        "choices": [
+          "given",
+          "although difficult",
+          "having been told"
+        ],
+        "answer": "given",
+        "explanation": "“dengan mempertimbangkan” dalam konteks ini berarti “given”."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Reduced clause harus memiliki subjek logis yang jelas.",
+        "answer": true,
+        "explanation": "Ambiguity muncul bila subject tidak cocok."
+      }
+    ],
+    "writing": "Padatkan sepuluh pasang klausa menjadi struktur reduced yang jelas.",
+    "hint": "Pertahankan hubungan waktu dan sebab."
+  },
+  {
+    "title": "Nominalisation dan Gaya Akademik",
+    "summary": "Mengubah proses menjadi noun phrase untuk kepadatan dan fokus.",
+    "minutes": 40,
+    "pairs": {
+      "penerapan": "implementation",
+      "penilaian": "assessment",
+      "kegagalan": "failure",
+      "pengurangan": "reduction"
+    },
+    "mcqs": [
+      {
+        "prompt": "Lengkapi kalimat sesuai makna dan bentuk bahasanya: The ____ of the scheme led to a reduction in waste.",
+        "choices": [
+          "implementation",
+          "implement",
+          "implementing of"
+        ],
+        "answer": "implementation",
+        "explanation": "Nominalisation implementation/reduction membentuk gaya formal padat."
+      },
+      {
+        "prompt": "Padanan bahasa Inggris yang paling tepat untuk “penerapan” adalah ...",
+        "choices": [
+          "implementation",
+          "assessment",
+          "failure"
+        ],
+        "answer": "implementation",
+        "explanation": "“penerapan” dalam konteks ini berarti “implementation”."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Nominalisation selalu membuat teks lebih jelas.",
+        "answer": false,
+        "explanation": "Pemakaian berlebihan dapat membuat teks berat dan abstrak."
+      }
+    ],
+    "writing": "Tulis ulang paragraf informal menjadi formal, lalu revisi agar tetap jelas.",
+    "hint": "Seimbangkan noun phrase dengan verb aktif."
+  },
+  {
+    "title": "Ellipsis, Substitution, dan Referencing",
+    "summary": "Menghindari repetisi dengan so, do so, one(s), those, dan ellipsis.",
+    "minutes": 39,
+    "pairs": {
+      "begitu juga": "so do",
+      "melakukannya": "do so",
+      "yang sebelumnya": "the former",
+      "yang terakhir": "the latter"
+    },
+    "mcqs": [
+      {
+        "prompt": "There were two proposals: a library and a sports hall. Some supported the library, while others preferred ____, the sports hall.",
+        "choices": [
+          "the latter",
+          "the former",
+          "another"
+        ],
+        "answer": "the latter",
+        "explanation": "The latter merujuk pilihan kedua dari dua hal."
+      },
+      {
+        "prompt": "Padanan bahasa Inggris yang paling tepat untuk “begitu juga” adalah ...",
+        "choices": [
+          "so do",
+          "do so",
+          "the former"
+        ],
+        "answer": "so do",
+        "explanation": "“begitu juga” dalam konteks ini berarti “so do”."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Referencing yang ambigu merusak kohesi.",
+        "answer": true,
+        "explanation": "Pembaca harus dapat mengenali antecedent."
+      }
+    ],
+    "writing": "Edit satu teks repetitif menggunakan substitution dan reference yang jelas.",
+    "hint": "Pastikan setiap pronoun punya rujukan tunggal."
+  },
+  {
+    "title": "Complex Relative dan Noun Clauses",
+    "summary": "Mengelola embedded questions, appositive clauses, dan preposition relatives.",
+    "minutes": 41,
+    "pairs": {
+      "sejauh mana": "the extent to which",
+      "fakta bahwa": "the fact that",
+      "apa pun yang": "whatever",
+      "kepada siapa": "to whom"
+    },
+    "mcqs": [
+      {
+        "prompt": "Lengkapi kalimat sesuai makna dan bentuk bahasanya: The extent ____ the policy succeeded remains unclear.",
+        "choices": [
+          "to which",
+          "in which",
+          "for which"
+        ],
+        "answer": "to which",
+        "explanation": "Preposition + which membentuk relative formal."
+      },
+      {
+        "prompt": "Padanan bahasa Inggris yang paling tepat untuk “sejauh mana” adalah ...",
+        "choices": [
+          "the extent to which",
+          "the fact that",
+          "whatever"
+        ],
+        "answer": "the extent to which",
+        "explanation": "“sejauh mana” dalam konteks ini berarti “the extent to which”."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Embedded question mempertahankan statement word order.",
+        "answer": true,
+        "explanation": "Contoh: We asked what the cause was."
+      }
+    ],
+    "writing": "Tulis enam kalimat akademik dengan noun dan relative clauses kompleks.",
+    "hint": "Periksa word order dan punctuation."
+  },
+  {
+    "title": "Advanced Passive dan Reporting Structures",
+    "summary": "Melaporkan klaim dengan jarak, sumber, dan tingkat kepastian.",
+    "minutes": 42,
+    "pairs": {
+      "diperkirakan": "is estimated",
+      "diduga": "is alleged",
+      "secara luas dianggap": "is widely regarded",
+      "diperkirakan telah": "is thought to have"
+    },
+    "mcqs": [
+      {
+        "prompt": "Lengkapi kalimat sesuai makna dan bentuk bahasanya: The company is alleged ____ information.",
+        "choices": [
+          "to have withheld",
+          "to withholding",
+          "having withheld"
+        ],
+        "answer": "to have withheld",
+        "explanation": "Reporting passive + perfect infinitive merujuk tindakan terdahulu."
+      },
+      {
+        "prompt": "Padanan bahasa Inggris yang paling tepat untuk “diperkirakan” adalah ...",
+        "choices": [
+          "is estimated",
+          "is alleged",
+          "is widely regarded"
+        ],
+        "answer": "is estimated",
+        "explanation": "“diperkirakan” dalam konteks ini berarti “is estimated”."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Struktur reporting dapat menghindari klaim langsung yang terlalu pasti.",
+        "answer": true,
+        "explanation": "Sumber dan evidential stance tetap perlu jelas."
+      }
+    ],
+    "writing": "Tulis laporan berita singkat dengan enam reporting structures.",
+    "hint": "Bedakan fakta terverifikasi dari dugaan."
+  },
+  {
+    "title": "Hedging dan Cautious Claims",
+    "summary": "Mengendalikan kekuatan klaim dengan appears, tends, arguably, dan may.",
+    "minutes": 40,
+    "pairs": {
+      "tampaknya": "appears to",
+      "cenderung": "tends to",
+      "dapat dikatakan": "arguably",
+      "sampai batas tertentu": "to some extent"
+    },
+    "mcqs": [
+      {
+        "prompt": "The sample is small and more research is needed. Choose the cautious conclusion: The findings ____ the initial hypothesis.",
+        "choices": [
+          "appear to support",
+          "conclusively prove",
+          "definitively establish"
+        ],
+        "answer": "appear to support",
+        "explanation": "Appear to menyatakan interpretasi berhati-hati."
+      },
+      {
+        "prompt": "Padanan bahasa Inggris yang paling tepat untuk “tampaknya” adalah ...",
+        "choices": [
+          "appears to",
+          "tends to",
+          "arguably"
+        ],
+        "answer": "appears to",
+        "explanation": "“tampaknya” dalam konteks ini berarti “appears to”."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Hedging berarti penulis tidak punya pendapat.",
+        "answer": false,
+        "explanation": "Hedging menyesuaikan kepastian dengan kekuatan bukti."
+      }
+    ],
+    "writing": "Ubah sepuluh klaim absolut menjadi klaim akademik yang proporsional.",
+    "hint": "Jangan melemahkan fakta yang benar-benar pasti."
+  },
+  {
+    "title": "Advanced Collocations dan Fixed Expressions",
+    "summary": "Memakai lexical chunks presisi dalam topik abstrak.",
+    "minutes": 41,
+    "pairs": {
+      "menarik kesimpulan": "draw a conclusion",
+      "menimbulkan ancaman": "pose a threat",
+      "memperhitungkan": "take into consideration",
+      "sangat penting": "of paramount importance"
+    },
+    "mcqs": [
+      {
+        "prompt": "Lengkapi kalimat sesuai makna dan bentuk bahasanya: The study ____ serious concerns about data privacy.",
+        "choices": [
+          "raises",
+          "rises",
+          "arises"
+        ],
+        "answer": "raises",
+        "explanation": "Raise concerns adalah collocation formal alami."
+      },
+      {
+        "prompt": "Padanan bahasa Inggris yang paling tepat untuk “menarik kesimpulan” adalah ...",
+        "choices": [
+          "draw a conclusion",
+          "pose a threat",
+          "take into consideration"
+        ],
+        "answer": "draw a conclusion",
+        "explanation": "“menarik kesimpulan” dalam konteks ini berarti “draw a conclusion”."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Collocation dapat berbeda walau sinonim dasarnya mirip.",
+        "answer": true,
+        "explanation": "Raise concern tidak bebas diganti lift concern."
+      }
+    ],
+    "writing": "Bangun lexical notebook 20 collocations dan gunakan sepuluh dalam argumen.",
+    "hint": "Catat grammar pattern dan register."
+  },
+  {
+    "title": "Idioms, Phrasal Verbs, dan Register",
+    "summary": "Menilai kapan ungkapan figuratif sesuai atau terlalu informal.",
+    "minutes": 40,
+    "pairs": {
+      "mengabaikan": "brush aside",
+      "memicu": "spark off",
+      "mempertimbangkan": "weigh up",
+      "inti masalah": "the crux of the matter"
+    },
+    "mcqs": [
+      {
+        "prompt": "Lengkapi kalimat sesuai makna dan bentuk bahasanya: The committee ____ several legitimate concerns.",
+        "choices": [
+          "brushed aside",
+          "brought about",
+          "looked into"
+        ],
+        "answer": "brushed aside",
+        "explanation": "Brush aside adalah transitive phrasal verb bermakna mengabaikan."
+      },
+      {
+        "prompt": "Padanan bahasa Inggris yang paling tepat untuk “mengabaikan” adalah ...",
+        "choices": [
+          "brush aside",
+          "spark off",
+          "weigh up"
+        ],
+        "answer": "brush aside",
+        "explanation": "“mengabaikan” dalam konteks ini berarti “brush aside”."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Idiom selalu cocok untuk laporan akademik formal.",
+        "answer": false,
+        "explanation": "Register dan transparansi makna perlu dipertimbangkan."
+      }
+    ],
+    "writing": "Tulis dua versi opini: percakapan dan laporan formal.",
+    "hint": "Ganti idiom informal dengan padanan formal."
+  },
+  {
+    "title": "Word Formation C1",
+    "summary": "Mengelola multiple affixation, conversion, dan perubahan ejaan.",
+    "minutes": 42,
+    "pairs": {
+      "tak dapat disangkal": "undeniably",
+      "kurang terwakili": "underrepresented",
+      "saling ketergantungan": "interdependence",
+      "kontraproduktif": "counterproductive"
+    },
+    "mcqs": [
+      {
+        "prompt": "Lengkapi kalimat sesuai makna dan bentuk bahasanya: The measure may prove ____ in the long term.",
+        "choices": [
+          "counterproductive",
+          "counterproductively",
+          "counterproductivity"
+        ],
+        "answer": "counterproductive",
+        "explanation": "Counterproductive adalah adjective setelah prove."
+      },
+      {
+        "prompt": "Padanan bahasa Inggris yang paling tepat untuk “tak dapat disangkal” adalah ...",
+        "choices": [
+          "undeniably",
+          "underrepresented",
+          "interdependence"
+        ],
+        "answer": "undeniably",
+        "explanation": "“tak dapat disangkal” dalam konteks ini berarti “undeniably”."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Celah word formation dapat memerlukan prefix dan suffix sekaligus.",
+        "answer": true,
+        "explanation": "Analisis makna negatif, kelas kata, dan agreement."
+      }
+    ],
+    "writing": "Buat 20 keluarga kata tingkat lanjut dan kuis konteksnya.",
+    "hint": "Periksa ejaan saat affix ditambahkan."
+  },
+  {
+    "title": "Connotation, Precision, dan Register",
+    "summary": "Membedakan sinonim menurut sikap, intensitas, dan konteks.",
+    "minutes": 40,
+    "pairs": {
+      "hemat": "economical",
+      "pelit": "stingy",
+      "tegas": "assertive",
+      "agresif": "aggressive"
+    },
+    "mcqs": [
+      {
+        "prompt": "She stated her position firmly but respectfully, without attacking anyone. Her response was ____ rather than aggressive.",
+        "choices": [
+          "assertive",
+          "aggressive",
+          "evasive"
+        ],
+        "answer": "assertive",
+        "explanation": "Assertive berkonotasi tegas secara positif; aggressive lebih negatif."
+      },
+      {
+        "prompt": "Padanan bahasa Inggris yang paling tepat untuk “hemat” adalah ...",
+        "choices": [
+          "economical",
+          "stingy",
+          "assertive"
+        ],
+        "answer": "economical",
+        "explanation": "“hemat” dalam konteks ini berarti “economical”."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Sinonim kamus dapat memiliki konotasi berbeda.",
+        "answer": true,
+        "explanation": "Pilihan kata memengaruhi stance pembaca."
+      }
+    ],
+    "writing": "Buat skala nuansa untuk sepuluh kelompok sinonim dan pakai dalam konteks.",
+    "hint": "Catat positif, netral, negatif, serta register."
+  },
+  {
+    "title": "Cohesion dan Information Structure",
+    "summary": "Mengatur given/new information, thematic progression, dan paragraph flow.",
+    "minutes": 42,
+    "pairs": {
+      "informasi lama": "given information",
+      "informasi baru": "new information",
+      "perkembangan tema": "thematic progression",
+      "rantai leksikal": "lexical chain"
+    },
+    "mcqs": [
+      {
+        "prompt": "“Many rural communities lack reliable internet. Students there cannot consistently access digital courses. This challenge also limits remote work.” What does “this challenge” refer to?",
+        "choices": [
+          "The lack of reliable connectivity.",
+          "A preference for classroom teaching.",
+          "An increase in remote employment."
+        ],
+        "answer": "The lack of reliable connectivity.",
+        "explanation": "Frasa tersebut merangkum masalah konektivitas, yang memengaruhi pendidikan dan pekerjaan. Kalimat tidak menyatakan preferensi belajar."
+      },
+      {
+        "prompt": "Padanan bahasa Inggris yang paling tepat untuk “informasi lama” adalah ...",
+        "choices": [
+          "given information",
+          "new information",
+          "thematic progression"
+        ],
+        "answer": "given information",
+        "explanation": "“informasi lama” dalam konteks ini berarti “given information”."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Koherensi lebih luas daripada connector eksplisit.",
+        "answer": true,
+        "explanation": "Urutan gagasan dan lexical chain juga penting."
+      }
+    ],
+    "writing": "Analisis kohesi artikel lalu tulis ulang satu paragraf yang lompat-lompat.",
+    "hint": "Lacak topic sentence, reference, dan progression."
+  },
+  {
+    "title": "Argumentation dan Counterargument",
+    "summary": "Menyusun klaim, dasar, bukti, sanggahan, dan respons.",
+    "minutes": 46,
+    "pairs": {
+      "klaim": "claim",
+      "dasar argumen": "warrant",
+      "sanggahan": "rebuttal",
+      "bukti pendukung": "supporting evidence"
+    },
+    "mcqs": [
+      {
+        "prompt": "An opponent argues that a free library service is expensive. Which response concedes the cost while defending the service?",
+        "choices": [
+          "Since the service is expensive, there can be no benefit.",
+          "While the initial cost is substantial, the service reduces long-term barriers to learning.",
+          "The opponent has not understood what a library is."
+        ],
+        "answer": "While the initial cost is substantial, the service reduces long-term barriers to learning.",
+        "explanation": "Respons mengakui biaya awal lalu memberi alasan tandingan yang relevan. Respons lain menyerah tanpa evaluasi atau menyerang lawan."
+      },
+      {
+        "prompt": "Padanan bahasa Inggris yang paling tepat untuk “klaim” adalah ...",
+        "choices": [
+          "claim",
+          "warrant",
+          "rebuttal"
+        ],
+        "answer": "claim",
+        "explanation": "“klaim” dalam konteks ini berarti “claim”."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Counterargument yang baik direpresentasikan secara adil.",
+        "answer": true,
+        "explanation": "Straw man melemahkan kualitas argumen."
+      }
+    ],
+    "writing": "Tulis argumen 230 kata dengan counterargument dan rebuttal yang adil.",
+    "hint": "Bedakan claim, evidence, warrant, dan limitation."
+  },
+  {
+    "title": "Sintesis dan Cross-text Comparison",
+    "summary": "Membandingkan posisi beberapa penulis tanpa sekadar merangkum terpisah.",
+    "minutes": 45,
+    "pairs": {
+      "kesamaan": "convergence",
+      "perbedaan": "divergence",
+      "mensintesis": "synthesise",
+      "sudut pandang": "perspective"
+    },
+    "mcqs": [
+      {
+        "prompt": "Writer A: “Access should be universal and funded through taxation.” Writer B: “Everyone should have access, but a subsidised membership model would be fairer.” What is their main point of disagreement?",
+        "choices": [
+          "Whether universal access is desirable.",
+          "Whether anyone should pay for the service.",
+          "How universal access should be financed."
+        ],
+        "answer": "How universal access should be financed.",
+        "explanation": "Keduanya mendukung akses universal. Perbedaannya pajak versus keanggotaan bersubsidi, bukan apakah pendanaan diperlukan."
+      },
+      {
+        "prompt": "Padanan bahasa Inggris yang paling tepat untuk “kesamaan” adalah ...",
+        "choices": [
+          "convergence",
+          "divergence",
+          "synthesise"
+        ],
+        "answer": "convergence",
+        "explanation": "“kesamaan” dalam konteks ini berarti “convergence”."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Sintesis menghubungkan sumber berdasarkan tema.",
+        "answer": true,
+        "explanation": "Ia lebih dari dua ringkasan berurutan."
+      }
+    ],
+    "writing": "Tulis sintesis 180 kata dari dua pandangan pendek buatanmu.",
+    "hint": "Kelompokkan berdasarkan isu, bukan berdasarkan penulis."
+  },
+  {
+    "title": "Use of English: Multiple-choice Cloze C1",
+    "summary": "Memilih idiom, fixed phrase, collocation, dan subtle meaning.",
+    "minutes": 45,
+    "pairs": {
+      "ungkapan tetap": "fixed expression",
+      "makna halus": "subtle meaning",
+      "batasan": "constraint",
+      "kecocokan": "fit"
+    },
+    "mcqs": [
+      {
+        "prompt": "“The proposal promises change, but it fails to deal adequately with the underlying issue.” Complete the equivalent: The proposal falls ____ addressing the underlying issue.",
+        "choices": [
+          "short of",
+          "out of",
+          "away from"
+        ],
+        "answer": "short of",
+        "explanation": "Fall short of berarti gagal memenuhi standar/tujuan. Of diikuti bentuk -ing: addressing."
+      },
+      {
+        "prompt": "Padanan bahasa Inggris yang paling tepat untuk “ungkapan tetap” adalah ...",
+        "choices": [
+          "fixed expression",
+          "subtle meaning",
+          "constraint"
+        ],
+        "answer": "fixed expression",
+        "explanation": "“ungkapan tetap” dalam konteks ini berarti “fixed expression”."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Semua opsi cloze dapat tampak gramatikal tetapi hanya satu collocation tepat.",
+        "answer": true,
+        "explanation": "Konteks leksikal menentukan jawaban."
+      }
+    ],
+    "writing": "Buat cloze 150 kata dengan delapan pilihan bernuansa.",
+    "hint": "Jelaskan mengapa tiga distractor salah."
+  },
+  {
+    "title": "Use of English: Open Cloze C1",
+    "summary": "Menemukan function word dalam struktur kompleks dan discourse relation.",
+    "minutes": 45,
+    "pairs": {
+      "inversi": "inversion",
+      "penentu": "determiner",
+      "kata penghubung": "linker",
+      "kata rujukan": "reference word"
+    },
+    "mcqs": [
+      {
+        "prompt": "Complete the formal sentence: “Not until later ____ the implications become clear.”",
+        "choices": [
+          "had",
+          "did",
+          "were"
+        ],
+        "answer": "did",
+        "explanation": "Not until di awal memicu inversion. Karena sesudah subjek digunakan become (bentuk dasar), auxiliary yang tepat adalah did."
+      },
+      {
+        "prompt": "Padanan bahasa Inggris yang paling tepat untuk “inversi” adalah ...",
+        "choices": [
+          "inversion",
+          "determiner",
+          "linker"
+        ],
+        "answer": "inversion",
+        "explanation": "“inversi” dalam konteks ini berarti “inversion”."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Open cloze membutuhkan satu kata persis per celah.",
+        "answer": true,
+        "explanation": "Contraction dan spelling mengikuti aturan tugas."
+      }
+    ],
+    "writing": "Tulis open cloze delapan celah dan anotasi grammar tiap jawaban.",
+    "hint": "Cari pola lokal dan hubungan antarkalimat."
+  },
+  {
+    "title": "Use of English: Key Word Transformations C1",
+    "summary": "Menghasilkan ekuivalensi kompleks dalam tiga sampai enam kata.",
+    "minutes": 48,
+    "pairs": {
+      "parafrasa": "paraphrase",
+      "ekuivalensi": "equivalence",
+      "batas kata": "word limit",
+      "struktur target": "target structure"
+    },
+    "mcqs": [
+      {
+        "prompt": "Keep the meaning: “This door must never be left unlocked.” Complete: Under no circumstances ____ unlocked.",
+        "choices": [
+          "this door should be left",
+          "should this door be leaving",
+          "should this door be left"
+        ],
+        "answer": "should this door be left",
+        "explanation": "Under no circumstances memerlukan inversion should + subject, lalu bentuk pasif be left. Opsi lain gagal pada inversion atau bentuk pasif."
+      },
+      {
+        "prompt": "Padanan bahasa Inggris yang paling tepat untuk “parafrasa” adalah ...",
+        "choices": [
+          "paraphrase",
+          "equivalence",
+          "word limit"
+        ],
+        "answer": "paraphrase",
+        "explanation": "“parafrasa” dalam konteks ini berarti “paraphrase”."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Perubahan kecil tense dapat mengubah makna transformation.",
+        "answer": true,
+        "explanation": "Semua komponen makna harus dipertahankan."
+      }
+    ],
+    "writing": "Buat 12 transformation mencakup inversion, cleft, reporting, dan conditional.",
+    "hint": "Hitung kata sesuai konvensi Cambridge."
+  },
+  {
+    "title": "Reading C1: Gapped Text dan Struktur Wacana",
+    "summary": "Merekonstruksi paragraf melalui reference, argument flow, dan lexical links.",
+    "minutes": 46,
+    "pairs": {
+      "paragraf hilang": "missing paragraph",
+      "alur argumen": "argument flow",
+      "rujukan balik": "back-reference",
+      "antisipasi": "forward reference"
+    },
+    "mcqs": [
+      {
+        "prompt": "“Survey respondents reported reading less news, yet publisher data showed increased article views. This apparent contradiction may reflect repeated visits by a small group.” Which two findings appear to conflict?",
+        "choices": [
+          "Lower reported reading and higher recorded article views.",
+          "Repeated visits and a small group of users.",
+          "Survey respondents and publishers both reading less news."
+        ],
+        "answer": "Lower reported reading and higher recorded article views.",
+        "explanation": "Contradiction merujuk dua temuan sebelumnya. Repeated visits diajukan sebagai kemungkinan penjelasannya, bukan salah satu temuan yang berlawanan."
+      },
+      {
+        "prompt": "Padanan bahasa Inggris yang paling tepat untuk “paragraf hilang” adalah ...",
+        "choices": [
+          "missing paragraph",
+          "argument flow",
+          "back-reference"
+        ],
+        "answer": "missing paragraph",
+        "explanation": "“paragraf hilang” dalam konteks ini berarti “missing paragraph”."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Kecocokan topik saja cukup untuk memasang paragraf.",
+        "answer": false,
+        "explanation": "Hubungan sebelum dan sesudah celah harus sama-sama cocok."
+      }
+    ],
+    "writing": "Buat teks lima paragraf, lepas dua paragraf, lalu jelaskan semua cohesion clues.",
+    "hint": "Cari pronoun, tense, lexical chain, dan logic."
+  },
+  {
+    "title": "Reading C1: Attitude, Implication, dan Cross-text",
+    "summary": "Menafsirkan stance tersirat dan membandingkan perspektif.",
+    "minutes": 47,
+    "pairs": {
+      "keberatan": "reservation",
+      "persetujuan terbatas": "qualified agreement",
+      "implikasi": "implication",
+      "sikap": "stance"
+    },
+    "mcqs": [
+      {
+        "prompt": "“The report offers an original perspective and deserves attention. Its conclusions, however, depend on a sample too narrow to justify the sweeping claims.” What is the reviewer’s stance?",
+        "choices": [
+          "Unreserved admiration for both argument and method.",
+          "Qualified praise with reservations about the evidence.",
+          "Complete rejection of the report’s originality."
+        ],
+        "answer": "Qualified praise with reservations about the evidence.",
+        "explanation": "Original perspective dan deserves attention adalah pujian; narrow sample dan sweeping claims membatasi dukungan terhadap kesimpulannya."
+      },
+      {
+        "prompt": "Padanan bahasa Inggris yang paling tepat untuk “keberatan” adalah ...",
+        "choices": [
+          "reservation",
+          "qualified agreement",
+          "implication"
+        ],
+        "answer": "reservation",
+        "explanation": "“keberatan” dalam konteks ini berarti “reservation”."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Sikap C1 sering disampaikan secara tidak langsung.",
+        "answer": true,
+        "explanation": "Hedging, irony, dan contrast membawa stance."
+      }
+    ],
+    "writing": "Bandingkan empat paragraf opini dan petakan agreement/disagreement.",
+    "hint": "Dukung setiap inferensi dengan wording spesifik."
+  },
+  {
+    "title": "Writing C1: Discursive Essay",
+    "summary": "Memilih dua poin, mengevaluasi kepentingannya, dan mempertahankan posisi.",
+    "minutes": 55,
+    "pairs": {
+      "mengevaluasi": "evaluate",
+      "membenarkan": "justify",
+      "prioritas": "priority",
+      "implikasi": "implication"
+    },
+    "mcqs": [
+      {
+        "prompt": "An essay compares accessibility and prestige when allocating public education funding. Which conclusion weighs the alternatives and states a priority?",
+        "choices": [
+          "Prestige is a word used frequently in education.",
+          "The next section will introduce several unrelated funding models.",
+          "On balance, accessibility deserves priority: prestige may attract attention, but wider access delivers benefits to more learners."
+        ],
+        "answer": "On balance, accessibility deserves priority: prestige may attract attention, but wider access delivers benefits to more learners.",
+        "explanation": "Kesimpulan menimbang nilai prestige sekaligus memberi alasan mengutamakan akses, bukan sekadar menyatakan istilah atau membuka topik baru."
+      },
+      {
+        "prompt": "Padanan bahasa Inggris yang paling tepat untuk “mengevaluasi” adalah ...",
+        "choices": [
+          "evaluate",
+          "justify",
+          "priority"
+        ],
+        "answer": "evaluate",
+        "explanation": "“mengevaluasi” dalam konteks ini berarti “evaluate”."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Esai C1 Advanced ditargetkan 220–260 kata.",
+        "answer": true,
+        "explanation": "Pengembangan, organisasi, register, dan kontrol bahasa dinilai."
+      }
+    ],
+    "writing": "Tulis esai 220–260 kata yang mengevaluasi dua cara meningkatkan pendidikan.",
+    "hint": "Bangun kriteria evaluasi, bukan daftar pro-kontra."
+  },
+  {
+    "title": "Writing C1: Proposal, Report, Review, dan Email",
+    "summary": "Mengadaptasi struktur, register, dan rekomendasi untuk pembaca tertentu.",
+    "minutes": 55,
+    "pairs": {
+      "ruang lingkup": "scope",
+      "temuan": "findings",
+      "usulan": "proposal",
+      "rekomendasi": "recommendation"
+    },
+    "mcqs": [
+      {
+        "prompt": "Choose the formal recommendation using the mandative subjunctive: “It is recommended that the scheme ____ for another year.”",
+        "choices": [
+          "be extended",
+          "is extending",
+          "has extended"
+        ],
+        "answer": "be extended",
+        "explanation": "Mandative subjunctive memakai be tanpa perubahan subjek. Extended membentuk pasif karena program menerima perpanjangan."
+      },
+      {
+        "prompt": "Padanan bahasa Inggris yang paling tepat untuk “ruang lingkup” adalah ...",
+        "choices": [
+          "scope",
+          "findings",
+          "proposal"
+        ],
+        "answer": "scope",
+        "explanation": "“ruang lingkup” dalam konteks ini berarti “scope”."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Semua genre C1 memakai struktur dan register identik.",
+        "answer": false,
+        "explanation": "Tujuan dan target reader menentukan pilihan bahasa."
+      }
+    ],
+    "writing": "Pilih satu tugas 220–260 kata dan tulis untuk pembaca yang ditentukan.",
+    "hint": "Gunakan heading hanya bila sesuai genre."
+  },
+  {
+    "title": "Listening dan Speaking C1",
+    "summary": "Menangkap stance kompleks lalu berspekulasi, mengevaluasi, dan bernegosiasi.",
+    "minutes": 52,
+    "pairs": {
+      "menyiratkan": "imply",
+      "berspekulasi": "speculate",
+      "mengevaluasi": "evaluate",
+      "mencapai konsensus": "reach a consensus"
+    },
+    "mcqs": [
+      {
+        "prompt": "Baca transkrip: “We explored every viable alternative. Given the funding cut, postponement was the only option left.” What does the speaker imply?",
+        "choices": [
+          "The team preferred postponement before exploring alternatives.",
+          "The financial constraint left no workable alternative to postponement.",
+          "The funding cut created several new options."
+        ],
+        "answer": "The financial constraint left no workable alternative to postponement.",
+        "explanation": "Every viable alternative dan only option left mendukung inferensi bahwa penundaan tak terhindarkan dalam keadaan tersebut. Ini analisis transkrip, bukan pengujian menyimak audio."
+      },
+      {
+        "prompt": "Padanan bahasa Inggris yang paling tepat untuk “menyiratkan” adalah ...",
+        "choices": [
+          "imply",
+          "speculate",
+          "evaluate"
+        ],
+        "answer": "imply",
+        "explanation": "“menyiratkan” dalam konteks ini berarti “imply”."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Speaking C1 membutuhkan pengembangan ide dan respons kolaboratif.",
+        "answer": true,
+        "explanation": "Range, discourse management, pronunciation, dan interaction dinilai."
+      }
+    ],
+    "writing": "Lakukan long turn satu menit dan diskusi keputusan tiga menit tentang isu abstrak.",
+    "hint": "Bandingkan, hipotesiskan, evaluasi, dan undang respons."
+  },
+  {
+    "title": "Review Terpadu C1 Advanced",
+    "summary": "Menggabungkan presisi, fleksibilitas, analisis, dan genre Cambridge C1.",
+    "minutes": 60,
+    "pairs": {
+      "fleksibilitas": "flexibility",
+      "presisi": "precision",
+      "implisit": "implicit",
+      "kontrol wacana": "discourse control"
+    },
+    "mcqs": [
+      {
+        "prompt": "A proposal uses sophisticated vocabulary but never identifies a feasible action or who would carry it out. Which revision would most improve its effectiveness?",
+        "choices": [
+          "Replace every common word with a rarer synonym.",
+          "Add longer sentences without changing the content.",
+          "Specify an actionable recommendation, responsible parties, and supporting reasons."
+        ],
+        "answer": "Specify an actionable recommendation, responsible parties, and supporting reasons.",
+        "explanation": "Proposal perlu membantu keputusan dan tindakan. Kompleksitas bahasa saja tidak menggantikan rekomendasi yang jelas, layak, dan didukung alasan."
+      },
+      {
+        "prompt": "Padanan bahasa Inggris yang paling tepat untuk “fleksibilitas” adalah ...",
+        "choices": [
+          "flexibility",
+          "precision",
+          "implicit"
+        ],
+        "answer": "flexibility",
+        "explanation": "“fleksibilitas” dalam konteks ini berarti “flexibility”."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "C1 berarti tidak pernah membuat slip apa pun.",
+        "answer": false,
+        "explanation": "C1 menunjukkan kontrol tinggi, bukan kesempurnaan absolut."
+      }
+    ],
+    "writing": "Buat portofolio akhir: Use of English set, esai 240 kata, sintesis bacaan, dan rekaman diskusi.",
+    "hint": "Nilai content, communicative achievement, organisation, language, dan interaction."
+  }
+]

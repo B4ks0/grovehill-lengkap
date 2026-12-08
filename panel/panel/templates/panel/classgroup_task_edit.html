@@ -1,0 +1,30 @@
+{% extends "panel/base.html" %}
+{% block content %}
+<div class="mb-3"><a href="{% url 'panel:classgroup_detail' g.id %}" class="text-decoration-none">&larr; {{ g.name }}</a></div>
+<h1 class="h4 mb-1"><span class="panel-icon icon-edit" aria-hidden="true"></span> Edit Tugas Kelompok</h1>
+<p class="text-secondary small mb-3">Perubahan otomatis berlaku untuk <strong>{{ count }} murid</strong> di kelompok ini.</p>
+<form method="post" style="max-width:44rem">
+  {% csrf_token %}
+  <input type="hidden" name="old_title" value="{{ old_title }}">
+  <div class="row g-2">
+    <div class="col-12"><label class="form-label small mb-0">Judul tugas *</label>
+      <input name="title" class="form-control form-control-sm" required maxlength="255" value="{{ form.title }}"></div>
+    <div class="col-6"><label class="form-label small mb-0">Jenis</label>
+      <select name="assignment_type" class="form-select form-select-sm">
+        {% for t in task_types %}<option value="{{ t }}" {% if form.assignment_type == t %}selected{% endif %}>{{ t }}</option>{% endfor %}
+      </select></div>
+    <div class="col-6"><label class="form-label small mb-0">Skill focus</label>
+      <input name="skill_focus" class="form-control form-control-sm" value="{{ form.skill_focus }}"></div>
+    <div class="col-12"><label class="form-label small mb-0">Instruksi / brief</label>
+      <textarea name="brief" class="form-control form-control-sm" rows="4">{{ form.brief }}</textarea></div>
+    <div class="col-4"><label class="form-label small mb-0">Deadline</label>
+      <input type="date" name="due_on" class="form-control form-control-sm" value="{{ form.due_on }}"></div>
+    <div class="col-4"><label class="form-label small mb-0">Poin</label>
+      <input type="number" name="points" class="form-control form-control-sm" value="{{ form.points }}" min="0"></div>
+    <div class="col-4"><label class="form-label small mb-0">Estimasi menit</label>
+      <input type="number" name="estimated_minutes" class="form-control form-control-sm" value="{{ form.estimated_minutes }}" min="1"></div>
+  </div>
+  <button class="btn btn-primary btn-sm mt-3">Simpan ke {{ count }} murid</button>
+  <a href="{% url 'panel:classgroup_detail' g.id %}" class="btn btn-secondary btn-sm mt-3">Batal</a>
+</form>
+{% endblock %}

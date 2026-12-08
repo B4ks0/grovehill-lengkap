@@ -1,0 +1,152 @@
+{% extends "panel/base.html" %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <h1 class="h4 mb-0">Sesi Belajar</h1>
+  <a href="{% url 'panel:list' 'publications' %}" class="btn btn-outline-secondary btn-sm">Semua data sesi</a>
+</div>
+<form id="board-filter" class="d-flex flex-wrap gap-2 align-items-end mb-3" method="get">
+  <div>
+    <label for="board-program" class="form-label small text-secondary mb-0">Program</label>
+    <select id="board-program" name="program" class="form-select form-select-sm" required>
+      <option value="" {% if not program %}selected{% endif %}>Pilih program</option>
+      <option value="privat" {% if program == 'privat' %}selected{% endif %}>Privat</option>
+      <option value="classroom" {% if program == 'classroom' %}selected{% endif %}>Classroom</option>
+    </select>
+  </div>
+  {% if program == 'privat' %}
+  <div>
+    <label for="board-student" class="form-label small text-secondary mb-0">Pelajar privat</label>
+    <select id="board-student" name="student" class="form-select form-select-sm" required onchange="this.form.submit()">
+      <option value="" {% if not student %}selected{% endif %}>Pilih pelajar</option>
+      {% for st in students %}<option value="{{ st.pk }}" {% if student and st.pk == student.pk %}selected{% endif %}>{{ st.nama_lengkap }}</option>{% endfor %}
+    </select>
+  </div>
+  {% elif program == 'classroom' %}
+  <div>
+    <label for="board-classroom" class="form-label small text-secondary mb-0">Classroom</label>
+    <select id="board-classroom" name="cg" class="form-select form-select-sm" required onchange="this.form.submit()">
+      <option value="" {% if not group %}selected{% endif %}>Pilih kelas</option>
+      {% for g in classgroups %}<option value="{{ g.pk }}" {% if group and g.pk == group.pk %}selected{% endif %}>{{ g.name }}</option>{% endfor %}
+    </select>
+  </div>
+  {% endif %}
+  {% if program %}
+  <div>
+    <label for="board-month" class="form-label small text-secondary mb-0">Bulan pembelajaran</label>
+    <input id="board-month" type="month" name="month" value="{{ month }}" class="form-control form-control-sm" required onchange="this.form.submit()">
+  </div>
+  {% endif %}
+  {% if ready %}
+  <span id="board-count" class="badge text-bg-{% if filled >= expected %}success{% elif filled > 0 %}info{% else %}secondary{% endif %} ms-2 mb-1">{{ filled }}/{{ expected }} sesi tercatat</span>
+  <span id="board-completed" class="text-secondary small mb-1">{{ completed }} selesai</span>
+  {% endif %}
+</form>
+{% if ready %}
+<div class="text-secondary small mb-3">
+  <strong>{% if classroom %}{{ group.name }}{% else %}{{ student.nama_lengkap }}{% endif %}</strong> · {% if classroom %}Classroom · {{ member_count }} anggota{% else %}Privat{% endif %} · {{ month }} · {{ expected }} sesi/bulan
+  {% if classroom %}<br>Sesi dan materi dikelola sekali untuk seluruh kelas, bukan per anggota.{% endif %}
+</div>
+{% if classroom and not member_count %}<div class="alert alert-warning py-2 small">Kelas belum memiliki anggota Classroom. Tambahkan anggota sebelum membuat sesi.</div>{% endif %}
+{% if filled == 0 %}<p class="text-secondary small">Belum ada sesi yang direncanakan untuk bulan ini. Slot di bawah mengikuti jumlah sesi yang ditentukan.</p>{% endif %}
+{% if filled > expected %}<div class="alert alert-warning py-2 small">Ada {{ filled }} sesi tersimpan, melebihi ketentuan {{ expected }} sesi/bulan. Seluruh data tetap ditampilkan.</div>{% endif %}
+<div class="row g-3">
+  {% for s in slots %}
+  <div class="col-12 col-md-6 col-xl-3 board-slot" data-session-id="{% if s.obj %}{{ s.obj.pk }}{% endif %}">
+    {% if s.obj %}
+    <div class="card h-100 shadow-sm">
+      <div class="card-body py-3 d-flex flex-column">
+        <div class="d-flex justify-content-between gap-2 mb-2">
+          <span class="badge text-bg-secondary">Sesi {{ s.n }}</span>
+          <span class="text-secondary small">{{ s.obj.tanggal|date:'d M Y' }}</span>
+        </div>
+        <div class="fw-semibold mb-2" style="min-height:2.4em">{{ s.obj.topik|default:'Tanpa judul' }}</div>
+        {% if s.materials %}
+        <div class="text-secondary small mb-1">{{ s.materials|length }} materi Pustaka</div>
+        <ul class="small ps-3 mb-3">
+          {% for material in s.materials %}<li><a href="{% url 'panel:library_edit' material.pk %}" class="text-decoration-none">{{ material.title }}</a></li>{% endfor %}
+        </ul>
+        {% elif s.obj.materi %}<p class="text-secondary small mb-3">Materi lama tersimpan pada sesi ini.</p>
+        {% else %}<p class="text-secondary small mb-3">Belum ada materi Pustaka yang ditautkan.</p>{% endif %}
+        <div class="d-flex gap-1 mt-auto">
+          <a href="{% url 'panel:edit' 'publications' s.obj.pk %}" class="btn btn-sm btn-outline-primary">Edit sesi &amp; materi</a>
+          <a href="{% url 'panel:detail' 'publications' s.obj.pk %}" class="btn btn-sm btn-outline-secondary">Detail</a>
+        </div>
+        <div class="gh-done mt-2" data-pk="{{ s.obj.pk }}" data-status="{{ s.obj.status }}" data-mode="{{ s.obj.mode }}"></div>
+      </div>
+    </div>
+    {% else %}
+    <a href="{{ s.add_url }}" class="card h-100 text-decoration-none border-2" style="border-style:dashed">
+      <div class="card-body py-3 text-center text-secondary d-flex flex-column justify-content-center">
+        <span class="badge text-bg-light text-secondary mb-2 align-self-center">Sesi {{ s.n }}</span>
+        <div class="fw-semibold">Tambah sesi</div>
+        {% if s.suggest %}<div class="small mt-1">Tanggal usulan: {{ s.suggest }}</div>{% endif %}
+        <div class="small mt-1">{% if classroom and group %}Berlaku untuk seluruh kelas{% else %}Rencana belum dibuat{% endif %}</div>
+      </div>
+    </a>
+    {% endif %}
+  </div>
+  {% endfor %}
+</div>
+{% else %}<p class="text-secondary small">{% if not program %}Pilih Privat atau Classroom terlebih dahulu.{% elif classroom %}Pilih kelas untuk melihat sesi dan materi bersama.{% else %}Pilih pelajar privat untuk melihat sesi belajar.{% endif %}</p>{% endif %}
+{% if ready %}{% include 'panel/_pagination.html' %}{% endif %}
+<form id="gh-csrf" class="d-none">{% csrf_token %}</form>
+<div id="board-feedback" class="text-danger small mt-3" role="alert" hidden></div>
+<script>
+(function () {
+  const filters = document.getElementById('board-filter');
+  document.getElementById('board-program').addEventListener('change', () => {
+    for (const name of ['student', 'cg']) { const field = filters.elements.namedItem(name); if (field) field.disabled = true; }
+    filters.submit();
+  });
+  const csrf = document.querySelector('#gh-csrf [name=csrfmiddlewaretoken]')?.value;
+  const feedback = document.getElementById('board-feedback');
+  const completedLabel = document.getElementById('board-completed');
+  let completedCount = {{ completed|default:0 }};
+  function render(el) {
+    if (el._busy) return;
+    el.replaceChildren();
+    const done = el.dataset.status === 'completed';
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'btn btn-sm w-100 ' + (done ? 'btn-success' : 'btn-outline-secondary');
+    const mode = el.dataset.mode === 'online' ? 'Online' : (el.dataset.mode === 'kunjungan' ? 'Kunjungan' : '');
+    button.textContent = done ? 'Selesai' + (mode ? ' · ' + mode : '') : 'Tandai selesai';
+    button.title = done ? 'Batalkan tanda selesai' : 'Pilih cara pembelajaran';
+    button.onclick = () => done ? toggle(el, '') : choose(el);
+    el.append(button);
+  }
+  function choose(el) {
+    el.replaceChildren();
+    const wrap = document.createElement('div');
+    wrap.className = 'd-flex gap-1 flex-wrap';
+    for (const [mode, label] of [['kunjungan','Kunjungan'], ['online','Online']]) {
+      const button = document.createElement('button');
+      button.type = 'button';button.className = 'btn btn-sm btn-outline-primary flex-fill';button.textContent = label;
+      button.onclick = () => toggle(el, mode);wrap.append(button);
+    }
+    const cancel = document.createElement('button');
+    cancel.type = 'button';cancel.className = 'btn btn-sm btn-outline-secondary';cancel.textContent = 'Batal';
+    cancel.onclick = () => render(el);wrap.append(cancel);el.append(wrap);
+  }
+  async function toggle(el, mode) {
+    const wasDone = el.dataset.status === 'completed';
+    el._busy = true;feedback.hidden = true;
+    el.querySelectorAll('button').forEach(button => button.disabled = true);
+    try {
+      const body = new URLSearchParams({mode});
+      const response = await fetch('/m/publications/' + el.dataset.pk + '/toggle/', {
+        method:'POST',headers:{'X-CSRFToken':csrf,'Content-Type':'application/x-www-form-urlencoded'},body:body.toString()
+      });
+      const data = await response.json();
+      if (!response.ok || typeof data.done !== 'boolean') throw new Error(data.error || 'Gagal menyimpan status sesi.');
+      el.dataset.status = data.status || '';el.dataset.mode = data.mode || '';
+      if (wasDone !== data.done) completedCount += data.done ? 1 : -1;
+      if (completedLabel) completedLabel.textContent = completedCount + ' selesai';
+    } catch (error) {
+      feedback.textContent = error.message || 'Gagal terhubung ke server. Coba lagi.';feedback.hidden = false;
+    } finally {el._busy = false;render(el);}
+  }
+  document.querySelectorAll('.gh-done').forEach(render);
+})();
+</script>
+{% endblock %}

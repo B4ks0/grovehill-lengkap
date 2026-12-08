@@ -1,0 +1,7 @@
+{% extends 'panel/base.html' %}
+{% block content %}
+<h1 class="h4 mb-3">Hapus gratis bulanan</h1>
+<div class="card card-body" style="max-width:620px"><p><strong>{{ obj.student.nama_lengkap }}</strong> · {{ obj.month_label }}</p>
+{% if obj.can_delete %}<p class="small text-secondary">Bulan ini kembali dibayar normal. Tagihan lama yang belum dibayar akan muncul lagi; jika belum pernah dibuat, tagihan dapat dibuat dari halaman kelas.</p><form method="post">{% csrf_token %}<button class="btn btn-primary">Hapus pengaturan</button> <a href="{% url 'panel:free_months' %}" class="btn btn-outline-secondary">Batal</a></form>
+{% else %}<p class="small text-secondary">Bulan yang sudah lewat disimpan sebagai riwayat dan tidak dapat dihapus.</p><a href="{% url 'panel:free_months' %}">Kembali ke daftar</a>{% endif %}</div>
+{% endblock %}

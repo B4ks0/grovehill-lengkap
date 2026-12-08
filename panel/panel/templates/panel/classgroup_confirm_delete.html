@@ -1,0 +1,15 @@
+{% extends "panel/base.html" %}
+{% block content %}
+<div class="mb-3"><a href="{% url 'panel:classgroup_detail' g.id %}" class="text-decoration-none">&larr; {{ g.name }}</a></div>
+<h1 class="h4 mb-3 text-danger">Hapus kelompok "{{ g.name }}"?</h1>
+<div class="alert alert-warning" style="max-width:44rem">
+  Kelompok ini punya <strong>{{ members }}</strong> murid. Menghapus kelompok hanya
+  <strong>melepas</strong> murid, tugas, dan materi dari kelompok — <strong>data murid &amp; tugas/materi
+  yang sudah dibuat TIDAK ikut terhapus</strong>. Murid akan kembali jadi "belum punya kelompok".
+</div>
+<form method="post" action="{% url 'panel:classgroup_delete' g.id %}">
+  {% csrf_token %}
+  <button class="btn btn-danger">Ya, hapus kelompok</button>
+  <a href="{% url 'panel:classgroup_detail' g.id %}" class="btn btn-secondary">Batal</a>
+</form>
+{% endblock %}

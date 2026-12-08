@@ -1,0 +1,179 @@
+{% extends "panel/base.html" %}
+{% block content %}
+<style>
+  .write-preview { position: sticky; top: 1rem; max-height: calc(100vh - 2rem); overflow-y: auto;
+                   font-size: .95rem; line-height: 1.7; }
+  .write-preview h4 { font-weight: 800; margin-top: 1.4rem; }
+  .write-preview h6 { font-weight: 700; margin-top: 1rem; color: var(--bs-secondary-color);
+                      text-transform: uppercase; letter-spacing: .04em; font-size: .8rem; }
+  .write-preview blockquote { border-left: 4px solid var(--bs-primary); background: var(--bs-tertiary-bg);
+                              padding: .6rem .9rem; border-radius: 0 .5rem .5rem 0; font-style: italic; }
+  .write-preview .q-box { border: 1px solid var(--bs-warning-border-subtle); background: var(--bs-warning-bg-subtle);
+                          border-radius: .5rem; padding: .6rem .9rem; margin: .8rem 0; }
+  .blk { border: 1px solid var(--bs-border-color); border-radius: .5rem; padding: .5rem; margin-bottom: .6rem;
+         background: var(--bs-tertiary-bg); }
+  @media (max-width: 992px) { .preview-col { display: none; } }
+</style>
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+  <h1 class="h5 mb-0"><span class="panel-icon icon-edit" aria-hidden="true"></span> Article Editor
+    <span class="badge text-bg-light text-secondary">{{ owner_label }} · {{ obj.tanggal }}</span></h1>
+  <div>
+    <a href="{% url 'panel:read' slug obj.pk %}" class="btn btn-outline-secondary btn-sm"><span class="panel-icon icon-book" aria-hidden="true"></span> Read</a>
+    <a href="{% url 'panel:edit' slug obj.pk %}" class="btn btn-outline-secondary btn-sm">All fields</a>
+  </div>
+</div>
+{% if error %}<div class="alert alert-danger">{{ error }}</div>{% endif %}
+
+<form method="post">
+  {% csrf_token %}
+  <div class="row g-4">
+    <div class="col-lg-6">
+      <label class="form-label fw-semibold">Edition title</label>
+      <input type="text" name="topik" id="w-title" class="form-control mb-3" value="{{ obj.topik }}" maxlength="300">
+
+      <label class="form-label fw-semibold">Article content</label>
+      <div class="form-text mb-1"><span class="panel-icon icon-lightbulb" aria-hidden="true"></span> Sitasi: taruh kursor di teks, lalu pakai dropdown <b><span class="panel-icon icon-link" aria-hidden="true"></span> Sisip sitasi</b> di bawah blok untuk menautkan ke pertemuan lain — muncul sebagai link <i>(lihat …)</i> di materi siswa. Rapikan teks di dalam <code>[[lihat|N|…]]</code> sesukamu.</div>
+      <div id="w-editor"></div>
+      <textarea name="{{ field }}" id="w-raw" class="d-none">{{ raw }}</textarea>
+
+      <div class="d-flex gap-2 mt-3 mb-5">
+        <button class="btn btn-primary"><span class="panel-icon icon-save" aria-hidden="true"></span> Save article</button>
+        <a href="{% url 'panel:read' slug obj.pk %}" class="btn btn-outline-secondary">Cancel</a>
+      </div>
+    </div>
+
+    <div class="col-lg-6 preview-col">
+      <div class="text-secondary small text-uppercase fw-bold mb-2">Live preview</div>
+      <div class="write-preview border rounded p-3 bg-body" id="w-preview"></div>
+    </div>
+  </div>
+</form>
+
+<script>
+  const TYPES = {
+    heading:    { label: '𝗛 Heading',    hint: 'Section title' },
+    subheading: { label: 'h Subheading', hint: 'Sub-section title' },
+    paragraph:  { label: '¶ Paragraph',  hint: 'Body text' },
+    quote:      { label: ' Quote',      hint: 'Quoted text', hasSource: true },
+    list:       { label: '• List',       hint: 'One item per line' },
+    question:   { label: '? Question',   hint: 'Discussion question' },
+  };
+  const rawEl = document.getElementById('w-raw');
+  const editor = document.getElementById('w-editor');
+  const preview = document.getElementById('w-preview');
+  const titleEl = document.getElementById('w-title');
+
+  // Target sitasi "(lihat …)": pertemuan lain milik siswa yang sama.
+  const CITE = {{ cite_targets|safe }};
+  const CITE_OTHERS = CITE.filter(c => !c.current);
+
+  // sisip teks di posisi kursor textarea, lalu picu 'input' agar tersimpan
+  const insertAtCursor = (inp, text) => {
+    const s = inp.selectionStart ?? inp.value.length;
+    const e = inp.selectionEnd ?? inp.value.length;
+    inp.value = inp.value.slice(0, s) + text + inp.value.slice(e);
+    const pos = s + text.length;
+    inp.selectionStart = inp.selectionEnd = pos;
+    inp.dispatchEvent(new Event('input'));
+    inp.focus();
+  };
+
+  let blocks = [];
+  try {
+    const p = JSON.parse(rawEl.value);
+    if (Array.isArray(p) && p.every(b => b && b.type)) blocks = p;
+    else if (rawEl.value.trim()) blocks = [{ type: 'paragraph', text: rawEl.value.trim() }];
+  } catch (e) { if (rawEl.value.trim()) blocks = [{ type: 'paragraph', text: rawEl.value.trim() }]; }
+
+  const esc = s => (s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const br = s => esc(s).replace(/\n/g, '<br>');
+  // ubah marker [[lihat|N|display]] jadi (lihat <link>display</link>) — dipakai di live preview
+  const citeFmt = s => s.replace(/\[\[\s*lihat\s*\|\s*(\d+)\s*(?:\|\s*([^\]]*?))?\s*\]\]/g,
+    (m, n, d) => `(lihat <a href="#" onclick="return false" style="color:var(--bs-success);font-weight:600;text-decoration:underline;">${(d && d.trim()) ? d.trim() : ('Pertemuan ' + n)}</a>)`);
+
+  const renderPreview = () => {
+    let h = `<h3 class="fw-bolder">${esc(titleEl.value) || '(untitled)'}</h3><hr>`;
+    for (const b of blocks) {
+      if (b.type === 'heading') h += `<h4>${esc(b.text)}</h4>`;
+      else if (b.type === 'subheading') h += `<h6>${esc(b.text)}</h6>`;
+      else if (b.type === 'paragraph') h += `<p>${citeFmt(br(b.text))}</p>`;
+      else if (b.type === 'quote') h += `<blockquote>${citeFmt(br(b.text))}${b.source ? `<footer class="blockquote-footer mt-1 mb-0">${esc(b.source)}</footer>` : ''}</blockquote>`;
+      else if (b.type === 'list') h += `<ul>${(b.items||[]).map(i => `<li>${citeFmt(esc(i))}</li>`).join('')}</ul>`;
+      else if (b.type === 'question') h += `<div class="q-box"><strong>${PanelIcons.html('message')} Think!</strong> ${citeFmt(esc(b.text))}</div>`;
+    }
+    preview.innerHTML = h || '<span class="text-secondary">Empty article — add blocks on the left.</span>';
+  };
+
+  const save = () => { rawEl.value = blocks.length ? JSON.stringify(blocks, null, 1) : ''; renderPreview(); };
+
+  const render = () => {
+    editor.innerHTML = '';
+    blocks.forEach((b, i) => {
+      const card = document.createElement('div');
+      card.className = 'blk';
+      const head = document.createElement('div');
+      head.className = 'd-flex align-items-center gap-1 mb-1';
+      head.innerHTML = `<span class="badge text-bg-secondary">${TYPES[b.type].label}</span>`;
+      const mk = (t, c, f) => { const x = document.createElement('button'); x.type = 'button';
+        x.className = 'btn btn-sm py-0 px-1 ' + c; if (t === 'Remove') { PanelIcons.label(x, 'delete', ''); x.setAttribute('aria-label', 'Remove block'); x.title='Remove block'; } else { x.textContent = t; } x.onclick = f; return x; };
+      const tools = document.createElement('span');
+      tools.className = 'ms-auto d-flex gap-1';
+      tools.appendChild(mk('↑', 'btn-outline-secondary', () => { if (i > 0) { [blocks[i-1], blocks[i]] = [blocks[i], blocks[i-1]]; save(); render(); } }));
+      tools.appendChild(mk('↓', 'btn-outline-secondary', () => { if (i < blocks.length-1) { [blocks[i+1], blocks[i]] = [blocks[i], blocks[i+1]]; save(); render(); } }));
+      tools.appendChild(mk('Remove', 'btn-outline-danger', () => { blocks.splice(i, 1); save(); render(); }));
+      head.appendChild(tools);
+      card.appendChild(head);
+
+      const inp = document.createElement('textarea');
+      inp.className = 'form-control form-control-sm';
+      inp.rows = (b.type === 'paragraph' || b.type === 'list') ? 4 : 1;
+      inp.placeholder = TYPES[b.type].hint;
+      inp.value = b.type === 'list' ? (b.items || []).join('\n') : (b.text || '');
+      inp.oninput = () => { if (b.type === 'list') b.items = inp.value.split('\n').filter(x => x.trim()); else b.text = inp.value; save(); };
+      card.appendChild(inp);
+
+      if (TYPES[b.type].hasSource) {
+        const src = document.createElement('input');
+        src.className = 'form-control form-control-sm mt-1';
+        src.placeholder = 'Source / reference (optional)';
+        src.value = b.source || '';
+        src.oninput = () => { b.source = src.value; save(); };
+        card.appendChild(src);
+      }
+
+      // Picker sitasi "(lihat …)" — hanya blok teks & jika ada pertemuan lain
+      if (CITE_OTHERS.length && ['paragraph', 'quote', 'question', 'list'].includes(b.type)) {
+        const sel = document.createElement('select');
+        sel.className = 'form-select form-select-sm mt-1';
+        sel.innerHTML = '<option value=""> Sisip sitasi (lihat …) ke pertemuan…</option>'
+          + CITE_OTHERS.map(c => `<option value="${c.n}">${esc(c.topik)}</option>`).join('');
+        sel.title = 'Letakkan kursor di teks lalu pilih pertemuan tujuan';
+        sel.onchange = () => {
+          const c = CITE_OTHERS.find(x => String(x.n) === sel.value);
+          if (c) insertAtCursor(inp, `[[lihat|${c.n}|${c.topik}]]`);
+          sel.value = '';
+        };
+        card.appendChild(sel);
+      }
+
+      editor.appendChild(card);
+    });
+
+    const bar = document.createElement('div');
+    bar.className = 'd-flex flex-wrap gap-1 pt-1';
+    Object.entries(TYPES).forEach(([t, c]) => {
+      const btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'btn btn-sm btn-outline-primary';
+      btn.textContent = '+ ' + c.label;
+      btn.onclick = () => { blocks.push(t === 'list' ? { type: t, items: [] } : { type: t, text: '' }); save(); render();
+                            editor.querySelectorAll('textarea')[blocks.length-1]?.focus(); };
+      bar.appendChild(btn);
+    });
+    editor.appendChild(bar);
+  };
+
+  titleEl.addEventListener('input', renderPreview);
+  render(); save();
+</script>
+{% endblock %}

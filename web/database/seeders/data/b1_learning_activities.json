@@ -1,0 +1,1052 @@
+[
+  {
+    "title": "Tense Review untuk Cerita",
+    "summary": "Mengontrol present, past, dan perfect dalam narasi.",
+    "minutes": 30,
+    "pairs": {
+      "latar kejadian": "background",
+      "urutan": "sequence",
+      "titik balik": "turning point",
+      "hasil": "outcome"
+    },
+    "mcqs": [
+      {
+        "prompt": "Perjalanan pulang sedang berlangsung ketika kecelakaan terlihat. Pilih bentuk yang menandai kegiatan yang sedang berlangsung: I ____ home when I saw the accident.",
+        "choices": [
+          "was walking",
+          "walked",
+          "have walked"
+        ],
+        "answer": "was walking",
+        "explanation": "Past continuous memberi latar; simple past memberi kejadian utama."
+      },
+      {
+        "prompt": "Padanan bahasa Inggris yang paling tepat untuk “latar kejadian” adalah ...",
+        "choices": [
+          "background",
+          "sequence",
+          "turning point"
+        ],
+        "answer": "background",
+        "explanation": "“latar kejadian” dalam konteks ini berarti “background”."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Narrative yang jelas dapat memakai lebih dari satu past tense.",
+        "answer": true,
+        "explanation": "Pemilihan tense menunjukkan hubungan waktu."
+      }
+    ],
+    "writing": "Tulis cerita 100 kata dengan latar, kejadian utama, dan hasil.",
+    "hint": "Gunakan past simple, past continuous, dan connector."
+  },
+  {
+    "title": "Present Perfect dan Simple Past",
+    "summary": "Membedakan pengalaman/hasil kini dari waktu lampau selesai.",
+    "minutes": 28,
+    "pairs": {
+      "sejak": "since",
+      "selama": "for",
+      "baru-baru ini": "recently",
+      "waktu tertentu": "specific time"
+    },
+    "mcqs": [
+      {
+        "prompt": "Saya mulai tinggal di sini tiga tahun lalu dan masih tinggal di sini. Lengkapi: I have lived here ____ three years.",
+        "choices": [
+          "for",
+          "since",
+          "during"
+        ],
+        "answer": "for",
+        "explanation": "For menyatakan durasi yang berlanjut sampai sekarang."
+      },
+      {
+        "prompt": "Padanan bahasa Inggris yang paling tepat untuk “sejak” adalah ...",
+        "choices": [
+          "since",
+          "for",
+          "recently"
+        ],
+        "answer": "since",
+        "explanation": "“sejak” dalam konteks ini berarti “since”."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Present perfect tidak lazim dengan yesterday.",
+        "answer": true,
+        "explanation": "Yesterday adalah waktu lampau selesai."
+      }
+    ],
+    "writing": "Bandingkan tiga pengalaman hidup dengan detail kapan terjadinya.",
+    "hint": "Mulai dengan present perfect lalu beri detail simple past."
+  },
+  {
+    "title": "Used To dan Kebiasaan yang Berubah",
+    "summary": "Membandingkan keadaan dahulu dan sekarang.",
+    "minutes": 27,
+    "pairs": {
+      "dahulu biasa": "used to",
+      "tidak lagi": "no longer",
+      "sekarang": "nowadays",
+      "perubahan": "change"
+    },
+    "mcqs": [
+      {
+        "prompt": "Lengkapi kalimat sesuai makna dan bentuk bahasanya: I ____ to school, but now I take the bus.",
+        "choices": [
+          "used to cycle",
+          "use to cycle",
+          "used to cycling"
+        ],
+        "answer": "used to cycle",
+        "explanation": "Used to + base verb menyatakan kebiasaan lampau yang berubah."
+      },
+      {
+        "prompt": "Padanan bahasa Inggris yang paling tepat untuk “dahulu biasa” adalah ...",
+        "choices": [
+          "used to",
+          "no longer",
+          "nowadays"
+        ],
+        "answer": "used to",
+        "explanation": "“dahulu biasa” dalam konteks ini berarti “used to”."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Didn’t use to memakai use tanpa -d.",
+        "answer": true,
+        "explanation": "Did membawa penanda lampau."
+      }
+    ],
+    "writing": "Tulis enam perubahan dalam hidup, kota, atau teknologi.",
+    "hint": "Kontraskan used to dengan now/nowadays."
+  },
+  {
+    "title": "Future Forms dan Tingkat Kepastian",
+    "summary": "Memilih will, going to, present continuous, dan present simple.",
+    "minutes": 29,
+    "pairs": {
+      "jadwal": "timetable",
+      "niat": "intention",
+      "pengaturan": "arrangement",
+      "prediksi": "prediction"
+    },
+    "mcqs": [
+      {
+        "prompt": "Lengkapi kalimat sesuai makna dan bentuk bahasanya: The train ____ at 6:15 tomorrow.",
+        "choices": [
+          "leaves",
+          "leave",
+          "leaving"
+        ],
+        "answer": "leaves",
+        "explanation": "Present simple dipakai untuk jadwal resmi."
+      },
+      {
+        "prompt": "Padanan bahasa Inggris yang paling tepat untuk “jadwal” adalah ...",
+        "choices": [
+          "timetable",
+          "intention",
+          "arrangement"
+        ],
+        "answer": "timetable",
+        "explanation": "“jadwal” dalam konteks ini berarti “timetable”."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Going to dapat dipakai untuk prediksi berdasarkan bukti.",
+        "answer": true,
+        "explanation": "Contoh: Look at those clouds; it is going to rain."
+      }
+    ],
+    "writing": "Tulis rencana minggu depan dan tandai mana jadwal, pengaturan, niat, dan prediksi.",
+    "hint": "Gunakan empat future forms berbeda."
+  },
+  {
+    "title": "Modal Possibility dan Deduction",
+    "summary": "Menyatakan kemungkinan dan kesimpulan berdasar bukti.",
+    "minutes": 29,
+    "pairs": {
+      "pasti": "must",
+      "mungkin": "might",
+      "tidak mungkin": "can’t",
+      "bukti": "evidence"
+    },
+    "mcqs": [
+      {
+        "prompt": "Lengkapi kalimat sesuai makna dan bentuk bahasanya: The lights are on; someone ____ home.",
+        "choices": [
+          "might be",
+          "might to be",
+          "might being"
+        ],
+        "answer": "might be",
+        "explanation": "Modal diikuti base verb tanpa to."
+      },
+      {
+        "prompt": "Padanan bahasa Inggris yang paling tepat untuk “pasti” adalah ...",
+        "choices": [
+          "must",
+          "might",
+          "can’t"
+        ],
+        "answer": "must",
+        "explanation": "“pasti” dalam konteks ini berarti “must”."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Can’t be dapat menyatakan kesimpulan negatif yang kuat.",
+        "answer": true,
+        "explanation": "Pembicara menilai sesuatu tidak mungkin."
+      }
+    ],
+    "writing": "Tulis enam dugaan tentang situasi misterius dan beri bukti.",
+    "hint": "Gunakan must, might, may, could, dan can’t."
+  },
+  {
+    "title": "First dan Second Conditional",
+    "summary": "Membedakan kemungkinan nyata dan situasi hipotetis.",
+    "minutes": 30,
+    "pairs": {
+      "syarat": "condition",
+      "akibat": "result",
+      "mungkin": "likely",
+      "hipotetis": "hypothetical"
+    },
+    "mcqs": [
+      {
+        "prompt": "Lengkapi kalimat sesuai makna dan bentuk bahasanya: If I had more time, I ____ Japanese.",
+        "choices": [
+          "would learn",
+          "will learn",
+          "would learned"
+        ],
+        "answer": "would learn",
+        "explanation": "Second conditional memakai past form + would."
+      },
+      {
+        "prompt": "Padanan bahasa Inggris yang paling tepat untuk “syarat” adalah ...",
+        "choices": [
+          "condition",
+          "result",
+          "likely"
+        ],
+        "answer": "condition",
+        "explanation": "“syarat” dalam konteks ini berarti “condition”."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "First conditional lebih cocok untuk kemungkinan masa depan yang nyata.",
+        "answer": true,
+        "explanation": "If + present, will + base verb."
+      }
+    ],
+    "writing": "Tulis empat first conditional dan empat second conditional.",
+    "hint": "Bandingkan rencana realistis dan impian."
+  },
+  {
+    "title": "Passive Voice Dasar",
+    "summary": "Memusatkan perhatian pada proses atau hasil.",
+    "minutes": 30,
+    "pairs": {
+      "dibuat": "is made",
+      "ditemukan": "was discovered",
+      "oleh": "by",
+      "proses": "process"
+    },
+    "mcqs": [
+      {
+        "prompt": "Lengkapi kalimat sesuai makna dan bentuk bahasanya: The bridge ____ in 2010.",
+        "choices": [
+          "was built",
+          "built",
+          "was building"
+        ],
+        "answer": "was built",
+        "explanation": "Passive memakai be + past participle."
+      },
+      {
+        "prompt": "Padanan bahasa Inggris yang paling tepat untuk “dibuat” adalah ...",
+        "choices": [
+          "is made",
+          "was discovered",
+          "by"
+        ],
+        "answer": "is made",
+        "explanation": "“dibuat” dalam konteks ini berarti “is made”."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Pelaku dengan by dapat dihilangkan jika tidak penting.",
+        "answer": true,
+        "explanation": "Fokus passive sering pada tindakan atau hasil."
+      }
+    ],
+    "writing": "Jelaskan proses pembuatan produk dalam enam langkah passive.",
+    "hint": "Gunakan is/are + past participle."
+  },
+  {
+    "title": "Reported Speech Dasar",
+    "summary": "Melaporkan pernyataan, pertanyaan, dan permintaan.",
+    "minutes": 31,
+    "pairs": {
+      "melaporkan": "report",
+      "mengatakan": "say",
+      "memberi tahu": "tell",
+      "meminta": "ask"
+    },
+    "mcqs": [
+      {
+        "prompt": "Lengkapi kalimat sesuai makna dan bentuk bahasanya: Maya said that ____ tired.",
+        "choices": [
+          "she was",
+          "she were",
+          "her was"
+        ],
+        "answer": "she was",
+        "explanation": "Said that dapat melaporkan pernyataan dengan backshift."
+      },
+      {
+        "prompt": "Padanan bahasa Inggris yang paling tepat untuk “melaporkan” adalah ...",
+        "choices": [
+          "report",
+          "say",
+          "tell"
+        ],
+        "answer": "report",
+        "explanation": "“melaporkan” dalam konteks ini berarti “report”."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Tell biasanya memerlukan objek orang.",
+        "answer": true,
+        "explanation": "Contoh: She told me that ...."
+      }
+    ],
+    "writing": "Ubah enam kutipan langsung menjadi reported speech.",
+    "hint": "Perhatikan pronoun dan waktu."
+  },
+  {
+    "title": "Relative Clauses dan Informasi Tambahan",
+    "summary": "Menggabungkan ide dengan who, which, that, where, whose.",
+    "minutes": 29,
+    "pairs": {
+      "yang miliknya": "whose",
+      "tempat di mana": "where",
+      "orang yang": "who",
+      "benda yang": "which"
+    },
+    "mcqs": [
+      {
+        "prompt": "Lengkapi kalimat sesuai makna dan bentuk bahasanya: That is the café ____ we first met.",
+        "choices": [
+          "where",
+          "which",
+          "who"
+        ],
+        "answer": "where",
+        "explanation": "Where merujuk pada tempat."
+      },
+      {
+        "prompt": "Padanan bahasa Inggris yang paling tepat untuk “yang miliknya” adalah ...",
+        "choices": [
+          "whose",
+          "where",
+          "who"
+        ],
+        "answer": "whose",
+        "explanation": "“yang miliknya” dalam konteks ini berarti “whose”."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Whose menunjukkan kepemilikan.",
+        "answer": true,
+        "explanation": "Whose dapat merujuk orang atau benda."
+      }
+    ],
+    "writing": "Deskripsikan lima orang/tempat dengan relative clauses.",
+    "hint": "Gunakan who, which, where, dan whose."
+  },
+  {
+    "title": "Gerund dan Infinitive",
+    "summary": "Mengontrol pola kata kerja umum dan perubahan makna dasar.",
+    "minutes": 29,
+    "pairs": {
+      "menghindari": "avoid",
+      "berjanji": "promise",
+      "menyarankan": "suggest",
+      "memutuskan": "decide"
+    },
+    "mcqs": [
+      {
+        "prompt": "Lengkapi kalimat sesuai makna dan bentuk bahasanya: She suggested ____ the earlier bus.",
+        "choices": [
+          "taking",
+          "to take",
+          "take"
+        ],
+        "answer": "taking",
+        "explanation": "Suggest diikuti gerund."
+      },
+      {
+        "prompt": "Padanan bahasa Inggris yang paling tepat untuk “menghindari” adalah ...",
+        "choices": [
+          "avoid",
+          "promise",
+          "suggest"
+        ],
+        "answer": "avoid",
+        "explanation": "“menghindari” dalam konteks ini berarti “avoid”."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Promise biasanya diikuti to-infinitive.",
+        "answer": true,
+        "explanation": "Contoh: He promised to call."
+      }
+    ],
+    "writing": "Tulis delapan kalimat dengan pola verb + -ing atau to-infinitive.",
+    "hint": "Kelompokkan berdasarkan pola."
+  },
+  {
+    "title": "Phrasal Verbs dan Collocations B1",
+    "summary": "Memakai pasangan kata yang alami dalam konteks familiar.",
+    "minutes": 30,
+    "pairs": {
+      "menyerah": "give up",
+      "mengetahui": "find out",
+      "membuat keputusan": "make a decision",
+      "mengikuti ujian": "take an exam"
+    },
+    "mcqs": [
+      {
+        "prompt": "Lengkapi kalimat sesuai makna dan bentuk bahasanya: We need to ____ what happened.",
+        "choices": [
+          "find out",
+          "look after",
+          "give up"
+        ],
+        "answer": "find out",
+        "explanation": "Find out berarti memperoleh informasi."
+      },
+      {
+        "prompt": "Padanan bahasa Inggris yang paling tepat untuk “menyerah” adalah ...",
+        "choices": [
+          "give up",
+          "find out",
+          "make a decision"
+        ],
+        "answer": "give up",
+        "explanation": "“menyerah” dalam konteks ini berarti “give up”."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Collocation yang benar adalah take an exam.",
+        "answer": true,
+        "explanation": "Bahasa alami bergantung pada pasangan kata tetap."
+      }
+    ],
+    "writing": "Buat cerita pendek memakai delapan phrasal verbs/collocations.",
+    "hint": "Periksa objek dan partikel."
+  },
+  {
+    "title": "Word Formation B1",
+    "summary": "Mengubah kata dasar menjadi noun, adjective, verb, atau adverb.",
+    "minutes": 30,
+    "pairs": {
+      "keputusan": "decision",
+      "berbahaya": "dangerous",
+      "dengan hati-hati": "carefully",
+      "perbaikan": "improvement"
+    },
+    "mcqs": [
+      {
+        "prompt": "Lengkapi kalimat sesuai makna dan bentuk bahasanya: The trip was ____ enjoyable.",
+        "choices": [
+          "surprisingly",
+          "surprising",
+          "surprise"
+        ],
+        "answer": "surprisingly",
+        "explanation": "Adverb surprisingly menerangkan adjective enjoyable."
+      },
+      {
+        "prompt": "Padanan bahasa Inggris yang paling tepat untuk “keputusan” adalah ...",
+        "choices": [
+          "decision",
+          "dangerous",
+          "carefully"
+        ],
+        "answer": "decision",
+        "explanation": "“keputusan” dalam konteks ini berarti “decision”."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Suffix -ment sering membentuk noun.",
+        "answer": true,
+        "explanation": "Contoh: improve → improvement."
+      }
+    ],
+    "writing": "Buat tabel sepuluh word families dan pakai lima dalam kalimat.",
+    "hint": "Tandai kelas katanya."
+  },
+  {
+    "title": "Linking Ideas dan Paragraf",
+    "summary": "Membangun paragraf dengan sebab, hasil, kontras, dan contoh.",
+    "minutes": 31,
+    "pairs": {
+      "meskipun": "although",
+      "oleh karena itu": "therefore",
+      "misalnya": "for example",
+      "selain itu": "in addition"
+    },
+    "mcqs": [
+      {
+        "prompt": "Meskipun biayanya mahal, kursus itu tetap bermanfaat. Lengkapi: ____ it was expensive, the course was useful.",
+        "choices": [
+          "Although",
+          "Because",
+          "Unless"
+        ],
+        "answer": "Although",
+        "explanation": "Although tidak dipasangkan dengan but dalam satu struktur."
+      },
+      {
+        "prompt": "Padanan bahasa Inggris yang paling tepat untuk “meskipun” adalah ...",
+        "choices": [
+          "although",
+          "therefore",
+          "for example"
+        ],
+        "answer": "although",
+        "explanation": "“meskipun” dalam konteks ini berarti “although”."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Therefore memperkenalkan hasil.",
+        "answer": true,
+        "explanation": "Connector harus sesuai hubungan logis."
+      }
+    ],
+    "writing": "Tulis dua paragraf opini dengan sedikitnya enam linking devices.",
+    "hint": "Satu gagasan utama per paragraf."
+  },
+  {
+    "title": "Lingkungan dan Komunitas",
+    "summary": "Membahas masalah lokal, penyebab, dan solusi praktis.",
+    "minutes": 32,
+    "pairs": {
+      "polusi": "pollution",
+      "relawan": "volunteer",
+      "mengurangi": "reduce",
+      "fasilitas": "facility"
+    },
+    "mcqs": [
+      {
+        "prompt": "Lengkapi kalimat sesuai makna dan bentuk bahasanya: The council should ____ public transport.",
+        "choices": [
+          "improve",
+          "to improve",
+          "improving"
+        ],
+        "answer": "improve",
+        "explanation": "Should diikuti base verb."
+      },
+      {
+        "prompt": "Padanan bahasa Inggris yang paling tepat untuk “polusi” adalah ...",
+        "choices": [
+          "pollution",
+          "volunteer",
+          "reduce"
+        ],
+        "answer": "pollution",
+        "explanation": "“polusi” dalam konteks ini berarti “pollution”."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Volunteer dapat menjadi noun maupun verb.",
+        "answer": true,
+        "explanation": "Konteks menentukan fungsi katanya."
+      }
+    ],
+    "writing": "Tulis usulan 100 kata untuk memperbaiki lingkungan tempat tinggal.",
+    "hint": "Jelaskan masalah, solusi, dan manfaat."
+  },
+  {
+    "title": "Pendidikan dan Dunia Kerja",
+    "summary": "Membicarakan keterampilan, pengalaman, aplikasi, dan tujuan.",
+    "minutes": 33,
+    "pairs": {
+      "kualifikasi": "qualification",
+      "pengalaman": "experience",
+      "melamar": "apply",
+      "tenggat": "deadline"
+    },
+    "mcqs": [
+      {
+        "prompt": "Lengkapi kalimat sesuai makna dan bentuk bahasanya: I am applying ____ a part-time position.",
+        "choices": [
+          "for",
+          "to",
+          "at"
+        ],
+        "answer": "for",
+        "explanation": "Apply for adalah collocation yang benar."
+      },
+      {
+        "prompt": "Padanan bahasa Inggris yang paling tepat untuk “kualifikasi” adalah ...",
+        "choices": [
+          "qualification",
+          "experience",
+          "apply"
+        ],
+        "answer": "qualification",
+        "explanation": "“kualifikasi” dalam konteks ini berarti “qualification”."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Experience dapat uncountable saat berarti pengalaman umum.",
+        "answer": true,
+        "explanation": "A job experience tertentu dapat dihitung dalam konteks khusus."
+      }
+    ],
+    "writing": "Tulis email 100 kata untuk menanyakan kursus atau pekerjaan.",
+    "hint": "Gunakan register sopan dan pertanyaan jelas."
+  },
+  {
+    "title": "Media, Berita, dan Teknologi",
+    "summary": "Membedakan fakta, opini, sumber, dan kebiasaan digital.",
+    "minutes": 32,
+    "pairs": {
+      "sumber": "source",
+      "judul berita": "headline",
+      "dapat dipercaya": "reliable",
+      "privasi": "privacy"
+    },
+    "mcqs": [
+      {
+        "prompt": "Lengkapi kalimat sesuai makna dan bentuk bahasanya: Check ____ the source is reliable before sharing.",
+        "choices": [
+          "whether",
+          "which",
+          "what"
+        ],
+        "answer": "whether",
+        "explanation": "Whether memperkenalkan pilihan/ketidakpastian."
+      },
+      {
+        "prompt": "Padanan bahasa Inggris yang paling tepat untuk “sumber” adalah ...",
+        "choices": [
+          "source",
+          "headline",
+          "reliable"
+        ],
+        "answer": "source",
+        "explanation": "“sumber” dalam konteks ini berarti “source”."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Headline belum tentu merangkum semua detail secara netral.",
+        "answer": true,
+        "explanation": "Judul dapat menyederhanakan atau menarik perhatian."
+      }
+    ],
+    "writing": "Tulis artikel 100 kata tentang kebiasaan digital sehat.",
+    "hint": "Sertakan saran dan alasan."
+  },
+  {
+    "title": "Perjalanan dan Perbedaan Budaya",
+    "summary": "Menjelaskan pengalaman, kebiasaan, dan respons yang sopan.",
+    "minutes": 33,
+    "pairs": {
+      "adat": "custom",
+      "menghormati": "respect",
+      "tuan rumah": "host",
+      "kesalahpahaman": "misunderstanding"
+    },
+    "mcqs": [
+      {
+        "prompt": "Lengkapi kalimat sesuai makna dan bentuk bahasanya: It is important ____ local customs.",
+        "choices": [
+          "to respect",
+          "respecting",
+          "respect"
+        ],
+        "answer": "to respect",
+        "explanation": "Important dapat diikuti to-infinitive."
+      },
+      {
+        "prompt": "Padanan bahasa Inggris yang paling tepat untuk “adat” adalah ...",
+        "choices": [
+          "custom",
+          "respect",
+          "host"
+        ],
+        "answer": "custom",
+        "explanation": "“adat” dalam konteks ini berarti “custom”."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Custom dan habit selalu identik dalam semua konteks.",
+        "answer": false,
+        "explanation": "Custom sering merujuk kebiasaan sosial/budaya."
+      }
+    ],
+    "writing": "Ceritakan pengalaman perjalanan dan satu pelajaran budaya.",
+    "hint": "Gunakan narrative tenses dan refleksi."
+  },
+  {
+    "title": "Kesehatan dan Gaya Hidup",
+    "summary": "Mengevaluasi kebiasaan dan memberi rekomendasi beralasan.",
+    "minutes": 32,
+    "pairs": {
+      "keseimbangan": "balance",
+      "kebiasaan": "habit",
+      "pulih": "recover",
+      "mencegah": "prevent"
+    },
+    "mcqs": [
+      {
+        "prompt": "Lengkapi kalimat sesuai makna dan bentuk bahasanya: Regular sleep can ____ concentration.",
+        "choices": [
+          "improve",
+          "improving",
+          "improved"
+        ],
+        "answer": "improve",
+        "explanation": "Modal can diikuti base verb."
+      },
+      {
+        "prompt": "Padanan bahasa Inggris yang paling tepat untuk “keseimbangan” adalah ...",
+        "choices": [
+          "balance",
+          "habit",
+          "recover"
+        ],
+        "answer": "balance",
+        "explanation": "“keseimbangan” dalam konteks ini berarti “balance”."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Prevent dapat diikuti noun atau verb-ing.",
+        "answer": true,
+        "explanation": "Contoh: prevent illness / prevent people from smoking."
+      }
+    ],
+    "writing": "Tulis artikel 100 kata tentang satu perubahan gaya hidup.",
+    "hint": "Jelaskan masalah, tindakan, dan hasil."
+  },
+  {
+    "title": "Listening: Informasi dan Sikap B1",
+    "summary": "Membaca transkrip sebagai simulasi listening untuk detail dan pendapat.",
+    "minutes": 33,
+    "pairs": {
+      "nada": "tone",
+      "pendapat": "opinion",
+      "detail": "detail",
+      "tujuan pembicara": "speaker purpose"
+    },
+    "mcqs": [
+      {
+        "prompt": "Baca transkrip: “We lost the match. That was disappointing, but we played better this time. Next week could be different.” Bagaimana sikap pembicara?",
+        "choices": [
+          "Disappointed but hopeful.",
+          "Pleased with the result.",
+          "Certain the team will lose again."
+        ],
+        "answer": "Disappointed but hopeful.",
+        "explanation": "Disappointing menunjukkan kecewa. Played better dan next week could be different menunjukkan masih ada harapan. Ini latihan membaca transkrip, bukan tes menyimak audio."
+      },
+      {
+        "prompt": "Padanan bahasa Inggris yang paling tepat untuk “nada” adalah ...",
+        "choices": [
+          "tone",
+          "opinion",
+          "detail"
+        ],
+        "answer": "tone",
+        "explanation": "“nada” dalam konteks ini berarti “tone”."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Memahami listening juga mencakup sikap, bukan hanya angka.",
+        "answer": true,
+        "explanation": "Intonasi dan pilihan kata membawa sikap."
+      }
+    ],
+    "writing": "Baca dialog buatanmu keras-keras lalu tulis tiga pertanyaan detail dan satu sikap.",
+    "hint": "Tandai kata yang menjadi bukti."
+  },
+  {
+    "title": "Reading: Pesan dan Teks Nyata B1",
+    "summary": "Menemukan maksud utama, detail, dan tindakan dari notice atau pesan.",
+    "minutes": 32,
+    "pairs": {
+      "maksud utama": "main message",
+      "pembaca sasaran": "target reader",
+      "tindakan": "action",
+      "bukti": "evidence"
+    },
+    "mcqs": [
+      {
+        "prompt": "Notice: “Visitors must leave bags at reception. Small phones may be taken inside.” What must visitors do?",
+        "choices": [
+          "Leave their phones at reception.",
+          "Leave their bags at reception.",
+          "Take their bags inside."
+        ],
+        "answer": "Leave their bags at reception.",
+        "explanation": "Must membuat aturan tas wajib. May berarti ponsel kecil diizinkan masuk, bukan harus ditinggalkan."
+      },
+      {
+        "prompt": "Padanan bahasa Inggris yang paling tepat untuk “maksud utama” adalah ...",
+        "choices": [
+          "main message",
+          "target reader",
+          "action"
+        ],
+        "answer": "main message",
+        "explanation": "“maksud utama” dalam konteks ini berarti “main message”."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Main message selalu sama dengan setiap detail kecil.",
+        "answer": false,
+        "explanation": "Pesan utama merangkum tujuan keseluruhan."
+      }
+    ],
+    "writing": "Buat lima notice lalu jelaskan pembaca dan tindakan masing-masing.",
+    "hint": "Gunakan bahasa ringkas dan jelas."
+  },
+  {
+    "title": "Reading: Gapped Text dan Kohesi",
+    "summary": "Memakai pronoun, connector, dan kesinambungan topik untuk memasang kalimat.",
+    "minutes": 34,
+    "pairs": {
+      "rujukan": "reference",
+      "kohesi": "cohesion",
+      "paragraf": "paragraph",
+      "kalimat hilang": "missing sentence"
+    },
+    "mcqs": [
+      {
+        "prompt": "“The team expected the plants to grow faster in bright light. In fact, they grew faster in shade. This result surprised the researchers.” What does “this result” refer to?",
+        "choices": [
+          "The plants grew faster in shade.",
+          "The researchers expected bright light to help.",
+          "The researchers used no plants."
+        ],
+        "answer": "The plants grew faster in shade.",
+        "explanation": "This result merujuk hasil nyata tepat sebelumnya, bukan perkiraan awal tim."
+      },
+      {
+        "prompt": "Padanan bahasa Inggris yang paling tepat untuk “rujukan” adalah ...",
+        "choices": [
+          "reference",
+          "cohesion",
+          "paragraph"
+        ],
+        "answer": "reference",
+        "explanation": "“rujukan” dalam konteks ini berarti “reference”."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Pronoun dan demonstrative membantu melacak hubungan antarkalimat.",
+        "answer": true,
+        "explanation": "Rujukan yang jelas menjaga kohesi."
+      }
+    ],
+    "writing": "Tulis teks tiga paragraf lalu hapus tiga kalimat untuk dijadikan latihan pasangan.",
+    "hint": "Pastikan ada petunjuk sebelum dan sesudah celah."
+  },
+  {
+    "title": "Writing: Email B1 Preliminary",
+    "summary": "Menjawab seluruh content points dalam sekitar 100 kata.",
+    "minutes": 35,
+    "pairs": {
+      "menjawab": "respond",
+      "menjelaskan": "explain",
+      "menyarankan": "suggest",
+      "menutup email": "sign off"
+    },
+    "mcqs": [
+      {
+        "prompt": "Your friend emails: “Would you like to join our study group on Friday?” You can attend. Which reply answers the invitation?",
+        "choices": [
+          "Thanks, but Friday is impossible for me.",
+          "Thanks. I would be happy to join you on Friday.",
+          "Our group met last Friday."
+        ],
+        "answer": "Thanks. I would be happy to join you on Friday.",
+        "explanation": "Jawaban harus menerima undangan untuk Jumat. Opsi pertama menolak dan opsi terakhir menceritakan masa lalu."
+      },
+      {
+        "prompt": "Padanan bahasa Inggris yang paling tepat untuk “menjawab” adalah ...",
+        "choices": [
+          "respond",
+          "explain",
+          "suggest"
+        ],
+        "answer": "respond",
+        "explanation": "“menjawab” dalam konteks ini berarti “respond”."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Email yang baik menjawab semua catatan pada soal.",
+        "answer": true,
+        "explanation": "Content points sama pentingnya dengan ketepatan bahasa."
+      }
+    ],
+    "writing": "Tulis email 100 kata: terima undangan, tanyakan lokasi, dan tawarkan bantuan.",
+    "hint": "Rencanakan tiga content points sebelum menulis."
+  },
+  {
+    "title": "Writing: Article atau Story B1",
+    "summary": "Menulis artikel menarik atau cerita runtut sekitar 100 kata.",
+    "minutes": 36,
+    "pairs": {
+      "judul": "title",
+      "pembaca": "reader",
+      "alur": "plot",
+      "akhir": "ending"
+    },
+    "mcqs": [
+      {
+        "prompt": "Complete the story: “Everyone was talking. Suddenly, the door ____ and the room became silent.”",
+        "choices": [
+          "opens",
+          "has opened",
+          "opened"
+        ],
+        "answer": "opened",
+        "explanation": "Cerita memakai masa lalu: was talking dan became. Opened melanjutkan urutan kejadian pada waktu yang sama."
+      },
+      {
+        "prompt": "Padanan bahasa Inggris yang paling tepat untuk “judul” adalah ...",
+        "choices": [
+          "title",
+          "reader",
+          "plot"
+        ],
+        "answer": "title",
+        "explanation": "“judul” dalam konteks ini berarti “title”."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Artikel sebaiknya mempertimbangkan minat pembaca.",
+        "answer": true,
+        "explanation": "Nada dan contoh membantu engagement."
+      }
+    ],
+    "writing": "Pilih: artikel tentang hobi terbaik atau cerita yang dimulai dengan sebuah pesan misterius.",
+    "hint": "Target sekitar 100 kata dan periksa organisasi."
+  },
+  {
+    "title": "Speaking B1: Foto, Saran, dan Diskusi",
+    "summary": "Mendeskripsikan foto satu menit lalu bernegosiasi dengan pasangan.",
+    "minutes": 36,
+    "pairs": {
+      "di latar depan": "in the foreground",
+      "menyarankan": "suggest",
+      "setuju": "agree",
+      "mencapai keputusan": "reach a decision"
+    },
+    "mcqs": [
+      {
+        "prompt": "A photo shows two people cutting vegetables near the camera. Which description matches?",
+        "choices": [
+          "In the foreground, two people are preparing food.",
+          "In the distance, two people are eating a meal.",
+          "In the foreground, two people have finished eating."
+        ],
+        "answer": "In the foreground, two people are preparing food.",
+        "explanation": "Near the camera berarti foreground. Cutting vegetables adalah menyiapkan makanan; tidak ada informasi bahwa mereka sedang makan."
+      },
+      {
+        "prompt": "Padanan bahasa Inggris yang paling tepat untuk “di latar depan” adalah ...",
+        "choices": [
+          "in the foreground",
+          "suggest",
+          "agree"
+        ],
+        "answer": "in the foreground",
+        "explanation": "“di latar depan” dalam konteks ini berarti “in the foreground”."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "Speaking B1 mencakup membuat dan merespons saran.",
+        "answer": true,
+        "explanation": "Interaksi dinilai selain jawaban individual."
+      }
+    ],
+    "writing": "Siapkan deskripsi foto satu menit dan dialog memilih kegiatan bersama.",
+    "hint": "Deskripsikan umum→detail; respons ide pasangan."
+  },
+  {
+    "title": "Review Terpadu B1 Preliminary",
+    "summary": "Menggabungkan kontrol bahasa, empat keterampilan, dan strategi tugas B1.",
+    "minutes": 40,
+    "pairs": {
+      "gagasan utama": "gist",
+      "kesimpulan": "inference",
+      "koheren": "coherent",
+      "merevisi": "revise"
+    },
+    "mcqs": [
+      {
+        "prompt": "Task: Recommend a place to study and give one reason. Which response meets both requirements?",
+        "choices": [
+          "Studying is very important for everyone.",
+          "I recommend the library because it is quiet.",
+          "The library opens at nine."
+        ],
+        "answer": "I recommend the library because it is quiet.",
+        "explanation": "Respons harus merekomendasikan tempat dan memberikan alasan. Library adalah tempat, dan because it is quiet memberi alasan."
+      },
+      {
+        "prompt": "Padanan bahasa Inggris yang paling tepat untuk “gagasan utama” adalah ...",
+        "choices": [
+          "gist",
+          "inference",
+          "coherent"
+        ],
+        "answer": "gist",
+        "explanation": "“gagasan utama” dalam konteks ini berarti “gist”."
+      }
+    ],
+    "true_false": [
+      {
+        "prompt": "B1 menuntut komunikasi mandiri tentang topik familiar.",
+        "answer": true,
+        "explanation": "Pengguna menghubungkan kalimat dan menjelaskan pendapat."
+      }
+    ],
+    "writing": "Kerjakan proyek akhir: email 100 kata dan respons lisan dua menit tentang topik sama.",
+    "hint": "Rencanakan, kerjakan, lalu revisi berdasarkan isi, organisasi, dan bahasa."
+  }
+]

@@ -1,0 +1,445 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&display=swap');
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Nunito', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+@keyframes gh-home-fade-up {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 22px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@keyframes gh-home-hero-enter {
+    from {
+        opacity: 0.88;
+        transform: translate3d(0, var(--gh-home-parallax, 0), 0) scale(1.065);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, var(--gh-home-parallax, 0), 0) scale(1.03);
+    }
+}
+
+@keyframes gh-home-float {
+    0%,
+    100% {
+        transform: translate3d(0, 0, 0) rotate(-10deg);
+    }
+    50% {
+        transform: translate3d(0, -9px, 0) rotate(-8.5deg);
+    }
+}
+
+.home-shell > header nav > a,
+.home-shell > header nav > div {
+    animation: gh-home-fade-up 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.home-shell > header nav > div {
+    animation-delay: 100ms;
+}
+
+.gh-home {
+    --gh-home-parallax: 0px;
+}
+
+.gh-home-hero-image {
+    animation: gh-home-hero-enter 1400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    transform-origin: 56% 48%;
+    will-change: transform;
+}
+
+.gh-home-hero-shade {
+    animation: gh-home-shade-in 900ms ease-out both;
+}
+
+@keyframes gh-home-shade-in {
+    from {
+        opacity: 0.78;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.gh-home.is-motion-ready .gh-home-intro {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+}
+
+.gh-home.is-motion-ready.is-intro-visible .gh-home-intro {
+    animation: gh-home-fade-up 760ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.gh-home.is-motion-ready.is-intro-visible .gh-home-intro-1 {
+    animation-delay: 120ms;
+}
+
+.gh-home.is-motion-ready.is-intro-visible .gh-home-intro-2 {
+    animation-delay: 230ms;
+}
+
+.gh-home.is-motion-ready.is-intro-visible .gh-home-intro-3 {
+    animation-delay: 340ms;
+}
+
+.gh-home.is-motion-ready [data-home-reveal-item] {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0);
+    transition:
+        opacity 680ms cubic-bezier(0.22, 1, 0.36, 1),
+        transform 680ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--gh-delay, 0ms);
+    will-change: opacity, transform;
+}
+
+.gh-home.is-motion-ready [data-home-reveal-item].is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+}
+
+.gh-home .gh-card {
+    transition:
+        transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 320ms ease;
+}
+
+.gh-home .gh-card:hover {
+    box-shadow: 0 20px 44px rgb(42 45 69 / 0.13);
+    transform: translateY(-6px);
+}
+
+.gh-home .gh-card img {
+    transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gh-home .gh-card:hover img {
+    transform: scale(1.06);
+}
+
+.gh-home .gh-btn-green,
+.gh-home .gh-pill {
+    transition:
+        background-color 260ms ease,
+        border-color 260ms ease,
+        color 260ms ease,
+        box-shadow 260ms ease,
+        transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gh-home .gh-btn-green:hover,
+.gh-home .gh-pill:hover {
+    box-shadow: 0 12px 28px rgb(8 18 38 / 0.22);
+}
+
+.gh-home .gh-btn-green:active,
+.gh-home .gh-pill:active {
+    transform: translateY(0) scale(0.98);
+}
+
+.gh-home-float {
+    will-change: transform;
+}
+
+.gh-home [data-home-reveal-item].is-visible .gh-home-float {
+    animation: gh-home-float 6s ease-in-out 2;
+}
+
+.gh-home [data-home-reveal-item].is-visible .gh-confetti {
+    animation: gh-home-confetti 5s ease-in-out 2 alternate;
+}
+
+.gh-home .gh-confetti:nth-of-type(2) {
+    animation-delay: -2.2s;
+}
+
+@keyframes gh-home-confetti {
+    from {
+        transform: translate3d(0, -3px, 0) rotate(-5deg);
+    }
+    to {
+        transform: translate3d(4px, 6px, 0) rotate(7deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .home-shell > header nav > a,
+    .home-shell > header nav > div,
+    .gh-home *,
+    .gh-home *::before,
+    .gh-home *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .gh-home [data-home-reveal-item],
+    .gh-home .gh-home-intro {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}
+
+:root {
+    --gh-green: #54b948;
+    --gh-green-dark: #46a23b;
+    --gh-blue: #29a9df;
+    --gh-blue-dark: #1b92c6;
+    --gh-yellow: #f5b61e;
+    --gh-yellow-dark: #d89a00;
+    --gh-mint: #e7f4e5;
+    --gh-blue-bg: #e7f3fb;
+    --gh-yellow-bg: #fdf2d2;
+    --gh-cream: #fff8ec;
+    --gh-ink: #2a2d45;
+    --gh-body: #565b72;
+    --gh-muted: #8b90a6;
+    --gh-line: #ececf1;
+    --gh-shadow: 0 14px 36px rgb(42 45 69 / 0.08);
+    --gh-shadow-sm: 0 4px 14px rgb(42 45 69 / 0.06);
+}
+
+html {
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
+body {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+body {
+    background: #ffffff;
+    color: var(--gh-body);
+    font-family: 'Nunito', ui-sans-serif, system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+}
+
+.student-shell,
+.student-shell * {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.student-shell::-webkit-scrollbar,
+.student-shell *::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
+h1,
+h2,
+h3,
+h4,
+.gh-heading {
+    color: var(--gh-ink);
+    font-family: 'Fredoka', ui-sans-serif, system-ui, sans-serif;
+    font-weight: 600;
+    letter-spacing: 0;
+}
+
+@layer components {
+    .input {
+        width: 100%;
+        border: 1.5px solid var(--gh-line);
+        border-radius: 14px;
+        background: white;
+        color: var(--gh-ink);
+        padding: 0.8rem 0.95rem;
+        font-size: 0.95rem;
+        outline: none;
+        transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .input:focus {
+        border-color: var(--gh-blue);
+        box-shadow: 0 0 0 3px rgb(41 169 223 / 0.14);
+    }
+
+    .gh-nav {
+        border-bottom: 1px solid var(--gh-line);
+        background: rgb(255 255 255 / 0.92);
+        box-shadow: var(--gh-shadow-sm);
+        backdrop-filter: blur(10px);
+    }
+
+    .gh-logo {
+        height: 42px;
+        width: auto;
+    }
+
+    .gh-card {
+        border: 1.5px solid var(--gh-line);
+        border-radius: 22px;
+        background: #fff;
+        box-shadow: var(--gh-shadow-sm);
+    }
+
+    .gh-card-soft {
+        border: 1.5px solid var(--gh-line);
+        border-radius: 22px;
+        background: #fff;
+        box-shadow: var(--gh-shadow);
+    }
+
+    .gh-pill {
+        border-radius: 999px;
+        font-family: 'Fredoka', ui-sans-serif, system-ui, sans-serif;
+        font-weight: 600;
+    }
+
+    .gh-btn-green {
+        border-radius: 999px;
+        background: var(--gh-green);
+        color: #fff;
+        font-family: 'Fredoka', ui-sans-serif, system-ui, sans-serif;
+        font-weight: 600;
+        transition: transform 0.16s, background 0.16s;
+    }
+
+    .gh-btn-green:hover {
+        background: var(--gh-green-dark);
+        transform: translateY(-2px);
+    }
+
+    .gh-btn-blue {
+        border-radius: 999px;
+        background: var(--gh-blue);
+        color: #fff;
+        font-family: 'Fredoka', ui-sans-serif, system-ui, sans-serif;
+        font-weight: 600;
+        transition: transform 0.16s, background 0.16s;
+    }
+
+    .gh-btn-blue:hover {
+        background: var(--gh-blue-dark);
+        transform: translateY(-2px);
+    }
+
+    .gh-btn-yellow {
+        border-radius: 999px;
+        background: var(--gh-yellow);
+        color: #5a4400;
+        font-family: 'Fredoka', ui-sans-serif, system-ui, sans-serif;
+        font-weight: 600;
+        transition: transform 0.16s, background 0.16s, color 0.16s;
+    }
+
+    .gh-btn-yellow:hover {
+        background: var(--gh-yellow-dark);
+        color: #fff;
+        transform: translateY(-2px);
+    }
+
+    .gh-kicker {
+        color: var(--gh-green-dark);
+        font-family: 'Fredoka', ui-sans-serif, system-ui, sans-serif;
+        font-size: 0.86rem;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+    }
+
+    .gh-band-mint {
+        background: var(--gh-mint);
+    }
+
+    .gh-band-blue {
+        background: var(--gh-blue-bg);
+    }
+
+    .gh-band-yellow {
+        background: var(--gh-yellow-bg);
+    }
+
+    .gh-confetti {
+        border-radius: 7px;
+        pointer-events: none;
+        position: absolute;
+    }
+
+    .gh-confetti.green {
+        background: var(--gh-green);
+    }
+
+    .gh-confetti.blue {
+        background: var(--gh-blue);
+    }
+
+    .gh-confetti.yellow {
+        background: var(--gh-yellow);
+    }
+
+    .gh-bottom-nav {
+        border-top: 1px solid var(--gh-line);
+        background: rgb(255 255 255 / 0.96);
+        box-shadow: 0 -8px 28px rgb(42 45 69 / 0.08);
+    }
+
+    .gh-nav-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 3px;
+        padding: 10px 4px 8px;
+        font-family: 'Fredoka', ui-sans-serif, system-ui, sans-serif;
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        transition: color 0.15s, transform 0.1s;
+        cursor: pointer;
+        background: none;
+        border: none;
+        width: 100%;
+        position: relative;
+    }
+
+    .gh-nav-item:active {
+        transform: scale(0.92);
+    }
+
+    .gh-nav-dot {
+        position: absolute;
+        bottom: 4px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: var(--gh-green-dark);
+    }
+}
+
+/* Portal home: keep content boxed (not edge-to-edge) on tablet widths;
+   real desktop widths (>=1280px) keep the wider max-w-7xl layout. */
+@media (min-width: 768px) and (max-width: 1279.98px) {
+    .gh-portal-boxed {
+        max-width: 42rem;
+    }
+}

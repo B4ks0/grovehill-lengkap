@@ -1,0 +1,28 @@
+{% extends "panel/base.html" %}
+{% load dash %}
+{% block content %}
+<div class="mb-2"><a href="{% url 'panel:keuangan' %}" class="text-decoration-none">&larr; Keuangan</a></div>
+<div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+  <div><h1 class="h3 mb-1">👤 Keuangan per murid</h1><div class="text-secondary small">Seluruh riwayat tagihan tiap murid dan mitra, diurutkan dari tunggakan terbesar.</div></div>
+  <form method="get" class="d-flex gap-1"><input name="q" value="{{ q }}" class="form-control form-control-sm" placeholder="Cari nama / kelas"><button class="btn btn-sm btn-outline-primary">Cari</button></form>
+</div>
+<div class="card"><div class="table-responsive">
+<table class="table table-sm table-hover align-middle mb-0" style="font-size:13px">
+  <thead><tr><th>Nama</th><th>Kelas</th><th class="text-end">Tagihan</th><th class="text-end">Ditagih</th><th class="text-end">Diterima</th><th class="text-end">Belum dibayar</th><th>Terakhir lunas</th></tr></thead>
+  <tbody>
+  {% for d in daftar %}
+    <tr>
+      <td style="white-space:normal;max-width:none">{% if d.jenis == 'lembaga' %}<a href="{% url 'panel:mitra_detail' d.key %}">{{ d.nama }}</a> <span class="badge text-bg-primary">mitra</span>{% else %}<a href="{% url 'panel:keuangan_murid_detail' d.key %}">{{ d.nama }}</a>{% endif %}</td>
+      <td class="small text-secondary">{{ d.grup|default:"—" }}</td>
+      <td class="text-end">{{ d.lunas }}/{{ d.n }}</td>
+      <td class="text-end">{{ d.ditagih|rp }}</td>
+      <td class="text-end">{{ d.diterima|rp }}</td>
+      <td class="text-end">{% if d.sisa %}<strong class="text-danger">{{ d.sisa|rp }}</strong>{% else %}—{% endif %}</td>
+      <td class="small">{{ d.terakhir }}</td>
+    </tr>
+  {% empty %}<tr><td colspan="7" class="text-secondary">Tidak ada data.</td></tr>{% endfor %}
+  </tbody>
+</table>
+</div></div>
+<p class="small text-secondary mt-2">Anak di kelas mode mitra (mis. PPA) tidak ditagih satu per satu — tagihannya tampil sebagai satu baris mitra.</p>
+{% endblock %}

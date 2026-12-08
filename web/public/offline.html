@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Grovehill LMS - Menyambung ulang</title>
+    <meta name="theme-color" content="#54b948">
+    <style>
+        :root {
+            color-scheme: light;
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            background: #f8f5ed;
+            color: #172033;
+        }
+        body { min-height: 100vh; margin: 0; display: grid; place-items: center; padding: 24px; }
+        main {
+            width: min(360px, 100%); text-align: center;
+            border: 1px solid #e7dfce; border-radius: 18px; background: #fff;
+            padding: 28px 22px; box-shadow: 0 22px 55px rgba(23, 32, 51, .08);
+        }
+        img { width: 126px; height: auto; margin: 0 auto 18px; }
+        h1 { margin: 0; font-size: 22px; line-height: 1.2; font-weight: 900; }
+        p { margin: 10px 0 0; color: #64748b; font-size: 14px; line-height: 1.55; }
+
+        /* Penanda bahwa halaman ini HIDUP dan sedang mencoba, bukan buntu. */
+        .gh-status {
+            margin-top: 18px; display: flex; align-items: center; justify-content: center;
+            gap: 8px; font-size: 13px; font-weight: 700; color: #54b948;
+        }
+        .gh-dot {
+            width: 8px; height: 8px; border-radius: 999px; background: #54b948;
+            animation: gh-pulse 1.2s ease-in-out infinite;
+        }
+        @keyframes gh-pulse { 0%,100% { opacity: 1; transform: scale(1) } 50% { opacity: .3; transform: scale(.7) } }
+        @media (prefers-reduced-motion: reduce) { .gh-dot { animation: none } }
+
+        .gh-btn {
+            margin-top: 16px; width: 100%; border: 0; border-radius: 12px;
+            background: #54b948; color: #fff; font-weight: 800; font-size: 14px;
+            padding: 12px 16px; cursor: pointer; font-family: inherit;
+        }
+        .gh-btn:active { transform: scale(.98); }
+        .gh-btn[disabled] { opacity: .55; cursor: default; }
+    </style>
+</head>
+<body>
+    <main>
+        <img src="/grovehill/grovehill-logo.png" alt="Grovehill and Co">
+        <h1>Koneksi belum tersedia</h1>
+        <p>Tidak perlu menutup aplikasi. Halaman ini mencoba menyambung sendiri, dan akan langsung terbuka begitu internetmu kembali.</p>
+
+        <div class="gh-status"><span class="gh-dot"></span><span id="gh-pesan">Mencoba menyambung…</span></div>
+        <button class="gh-btn" id="gh-coba" type="button">Coba sekarang</button>
+    </main>
+
+    <script>
+    (function () {
+        'use strict';
+        // Halaman ini dulu statis: sekali murid mendarat di sini, ia tertahan
+        // sampai menekan muat-ulang sendiri. Sekarang ia menguji koneksi
+        // berulang kali, lalu memuat ulang alamat yang tadi dituju begitu
+        // jaringan hidup — jadi murid kembali ke halamannya tanpa berbuat apa-apa.
+
+        var JEDA_AWAL = 2000;     // mulai cepat
+        var JEDA_MAKS = 15000;    // lalu melambat supaya tidak memberatkan
+        var jeda      = JEDA_AWAL;
+        var sedangCek = false;
+        var sedangPindah = false;
+        var pewaktu   = null;
+        var hitungMundur = null;
+        var tujuan = new URL(window.location.href);
+
+        // Kalau offline.html dibuka langsung, arahkan kembali ke portal. Saat
+        // halaman ini dipakai sebagai fallback service worker, address bar
+        // tetap berisi alamat LMS yang sebenarnya ingin dibuka murid.
+        if (tujuan.pathname === '/offline.html') tujuan.pathname = '/portal';
+        tujuan.searchParams.delete('_gh_check');
+
+        var pesan = document.getElementById('gh-pesan');
+        var tombol = document.getElementById('gh-coba');
+
+        function tulis(t) { if (pesan) pesan.textContent = t; }
+
+        function kembali() {
+            if (sedangPindah) return;
+            sedangPindah = true;
+            tulis('Tersambung! Membuka halaman…');
+            if (tombol) tombol.disabled = true;
+
+            // Paksa perangkat mengambil service worker terbaru. URL berversi
+            // diperlukan karena CDN hosting menyimpan berkas .js sangat lama.
+            var pembaruan = Promise.resolve();
+            if ('serviceWorker' in navigator) {
+                pembaruan = navigator.serviceWorker.register('/sw.js?v=20260922-3', {
+                    scope: '/',
+                    updateViaCache: 'none'
+                }).catch(function () {});
+            }
+
+            // Jangan membuat murid menunggu pembaruan worker terlalu lama.
+            Promise.race([
+                pembaruan,
+                new Promise(function (resolve) { setTimeout(resolve, 1500); })
+            ]).then(function () {
+                window.location.replace(tujuan.href);
+            });
+        }
+
+        function cek(manual) {
+            if (sedangCek) return;
+            sedangCek = true;
+            clearTimeout(pewaktu);
+            clearInterval(hitungMundur);
+            tulis('Mencoba menyambung…');
+
+            // Uji alamat LMS yang benar-benar ingin dibuka, bukan hanya status
+            // Wi-Fi atau endpoint umum. Fetch biasa ini tidak diperlakukan
+            // sebagai navigasi oleh service worker, jadi tidak bisa dijawab
+            // kembali dengan halaman offline dari cache.
+            var uji = new URL(tujuan.href);
+            uji.searchParams.set('_gh_check', Date.now());
+            fetch(uji.href, {
+                method: 'GET',
+                cache: 'no-store',
+                credentials: 'same-origin',
+                headers: {'Accept': 'text/html'}
+            })
+                .then(function (r) {
+                    sedangCek = false;
+                    if (r && r.ok) { kembali(); return; }
+                    gagal(manual);
+                })
+                .catch(function () { sedangCek = false; gagal(manual); });
+        }
+
+        function gagal(manual) {
+            if (manual) { jeda = JEDA_AWAL; }       // murid menekan tombol: mulai cepat lagi
+            else { jeda = Math.min(jeda * 1.5, JEDA_MAKS); }
+            jadwalkan();
+        }
+
+        function jadwalkan() {
+            var sisa = Math.round(jeda / 1000);
+            tulis('Mencoba lagi dalam ' + sisa + ' detik…');
+            clearInterval(hitungMundur);
+            hitungMundur = setInterval(function () {
+                sisa -= 1;
+                if (sisa > 0) { tulis('Mencoba lagi dalam ' + sisa + ' detik…'); }
+                else { clearInterval(hitungMundur); }
+            }, 1000);
+            clearTimeout(pewaktu);
+            pewaktu = setTimeout(function () { cek(false); }, jeda);
+        }
+
+        if (tombol) {
+            tombol.addEventListener('click', function () { cek(true); });
+        }
+
+        // Peramban memberi tahu jaringan kembali → jangan menunggu hitungan.
+        window.addEventListener('online', function () { jeda = JEDA_AWAL; cek(false); });
+
+        // Murid membuka lagi aplikasinya dari latar belakang → langsung uji.
+        document.addEventListener('visibilitychange', function () {
+            if (!document.hidden) { jeda = JEDA_AWAL; cek(false); }
+        });
+
+        // Sebagian browser ponsel tidak selalu mengirim event `online`, tetapi
+        // tetap mengirim focus/pageshow saat aplikasi dibuka kembali.
+        window.addEventListener('focus', function () { jeda = JEDA_AWAL; cek(false); });
+        window.addEventListener('pageshow', function () { jeda = JEDA_AWAL; cek(false); });
+
+        cek(false);
+    })();
+    </script>
+</body>
+</html>

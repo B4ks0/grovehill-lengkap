@@ -1,0 +1,5 @@
+<form method="get" class="d-flex flex-wrap align-items-end gap-2 mb-3">
+<div><label class="small" for="pkg-program">Program</label><select name="program" id="pkg-program" class="form-select form-select-sm"><option value="">Semua program</option value="privat" {% if program == 'privat' %}selected{% endif %}>Privat</option><option value="classroom" {% if program == 'classroom' %}selected{% endif %}>Classroom</option><option value="lembaga" {% if program == 'lembaga' %}selected{% endif %}>Mitra</option></select></div>
+<div><label class="small" for="pkg-cg">Kelas</label><select name="cg" id="pkg-cg" class="form-select form-select-sm"><option value="">Semua kelas</option>{% for g in groups %}<option value="{{ g.pk }}" {% if cg == g.pk|stringformat:'s' %}selected{% endif %}>{{ g.name }}</option>{% endfor %}</select></div>
+<div><label class="small" for="pkg-q">Nama pelajar</label><input name="q" id="pkg-q" value="{{ q }}" class="form-control form-control-sm"></div><button class="btn btn-sm btn-primary">Terapkan</button>
+</form>
