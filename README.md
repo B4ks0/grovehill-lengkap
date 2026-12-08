@@ -43,4 +43,4 @@ cd panel && pip install -r requirements.txt && export $(grep -v '^#' .env.exampl
 
 Database harus berisi skema yang sama dengan produksi (tabel `report_card_app_*` + view jembatan). Skema tidak disertakan dalam bentuk dump karena dump produksi memuat data murid.
 
-**Repo ini harus PRIVAT.**
+Repo ini publik; jangan pernah commit `.env`, dump SQL, atau data murid.
